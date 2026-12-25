@@ -1,4 +1,8 @@
 {
+ "1.1.0": [
+  "Quand vous tournez la maison, les murs de votre côté deviennent transparents au lieu de disparaître dans le sol, et les meubles hauts restent visibles.",
+  "Sous l’étage affiché, les étages inférieurs sont ouverts eux aussi, avec leurs pièces, leurs meubles et des murs transparents de votre côté, dans l’aperçu et sur le tableau de bord."
+ ],
  "0.9.4": [
   "Des pièces sans mur entre elles, comme une cuisine et un salon, peuvent être des pièces à part, chacune avec sa zone et ses lumières. Appuyez sur Sans mur (N) et cliquez là où l’une finit et où l’autre commence : seule une limite en pointillés s’ajoute.",
   "Supprimer le mur demande maintenant : Deux pièces ou Une seule pièce. Dans Associer les pièces, Plusieurs pièces ici partage un espace ouvert entre ses zones. Fusionner garde les fenêtres et les portes, même aux murs en biais, et un nouveau mur ne coupe plus une fenêtre ordinaire."

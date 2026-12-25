@@ -1,4 +1,8 @@
 {
+ "1.1.0": [
+  "Przy obracaniu domu ściany po twojej stronie stają się przezroczyste, zamiast chować się w podłodze, a wysokie meble pozostają widoczne.",
+  "Pod pokazanym piętrem niższe też są otwarte, z pokojami, meblami i przezroczystymi ścianami po twojej stronie, w podglądzie i na pulpicie."
+ ],
  "0.9.4": [
   "Pokoje bez ściany między nimi, na przykład kuchnia i salon, mogą być teraz osobnymi pokojami, każdy z własnym obszarem i światłami. Naciśnij Bez ściany (N) i kliknij tam, gdzie kończy się jeden, a zaczyna drugi: pojawi się tylko przerywana granica.",
   "Usuń ścianę pyta teraz: Dwa pokoje czy Jeden pokój. W Powiąż pokoje przycisk Kilka pokoi tutaj dzieli otwartą przestrzeń między jej obszary. Po połączeniu pokoi okna i drzwi zostają, także przy skośnych ścianach, a nowa ściana nie przecina już zwykłego okna."

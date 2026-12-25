@@ -1,4 +1,8 @@
 {
+ "1.1.0": [
+  "Beim Drehen des Hauses werden die Wände auf deiner Seite jetzt durchsichtig, statt im Boden zu verschwinden, und hohe Möbel bleiben sichtbar.",
+  "Unter dem gezeigten Stockwerk sind auch die unteren offen zu sehen, mit Räumen, Möbeln und durchsichtigen Wänden auf deiner Seite, in der Vorschau und auf dem Dashboard."
+ ],
  "0.9.4": [
   "Räume ohne Wand dazwischen, etwa Küche und Wohnzimmer, können jetzt eigene Räume sein, jeder mit eigenem Bereich und Licht. Drücke Keine Wand (N) und klicke dort, wo der eine endet und der nächste beginnt: Es kommt nur eine gestrichelte Grenze dazu.",
   "Wand entfernen fragt jetzt: Zwei Räume oder Ein Raum. In Räume verknüpfen teilt Mehrere Räume hier einen offenen Raum unter seinen Bereichen auf. Beim Zusammenlegen bleiben Fenster und Türen, auch an schrägen Wänden, und eine neue Wand schneidet kein normales Fenster mehr an."

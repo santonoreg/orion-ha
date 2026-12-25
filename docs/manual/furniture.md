@@ -367,9 +367,8 @@ its size, colour, type and pattern. On the plan, pieces are bright in **Furnitur
 
 - Materials (wood grain, a fabric's weave, marble) show when the 3D picture is **Realistic**, or with **Real materials
   and shade** on. **Light** and **Economy** draw flat colours. See [The 3D view](3d-view.md).
-- A piece whose top is higher than 150 cm hides while its back is to the camera, as the wall behind it does, so a
-  wardrobe does not block the room. A built-in wardrobe or wall cabinets hide wall by wall. A staircase and a car do
-  not.
+- Furniture stays in view whichever way the home is turned, a tall wardrobe and wall cabinets too. The exterior walls on
+  your side turn see-through. See [Floors and stairs](floors-and-stairs.md).
 
 ## With Home Assistant
 

@@ -523,7 +523,7 @@ export async function createCard(card: CardHost, hass0: Hass, config0: CardConfi
       view.setLights(placed, plan.rooms, ceiling, ed.island?.active ? plan.storeys : undefined);
     }
     // the floors under the one shown (D-145), before its walls: they fit the whole house
-    const whole = ed.wholeHome?.() ? (ed.island?.active && outsideLook ? 'stacked' : wholeLayout) : null;
+    const whole = ed.wholeHome?.() ? (ed.island?.active && outsideLook ? 'stacked' : wholeLayout) : 'open';
     const bk = lowerStoreysKey(plan, whole);
     if (bk !== keys.below) {
       keys.below = bk;
@@ -532,7 +532,7 @@ export async function createCard(card: CardHost, hass0: Hass, config0: CardConfi
       view.setBelow(lowerStoreys(plan, whole));
       keys.walls = '';
     }
-    if (whole) liveBelow();
+    liveBelow();
     const wk = wallsKey(plan);
     if (wk !== keys.walls) {
       keys.walls = wk;
@@ -769,7 +769,7 @@ export async function createCard(card: CardHost, hass0: Hass, config0: CardConfi
     }
     pendingState = false;
     live();
-    if (ed.wholeHome?.()) liveBelow();
+    liveBelow();
     if (showNight()) look.refresh();
   }
   ha.onState(updateState);

@@ -4,6 +4,7 @@ import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 import {STOREY_SLAB, WALL, openingOut, pointIn, underStairs} from './geometry.ts';
+import {sideToward} from './overhang.ts';
 import {closed, cutWells, openedTo, prism, toShapes} from './plan-shapes.ts';
 import {InsideView} from './inside-view.ts';
 import type {InsideControl} from './inside-view.ts';
@@ -51,7 +52,8 @@ import {facadeSources} from './facade-3d.ts';
 import {gardenSources} from './garden-light-3d.ts';
 import {gardenRoom, GARDEN_WARM} from './garden-lights.ts';
 import {gardenLightIds} from './accessories.ts';
-import {WallSlides, markWallBand} from './wall-slide.ts';
+import {GhostWall} from './ghost-wall.ts';
+import {WallFades} from './wall-fade.ts';
 import {MaterialOrder, drawInOrder} from './depth-order.ts';
 import {sendTablesOnce} from './sent-tables.ts';
 import {drawByProgram} from './program-order.ts';
@@ -468,10 +470,12 @@ export interface LowerStorey {
   };
   /**
    * The whole home seen at once (plan-scene.ts lowerStoreys): the floor drawn as the one shown is, its rooms' floors, its
-   * walls and its furniture, instead of a quiet block; seen into from the side, its facades hiding from the camera.
+   * walls and its furniture, instead of a quiet block; seen into from the side, its facades see-through towards the camera.
    */
   whole?: {
     id: string;
+    /** Open under a floor shown by itself (FloorsUnder `open`), not in a view of the whole home. */
+    isUnderOneFloor?: boolean;
     rooms: Room[];
     items: Item3d[];
     /** How each of `openings` looks as a door, as `set` takes it for the floor shown. */
@@ -527,6 +531,8 @@ interface FacadeGroup {
   id: FacadeSideId;
   grp: THREE.Group;
   out: THREE.Vector3;
+  /** What is left of it to see on the camera's side. */
+  ghost: GhostWall;
 }
 
 /** A lamp in the view: the plan lamp, the one it shines as (its host for a part of another fixture), its parts and its state. */
@@ -1494,14 +1500,12 @@ export function createView(host: HTMLElement, options: ViewOptions = {}): SceneV
   const slabMat = new THREE.MeshStandardMaterial({color: buildingColors.slab, roughness: 0.9});
   // The floors under the one shown (D-145): plain outer walls a shade quieter than the floor shown, windows as dark panes.
   const belowWallMat = new THREE.MeshStandardMaterial({color: buildingColors.belowWall, roughness: 0.95});
-  // the exterior walls and the tall furniture going into the floor and out of it as the home is turned (wall-slide.ts)
-  const slides = new WallSlides({
+  // the exterior walls on the camera's side fading to see-through ones and back as the home is turned (wall-fade.ts)
+  const fades = new WallFades({
     renderer,
     scene,
     camera,
     shadowsChanged: () => shadows.markChanged(),
-    edge: capMat,
-    floor: slabMat,
   });
   let landscape: Landscape | null = null;
   let skyLight: SkyLight | undefined;
@@ -1789,7 +1793,8 @@ export function createView(host: HTMLElement, options: ViewOptions = {}): SceneV
     if (below.children.length) {
       box.union(new THREE.Box3().setFromObject(below));
       // the whole home seen at once fits every floor, and so does the home seen from outside: its ground floor was cut off
-      if (!wholeBelow && !outsideView) box.min.y = Math.max(box.min.y, -STOREY_SLAB - BELOW_IN_FIT);
+      if (!wholeBelow && !openBelow && !outsideView)
+        box.min.y = Math.max(box.min.y, -STOREY_SLAB - BELOW_IN_FIT);
     }
     // the home seen from outside fits its roof too, lifted or not: its ridge went past the view's edge
     if (homeRoof && outsideView) box.union(new THREE.Box3().setFromObject(homeRoof));
@@ -1813,13 +1818,17 @@ export function createView(host: HTMLElement, options: ViewOptions = {}): SceneV
     const halfHeight = (seen.max.y - seen.min.y) / 2;
     return halfWidthToFit([halfWidth, halfHeight], host.clientWidth || 1, host.clientHeight || 1);
   }
-  // The whole home seen at once (LowerStorey.whole): the floors under the one shown open, their facades and their tall
-  // furniture hiding from the camera as the floor shown's do (the loop below), and the view fitting all of them.
-  let belowSides: {grp: THREE.Group; out: THREE.Vector3}[] = [];
+  // The whole home seen at once (LowerStorey.whole): the floors under the one shown open, their facades on
+  // the camera's side see-through as the floor shown's are (the loop below), and the view fitting all of them.
+  let belowSides: Omit<FacadeGroup, 'id'>[] = [];
+  /** The ceilings over one-storey wings of the floors drawn open: there at eye level alone. */
+  let wingLids: THREE.Mesh[] = [];
   /** The ceilings over one-storey wings of the floors drawn as blocks, each with its underside's height. */
   let wingCeilings: {mesh: THREE.Mesh; bottom: number}[] = [];
   let belowItems: THREE.Object3D[] = [];
   let wholeBelow = false;
+  /** The floors under the one shown are open as built, under a floor that is seen by itself: its own saved view holds. */
+  let openBelow = false;
   // the floors of those floors' rooms (`floor|room`), and which of them are lit (setBelowLit)
   const belowFloors = new Map<string, THREE.MeshStandardMaterial>();
   let belowLit = new Set<string>();
@@ -1934,10 +1943,12 @@ export function createView(host: HTMLElement, options: ViewOptions = {}): SceneV
     stairsBelow = null;
     floorVersion++;
     belowSides = [];
+    wingLids = [];
     wingCeilings = [];
     belowItems = [];
     belowFloors.clear();
-    wholeBelow = list.some(storey => storey.whole);
+    wholeBelow = list.some(storey => storey.whole && !storey.whole.isUnderOneFloor);
+    openBelow = list.some(storey => storey.whole?.isUnderOneFloor);
     floorsApart = list.some(storey => storey.whole?.apart);
     let lowest = 0;
     for (const storey of list) {
@@ -2097,13 +2108,10 @@ export function createView(host: HTMLElement, options: ViewOptions = {}): SceneV
   /** An item on a floor under the one shown, placed as the floor shown places its furniture (placeItem), never picked. */
   function placedBelow(item: Item3d): THREE.Object3D {
     const object = lowerModel(item);
-    // a built-in run comes in plan coordinates, hiding piece by piece
-    if (item.geo) {
-      object.userData.tall = false;
-    } else {
+    // a built-in run comes in plan coordinates
+    if (!item.geo) {
       object.position.set(item.x, 0, -item.y);
       object.rotation.y = THREE.MathUtils.degToRad(item.rot || 0);
-      object.userData.tall = zOf(item) + item.h > 1.5 && !byId(item.model)?.free;
     }
     object.traverse(o => {
       o.raycast = () => {};
@@ -2147,15 +2155,32 @@ export function createView(host: HTMLElement, options: ViewOptions = {}): SceneV
     for (const b of walls.rails || []) add(prism(b.mp, b.bottom, b.top), [capMat, facadeMat]);
     for (const rail of walls.glassRails || []) glassRail(rail, group);
     // the building's mass under what the floors over it reach past it (stacked)
-    if (storey.filler) add(prism(storey.filler, -STOREY_SLAB, walls.height), belowWallMat);
+    for (const mass of storey.filler ?? []) {
+      // on the camera's side it is see-through as the wall beside it is
+      const grp = new THREE.Group();
+      group.add(grp);
+      const geometry = prism([mass], -STOREY_SLAB, walls.height);
+      add(geometry, belowWallMat, grp);
+      const out = OUT[sideToward([mass], walls.footprint)];
+      const ghost = new GhostWall([{geometry, isTop: false}], out, belowWallMat, capMat);
+      group.add(ghost.group);
+      belowSides.push({grp, out, ghost});
+    }
+    // a one-storey wing is open from above; from a window of the floor over it its ceiling is there
+    if (storey.wing) {
+      const ceiling = add(prism(storey.wing, walls.height, walls.height + STOREY_SLAB), slabMat);
+      if (ceiling) wingLids.push(ceiling);
+    }
     const facades = new Map<FacadeSideId, THREE.Group>();
     for (const s of walls.sides) {
       const grp = new THREE.Group();
       group.add(grp);
       facades.set(s.id, grp);
-      belowSides.push({grp, out: OUT[s.id]});
-      for (const b of s.bands)
-        markWallBand(add(prism(b.mp, b.bottom, b.top), [b.last ? capMat : facadeMat, facadeMat], grp));
+      const bands = s.bands.map(b => ({geometry: prism(b.mp, b.bottom, b.top), isTop: !!b.last}));
+      for (const {geometry, isTop} of bands) add(geometry, [isTop ? capMat : facadeMat, facadeMat], grp);
+      const ghost = new GhostWall(bands, OUT[s.id], facadeMat, capMat);
+      group.add(ghost.group);
+      belowSides.push({grp, out: OUT[s.id], ghost});
     }
     const facadeOf = (index: number): THREE.Group | undefined => {
       const side = walls.openingSide[index];
@@ -2199,7 +2224,6 @@ export function createView(host: HTMLElement, options: ViewOptions = {}): SceneV
     moving.garages.rebuild(surroundings, walls.height);
     for (const item of standing) {
       const object = placedBelow(item);
-      object.userData.storeyWalls = walls;
       object.traverse(o => {
         if (isMesh(o)) o.castShadow = o.receiveShadow = true;
       });
@@ -2328,10 +2352,12 @@ export function createView(host: HTMLElement, options: ViewOptions = {}): SceneV
     for (const s of plan2d.sides) {
       const grp = new THREE.Group();
       model.add(grp);
-      sides.push({id: s.id, grp, out: OUT[s.id]});
       sideGroup[s.id] = grp;
-      for (const b of s.bands)
-        markWallBand(add(prism(b.mp, b.bottom, b.top), [b.last ? capMat : facadeMat, facadeMat], grp));
+      const bands = s.bands.map(b => ({geometry: prism(b.mp, b.bottom, b.top), isTop: !!b.last}));
+      for (const {geometry, isTop} of bands) add(geometry, [isTop ? capMat : facadeMat, facadeMat], grp);
+      const ghost = new GhostWall(bands, OUT[s.id], facadeMat, capMat);
+      model.add(ghost.group);
+      sides.push({id: s.id, grp, out: OUT[s.id], ghost});
     }
     // The sun's shell (WINDOW_SUN): a ceiling over each room under a roof (not one open to the sky, with a railing), and the
     // exterior walls again, never hidden as the view turns.
@@ -2548,7 +2574,7 @@ export function createView(host: HTMLElement, options: ViewOptions = {}): SceneV
     if (livePlacesOn(o)) liveThings.set(o, it);
     if (climate) climate.update(it);
     else showPower(o, it);
-    // a built-in wardrobe (it.geo) is built directly in plan coordinates; it hides piece by piece, each wall has its own
+    // a built-in wardrobe (it.geo) is built directly in plan coordinates; tall: it may stand in the way of a door (doorSeen)
     if (it.geo) {
       o.position.set(0, 0, 0);
       o.rotation.y = 0;
@@ -2689,7 +2715,7 @@ export function createView(host: HTMLElement, options: ViewOptions = {}): SceneV
     return order;
   }
   drawInOrder(scene, mesh => {
-    const material = slides.ownMaterialOf(mesh);
+    const material = fades.ownMaterialOf(mesh);
     // the piece of furniture or the lamp the mesh is of: what stands in the group of them all
     let root: THREE.Object3D = mesh;
     let isLower = false;
@@ -4868,7 +4894,6 @@ export function createView(host: HTMLElement, options: ViewOptions = {}): SceneV
   }
   // The share of a door seen from an angle: no wall, no tall furniture and no lamp between its face and the camera. From out of the
   // home its own facade is hidden, and the shut door with it: nothing of it is seen.
-  const TALL_IN_THE_WAY = -0.5;
   const LEAST_SEEN = 0.01;
   function doorSeen(door: PlacedOpening, outOfRoom: Vector, {theta, phi, out}: DoorAngle): number {
     const toCamera = new THREE.Vector3().setFromSphericalCoords(1, phi, theta);
@@ -4878,16 +4903,13 @@ export function createView(host: HTMLElement, options: ViewOptions = {}): SceneV
     if (own && sides.some(side => side.id === own && !facadeShown(side))) return 0;
     model!.updateMatrixWorld(true);
     const walls = [...occluders, ...sides.filter(facadeShown).flatMap(side => side.grp.children)];
-    // tall furniture with its back to the camera is hidden too (syncVisibility)
-    const turnedToCamera = ({rotation}: THREE.Object3D): boolean =>
-      -(Math.sin(rotation.y) * view.x + Math.cos(rotation.y) * view.z) > TALL_IN_THE_WAY;
     const builtIn = new Set(itemsNow.filter(item => item.geo).map(item => item.id));
     const boxOf = (part: THREE.Object3D): THREE.Box3 => new THREE.Box3().setFromObject(part);
     // a window's own curtains and blinds hang at it from every side
     const hangings = new Set(itemsNow.filter(item => byId(item.model)?.soft).map(item => item.id));
     const isTall = ({userData}: THREE.Object3D): boolean => userData.tall && !hangings.has(userData.id);
     const inTheWay = [
-      ...furn.children.filter(item => isTall(item) && turnedToCamera(item)).map(boxOf),
+      ...furn.children.filter(isTall).map(boxOf),
       // a built-in wardrobe stands along its walls: each of its parts is in the way by itself
       ...furn.children
         .filter(item => builtIn.has(item.userData.id))
@@ -5794,7 +5816,7 @@ export function createView(host: HTMLElement, options: ViewOptions = {}): SceneV
     lot?.dispose();
     inside.dispose();
     insideLight.dispose();
-    slides.dispose();
+    fades.dispose();
     lensGlow.dispose();
     mirrors.forget();
     controls.dispose();
@@ -5804,7 +5826,7 @@ export function createView(host: HTMLElement, options: ViewOptions = {}): SceneV
     renderer.domElement.remove();
     renderer.forceContextLoss();
   };
-  // A shadow caster shown or hidden for the view (a facade, a fixture on it, tall furniture with its back to the camera): the sun's
+  // A shadow caster shown or hidden for the view (a facade, a fixture on it): the sun's
   // shadow map no longer matches and is drawn again.
   function showForView(object: THREE.Object3D, visible: boolean): void {
     if (object.visible === visible) return;
@@ -5940,49 +5962,28 @@ export function createView(host: HTMLElement, options: ViewOptions = {}): SceneV
       ...[...opens.values()].flatMap(open => open.planes.filter(plane => plane.userData.side === side)),
     ];
   }
-  /** What hangs on a wall that stays is gone once it is cut this share of its height under its bottom: no sheet of it lingers. */
-  const GONE_UNDER_SHARE = 0.35;
-  /** This deep behind the back of a thing its wall is looked for, metres. */
-  const WALL_BEHIND_METRES = 0.12;
-  /**
-   * How far down tall furniture goes, a part of `item` of the size `box` with its back turned to the camera by `turn`: to its
-   * floor with the exterior wall behind it, a blind or a wall cabinet too; what hangs on an interior wall, which stays, only to
-   * its own bottom.
-   */
-  function goesDownTo(box: THREE.Box3, turn: number, item: THREE.Object3D): number {
-    const floor = item.getWorldPosition(new THREE.Vector3()).y;
-    const storey = item.parent?.getWorldPosition(new THREE.Vector3()) ?? new THREE.Vector3();
-    const into: Vector = [Math.sin(turn), -Math.cos(turn)];
-    const size = box.getSize(new THREE.Vector3());
-    const middle = box.getCenter(new THREE.Vector3()).sub(storey);
-    const back = (Math.abs(into[0]) * size.x + Math.abs(into[1]) * size.z) / 2 + WALL_BEHIND_METRES;
-    const behind: Point = [middle.x - into[0] * back, -middle.z - into[1] * back];
-    const walls: WallPlan | null = item.userData.storeyWalls ?? plan2dNow;
-    // at any height: a blind hangs before its window, where the wall is under it and over it only
-    const isOnExterior = walls?.sides.some(side => side.bands.some(band => inMP(behind, band.mp)));
-    return isOnExterior ? floor : Math.max(floor, box.min.y - GONE_UNDER_SHARE * size.y);
-  }
-  /** Whether an exterior wall is on its way into the floor. */
+  /** Whether an exterior wall is fading away. */
   const sideLeaves = (id: FacadeSideId): boolean =>
-    sides.some(side => side.id === id && slides.isLeaving(side.grp));
-  // Walls and tall furniture slide as the view turns; seen another way (from outside, from within) the home is as it is at once.
+    sides.some(side => side.id === id && fades.isLeaving(side.grp));
+  // Walls fade as the view turns; seen another way (from outside, from within) the home is as it is at once.
   let wholeBefore: boolean | null = null;
   function syncVisibility() {
-    // from above, a wall and a tall thing with their back to the camera hide to show the room; from inside the home none does
+    // from above, a wall with its back to the camera is see-through to show the rooms; from inside the home none is
     const eyeLevel = inside.drawn;
     const showAll = eyeLevel && inside.inHome;
     const whole = outsideView || showAll;
     const instant = whole !== wholeBefore || reducedMotion();
     wholeBefore = whole;
-    slides.startSync();
+    fades.startSync();
     const along = eyeLevel ? inside.camera.getWorldDirection(eyeAlong).setY(0).normalize() : dir;
     if (outline) outline.visible = !eyeLevel;
     for (const {glow} of glows.values()) glow.group.visible = !eyeLevel;
     for (const s of sides) {
-      const share = slides.show(s.grp, whole || s.out.dot(along) > -0.25, {
+      const share = fades.show(s.grp, whole || s.out.dot(along) > -0.25, {
         instant,
         hanging: () => hangingOn(s.id),
       });
+      s.ghost.show(1 - share);
       const decoration = landscape?.facades?.[s.id];
       if (decoration) showForView(decoration, s.grp.visible);
       // the shade a wall lays in its corners goes with it
@@ -5999,23 +6000,11 @@ export function createView(host: HTMLElement, options: ViewOptions = {}): SceneV
       for (const model of group)
         if (model.userData.shared && setDetail(model, pixelsPerMetre)) detailChanged = true;
     }
-    // Tall furniture with its back to the camera hides like a facade: otherwise a wardrobe by an exterior wall blocks the room.
-    const faces = (t: number): boolean => showAll || -(Math.sin(t) * along.x + Math.cos(t) * along.z) > -0.5;
+    // furniture stays whichever way it is turned; a lamp drawn as furniture is not there twice at eye level
     for (const items of [furn.children, belowItems])
-      for (const o of items) {
-        const {tall, lampTwin} = o.userData;
-        const isTwin = eyeLevel && !!lampTwin;
-        if (tall)
-          slides.show(o, faces(o.rotation.y) && !isTwin, {
-            instant: instant || isTwin,
-            downTo: box => goesDownTo(box, o.rotation.y, o),
-          });
-        else if (lampTwin !== undefined) showForView(o, !isTwin);
-        for (const q of o.userData.parts || [])
-          slides.show(q, faces(q.userData.ry), {
-            instant,
-            downTo: box => goesDownTo(box, q.userData.ry, o),
-          });
+      for (const item of items) {
+        const {lampTwin} = item.userData;
+        if (lampTwin !== undefined) showForView(item, !(eyeLevel && lampTwin));
       }
     if (climateDetails.size || liveThings.size) {
       camera.updateMatrixWorld();
@@ -6027,7 +6016,9 @@ export function createView(host: HTMLElement, options: ViewOptions = {}): SceneV
       shadows.markChanged();
       sceneVersion++;
     }
-    for (const s of belowSides) slides.show(s.grp, whole || s.out.dot(along) > -0.25, {instant});
+    for (const s of belowSides)
+      s.ghost.show(1 - fades.show(s.grp, whole || s.out.dot(along) > -0.25, {instant}));
+    for (const lid of wingLids) showForView(lid, eyeLevel);
     thinWingCeilings();
     // an open door's label hides with its facade
     for (const o of opens.values())
@@ -6107,7 +6098,8 @@ export function createView(host: HTMLElement, options: ViewOptions = {}): SceneV
       },
     things: () => ({
       roots: [...(model ? [model] : []), furn, inside.level.group],
-      skip: object => object === sunShell || object.userData.lampTwin === true,
+      skip: object =>
+        object === sunShell || object.userData.lampTwin === true || object.userData.ghost === true,
       isWall: material => material === wallMat || material === facadeMat,
     }),
     lights: () => [
@@ -6225,13 +6217,13 @@ export function createView(host: HTMLElement, options: ViewOptions = {}): SceneV
     lightBusy = insideLight.working;
     return stepping;
   }
-  // The shaders of the walls and the tall furniture on their way are made ready once the view has been quiet for a moment.
-  const SLIDES_READY_AFTER_MS = 150;
+  // The shaders of the walls on their way are made ready once the view has been quiet for a moment.
+  const FADES_READY_AFTER_MS = 150;
   let lastFastAt = 0;
-  function readySlides(now: number, fast: boolean): void {
+  function readyFades(now: number, fast: boolean): void {
     if (fast || dirty > 1) lastFastAt = now;
-    if (now - lastFastAt < SLIDES_READY_AFTER_MS || inside.drawn || reducedMotion()) return;
-    slides.prepare(`${wallsBuilt}|${thingsVersion}`);
+    if (now - lastFastAt < FADES_READY_AFTER_MS || inside.drawn || reducedMotion()) return;
+    fades.prepare(`${wallsBuilt}|${thingsVersion}`);
   }
   function loop(timestamp = performance.now()): void {
     if (paused) {
@@ -6250,7 +6242,7 @@ export function createView(host: HTMLElement, options: ViewOptions = {}): SceneV
     if (scenery && lightedRealistic !== realMaterials()) applyAmb();
     const glowing = stepGlow();
     const camChanged = camMoved();
-    const sliding = slides.step((now - lastLoopAt) / 1000);
+    const fading = fades.step((now - lastLoopAt) / 1000);
     const animateIsland = !!scenery && !reducedMotion();
     const ambient = animateIsland ? sceneryClock.ready(timestamp) : tickDevices() && now - drawnAt >= 41;
     const covering = stepCovers();
@@ -6268,8 +6260,8 @@ export function createView(host: HTMLElement, options: ViewOptions = {}): SceneV
     const driving = stepRovers();
     const solarFading = stepSolar(now);
     const devicesMove = covering || lifting || swinging || driving || solarFading;
-    const fast = tweening || damping || glowing || camChanged || eyeMoving || sliding || devicesMove;
-    readySlides(now, fast);
+    const fast = tweening || damping || glowing || camChanged || eyeMoving || fading || devicesMove;
+    readyFades(now, fast);
     // the sun stays while the view moves (by hand, damping out or flying) and comes after it once it is still
     camera.getWorldDirection(dir);
     dir.y = 0;
@@ -6302,9 +6294,9 @@ export function createView(host: HTMLElement, options: ViewOptions = {}): SceneV
     renderer.shadowMap.needsUpdate = shadows.takeUpdate();
     // a robot vacuum or a door on its way moves a solid thing: the still frames' occlusion no longer fits
     if (driving || swinging) sceneVersion += 1;
-    const viewMoving = slides.busy || now - lastVisibleMoveAt < OCCLUSION_SETTLE_MS;
+    const viewMoving = fades.busy || now - lastVisibleMoveAt < OCCLUSION_SETTLE_MS;
     const settled = unchanged && !viewMoving && !resized && !roofChanged && !renderer.shadowMap.needsUpdate;
-    const undress = slides.dress();
+    const undress = fades.dress();
     sendTablesOnce(renderer);
     noteProgramsNow();
     if (eyeLevel) drawInside(viewMoving);
@@ -6356,7 +6348,7 @@ export function createView(host: HTMLElement, options: ViewOptions = {}): SceneV
     aimPickRay(clientX, clientY);
     const shown = (o: THREE.Object3D): boolean => {
       for (let q: THREE.Object3D | null = o; q; q = q.parent)
-        if (!q.visible || slides.isLeaving(q)) return false;
+        if (!q.visible || fades.isLeaving(q)) return false;
       return true;
     };
     const hit = pickRay
@@ -6435,14 +6427,14 @@ export function createView(host: HTMLElement, options: ViewOptions = {}): SceneV
     resolution.reset();
   }
   /** A picture is taken of the home with its walls where they go, not on their way. */
-  function settleSlides(): void {
-    if (!slides.busy) return;
-    slides.finish();
+  function settleFades(): void {
+    if (!fades.busy) return;
+    fades.finish();
     syncVisibility();
   }
   function snapshot(): HTMLCanvasElement {
     if (renderer.getPixelRatio() !== fullPixelRatio) setPixelRatio(fullPixelRatio);
-    settleSlides();
+    settleFades();
     renderer.shadowMap.needsUpdate = shadows.takeUpdate();
     drawScene(viewCamera());
     return renderer.domElement;
@@ -6453,14 +6445,15 @@ export function createView(host: HTMLElement, options: ViewOptions = {}): SceneV
   const eyeCamera = new THREE.PerspectiveCamera(60, 1, 0.05, 80);
   function eyeShot(eye: EyeView): HTMLCanvasElement {
     if (renderer.getPixelRatio() !== fullPixelRatio) setPixelRatio(fullPixelRatio);
-    settleSlides();
-    for (const side of sides) showForView(side.grp, true);
+    settleFades();
+    for (const side of [...sides, ...belowSides]) {
+      showForView(side.grp, true);
+      side.ghost.show(0);
+    }
     for (const m of fixtures.children) if (m.userData.side && !m.userData.off) showForView(m, true);
     for (const o of [...furn.children, ...belowItems]) {
-      if (o.userData.tall) showForView(o, true);
-      for (const q of o.userData.parts || []) showForView(q, true);
+      if (o.userData.lampTwin !== undefined) showForView(o, true);
     }
-    for (const s of belowSides) showForView(s.grp, true);
     const canvas = renderer.domElement;
     eyeCamera.fov = eye.fov;
     eyeCamera.aspect = (canvas.width || 1) / (canvas.height || 1);

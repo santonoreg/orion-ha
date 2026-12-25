@@ -1,4 +1,8 @@
 {
+ "1.1.0": [
+  "Turning the home, the walls on your side now turn see-through instead of going into the floor, and tall furniture stays in view.",
+  "A floor with others under it shows them open too, with their rooms and furniture and see-through walls on your side, in Preview and on the dashboard."
+ ],
  "0.9.4": [
   "Rooms with no wall between them, like a kitchen and a living room, can be rooms of their own, each with its own area and lights. Press No wall (N) and click where one ends and the next begins: only a dashed border is added.",
   "Remove wall now asks: Two rooms or One room. In Link rooms, Several rooms here divides an open space between its areas. Merging rooms keeps their windows and doors, also at slanted walls, and a new wall no longer cuts an ordinary window."

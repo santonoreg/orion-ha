@@ -158,6 +158,10 @@ In the editor's 3D window, the floor shown is open from above, and the floors un
 with their windows (in **Environment**, whole, with their rooms); terraces and open balconies on them keep their floors
 and railings. A staircase rises through an opening in the floor over it.
 
+As you turn the home, the exterior walls on your side turn see-through, and are solid again once they are behind the rooms.
+In **Preview** and on the dashboard, the floors under the one shown are open too, with their rooms and furniture, and their
+walls on your side turn see-through with it.
+
 In **Preview** and on the dashboard (the Orion Home 3D panel and the card), the floor switch has:
 
 - a tab for each floor, with the home drawn small and its floor filled in. A floor where a light is on carries a dot

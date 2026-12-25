@@ -1,4 +1,8 @@
 {
+ "1.1.0": [
+  "Girando la casa, i muri dal tuo lato diventano trasparenti invece di sparire nel pavimento, e i mobili alti restano visibili.",
+  "Sotto il piano mostrato anche quelli inferiori sono aperti, con stanze, mobili e muri trasparenti dal tuo lato, nell’anteprima e sulla dashboard."
+ ],
  "0.9.4": [
   "Le stanze senza parete in mezzo, come cucina e soggiorno, ora possono essere stanze a sé, ognuna con la sua area e le sue luci. Premi Senza parete (N) e fai clic dove finisce una e inizia l’altra: si aggiunge solo un confine tratteggiato.",
   "Rimuovi parete ora chiede: Due stanze o Una stanza. In Collega stanze, Più stanze qui divide uno spazio aperto tra le sue aree. Unendo le stanze, finestre e porte restano al loro posto, anche con pareti oblique, e una nuova parete non taglia più una finestra normale."

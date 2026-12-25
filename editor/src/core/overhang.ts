@@ -4,8 +4,8 @@
 // floor drawn under the one shown has no ceiling over it.
 
 import pc from 'polygon-clipping';
-import {pointIn} from './geometry.ts';
-import type {MultiPolygon, PlacedOpening, Room, WallBand, WallPlan} from './types.ts';
+import {pointIn, sideOf} from './geometry.ts';
+import type {FacadeSideId, MultiPolygon, PlacedOpening, Room, WallBand, WallPlan} from './types.ts';
 
 /** How far apart two floors' outlines may lie and still count as one wall over the other, metres. */
 export const OVERHANG_TOLERANCE = 0.12;
@@ -141,4 +141,21 @@ export function wallsFacingTheSky(
   } catch {
     return {bands: [], openings: []};
   }
+}
+
+/** The middle of a shape's box. */
+function middleOf(shape: MultiPolygon): [number, number] {
+  const corners = shape.flat(2);
+  const middle = (axis: 0 | 1): number => {
+    const places = corners.map(corner => corner[axis]);
+    return (Math.min(...places) + Math.max(...places)) / 2;
+  };
+  return [middle(0), middle(1)];
+}
+
+/** The side of a floor a piece beside it stands on. */
+export function sideToward(piece: MultiPolygon, floor: MultiPolygon): FacadeSideId {
+  const [pieceX, pieceY] = middleOf(piece);
+  const [floorX, floorY] = middleOf(floor);
+  return sideOf([pieceX - floorX, pieceY - floorY]);
 }

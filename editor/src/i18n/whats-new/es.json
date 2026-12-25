@@ -1,4 +1,8 @@
 {
+ "1.1.0": [
+  "Al girar la casa, las paredes de tu lado se vuelven transparentes en lugar de hundirse en el suelo, y los muebles altos siguen a la vista.",
+  "Bajo la planta mostrada, las inferiores también se ven abiertas, con sus habitaciones, sus muebles y paredes transparentes de tu lado, en la vista previa y en el panel."
+ ],
  "0.9.4": [
   "Las habitaciones sin pared entre ellas, como cocina y salón, ya pueden ser habitaciones propias, cada una con su área y sus luces. Pulsa Sin pared (N) y haz clic donde termina una y empieza la otra: solo se añade un límite discontinuo.",
   "Quitar pared ahora pregunta: Dos habitaciones o Una habitación. En Vincular habitaciones, Varias habitaciones aquí reparte un espacio abierto entre sus áreas. Al unir, las ventanas y puertas se quedan, también en paredes inclinadas, y una pared nueva ya no corta una ventana normal."

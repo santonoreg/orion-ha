@@ -1,4 +1,8 @@
 {
+ "1.1.0": [
+  "Når du drejer huset, bliver væggene på din side gennemsigtige i stedet for at forsvinde ned i gulvet, og høje møbler bliver stående.",
+  "Under den viste etage er de nederste også åbne, med rum, møbler og gennemsigtige vægge på din side, i forhåndsvisningen og på dashboardet."
+ ],
  "0.9.4": [
   "Rum uden væg imellem, som køkken og stue, kan nu være hver sit rum med eget område og lys. Tryk på Ingen væg (N), og klik der, hvor det ene slutter, og det næste begynder: Der kommer kun en stiplet grænse.",
   "Fjern væg spørger nu: To rum eller Ét rum. I Tilknyt rum deler Flere rum her et åbent rum mellem dets områder. Når rum lægges sammen, bliver vinduer og døre siddende, også ved skrå vægge, og en ny væg skærer ikke længere et almindeligt vindue over."

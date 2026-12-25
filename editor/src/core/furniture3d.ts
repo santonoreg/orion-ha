@@ -16452,8 +16452,6 @@ export async function loadKenney(models: Record<string, string>): Promise<void> 
     kenney.set(c.id, holder);
   }
 }
-/** Over this height (top, metres above the floor) a built-in run hides with its back to the camera (scene.ts: tall furniture too). */
-const TALL_HIDES_ABOVE = 1.5;
 // ---------- built-in wardrobe (runs.ts) ----------
 // The shape comes ready-made in the plan (item.geo, x/y — plan): the carcass is a prism along the outline, the plinth is recessed, doors run along the front
 // of each wall. Each wall is its own part: 3D hides the one facing away from the camera, like tall furniture (userData.ry).
@@ -16868,7 +16866,6 @@ function runObject(item: Item3d, c: Entry): THREE.Group {
   };
   const out = new THREE.Group();
   const z = zOf(item);
-  out.userData.parts = [];
   for (const s of geo?.sides || []) {
     const inner = new THREE.Group();
     RUN_LOOK[c.id](inner, s, {h, v, fronts: item.fronts, M});
@@ -16876,11 +16873,7 @@ function runObject(item: Item3d, c: Entry): THREE.Group {
     const b = bake(inner);
     realize(b, item, c);
     b.position.y = z;
-    b.userData.ry = s.ry;
     out.add(b);
-    // only a tall run hides (a wardrobe, wall cabinets up the wall), as tall furniture does: a run of base cabinets stays,
-    // else a kitchen along an exterior wall lost its cabinets and kept its cooktop and dishwasher standing alone
-    if (z + h > TALL_HIDES_ABOVE) out.userData.parts.push(b);
   }
   return out;
 }

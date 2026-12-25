@@ -1,4 +1,8 @@
 {
+ "1.1.0": [
+  "Ao rodar a casa, as paredes do seu lado ficam transparentes em vez de descerem para o chão, e os móveis altos continuam visíveis.",
+  "Por baixo do piso mostrado, os inferiores também aparecem abertos, com divisões, móveis e paredes transparentes do seu lado, na pré-visualização e no painel."
+ ],
  "0.9.4": [
   "Cômodos sem parede entre eles, como cozinha e sala, agora podem ser cômodos separados, cada um com sua área e suas luzes. Toque em Sem parede (N) e clique onde um termina e o outro começa: só um limite tracejado é adicionado.",
   "Remover parede agora pergunta: Dois cômodos ou Um cômodo. Em Vincular cômodos, Vários cômodos aqui divide um espaço aberto entre suas áreas. Ao unir cômodos, janelas e portas ficam no lugar, mesmo em paredes inclinadas, e uma parede nova não corta mais uma janela comum."

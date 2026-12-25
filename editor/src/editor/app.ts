@@ -104,6 +104,7 @@ import {
   planFurniture,
   planSpots,
   roomReadings,
+  type FloorsUnder,
   type WholeHomeLayout,
 } from '../core/plan-scene.ts';
 import {createPath, fitProgressLine} from './wizard-path.ts';
@@ -1801,9 +1802,10 @@ export function createApp({haLights, ha, photos, picture}: AppOptions): Editor {
   // behind them; closed blocks with dark panes under a real top floor looked like two houses (the owner's screenshot, 2026-12-24).
   const environmentOutside = (): boolean =>
     !look && ed.mode.id === 'outside' && ed.view.outsideViewOn() && hasStoreys(ed.plan);
-  const floorsBelowShown = (): WholeHomeLayout | null => {
+  const floorsBelowShown = (): FloorsUnder | null => {
     if (environmentOutside()) return 'stacked';
-    if (!wholeShown()) return null;
+    // a floor by itself: open to the one under it in Preview, as on the dashboard; while it is drawn, quiet blocks
+    if (!wholeShown()) return look ? 'open' : null;
     return ed.island?.active && outsideLook ? 'stacked' : wholeLayout;
   };
   // stacked or side by side, as the viewer last chose, in this browser (a stack until then)
