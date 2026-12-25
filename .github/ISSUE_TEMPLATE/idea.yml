@@ -6,7 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Have a look at the [roadmap](https://github.com/santonoreg/orion-home-3d#roadmap) first: if it is already there, a 👍 on an existing issue or a comment with your case helps more than a new one.
+        Have a look at the [roadmap](https://github.com/santonoreg/orion-ha#roadmap) first: if it is already there, a 👍 on an existing issue or a comment with your case helps more than a new one.
   - type: textarea
     id: idea
     attributes:

@@ -4,10 +4,10 @@
   "codeowners": ["@santonoreg"],
   "config_flow": true,
   "dependencies": ["frontend", "http", "panel_custom", "websocket_api"],
-  "documentation": "https://github.com/santonoreg/orion-home-3d",
+  "documentation": "https://github.com/santonoreg/orion-ha",
   "integration_type": "service",
   "iot_class": "calculated",
-  "issue_tracker": "https://github.com/santonoreg/orion-home-3d/issues",
+  "issue_tracker": "https://github.com/santonoreg/orion-ha/issues",
   "requirements": [],
   "single_config_entry": true,
   "version": "1.0.0"

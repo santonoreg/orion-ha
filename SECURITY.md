@@ -4,4 +4,4 @@ Orion Home 3D runs inside your Home Assistant. Its integration stores the plan a
 
 ## Reporting a vulnerability
 
-Please do not open a public issue for a security problem. Report it privately: [Report a vulnerability](https://github.com/santonoreg/orion-home-3d/security/advisories/new).
+Please do not open a public issue for a security problem. Report it privately: [Report a vulnerability](https://github.com/santonoreg/orion-ha/security/advisories/new).

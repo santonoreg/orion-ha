@@ -12,7 +12,7 @@ picture that is missing or slow. Each part points to the page that tells more.
 
 An answer from the developer shows in the editor the next time you open it, in the browser you sent the report from:
 the key to the answer is kept there. You can also open an
-[issue on GitHub](https://github.com/santonoreg/orion-home-3d/issues).
+[issue on GitHub](https://github.com/santonoreg/orion-ha/issues).
 
 ## The plan is not saved
 

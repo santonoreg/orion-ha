@@ -3,7 +3,7 @@
 <p align="center"><b>A live 3D floor plan of your home, right inside Home Assistant.</b><br>
 Draw it over a photo of your plan, and every light, door, curtain, heater and sensor shows up where it really is.</p>
 
-Orion Home 3D is an independent project that grew out of [Home Twin](https://github.com/Alex-2t/home-twin) by Alex-2t, from its version 0.9.4 and the work after it, and keeps its whole history. It is not affiliated with Home Twin or supported by its author: please report problems with Orion Home 3D [here](https://github.com/santonoreg/orion-home-3d/issues).
+Orion Home 3D is an independent project that grew out of [Home Twin](https://github.com/Alex-2t/home-twin) by Alex-2t, from its version 0.9.4 and the work after it, and keeps its whole history. It is not affiliated with Home Twin or supported by its author: please report problems with Orion Home 3D [here](https://github.com/santonoreg/orion-ha/issues).
 
 <img alt="A two-storey house in 3D in Home Assistant, its lamps and doors live" src="docs/images/hero.webp">
 
@@ -15,7 +15,7 @@ Orion Home 3D is an independent project that grew out of [Home Twin](https://git
 
 ## Install
 
-1. In Home Assistant: Marketplace → **Add from link** (before 2026.11: HACS → ⋮ → **Custom repositories**, type **Integration**) → `https://github.com/santonoreg/orion-home-3d`. **Download** it, then restart Home Assistant.
+1. In Home Assistant: Marketplace → **Add from link** (before 2026.11: HACS → ⋮ → **Custom repositories**, type **Integration**) → `https://github.com/santonoreg/orion-ha`. **Download** it, then restart Home Assistant.
 2. **Settings → Devices & services → Add integration → Orion Home 3D**.
 3. The editor is **Orion Home 3D** in the sidebar. The card on any dashboard is `type: custom:orion-home-3d-card`; with several floors, `floor: Upstairs` (the floor's name) opens it on that floor.
 

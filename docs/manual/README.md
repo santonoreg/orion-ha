@@ -44,4 +44,4 @@ This manual tells what each part of the editor does and how to use it. Each page
 - [Troubleshooting](troubleshooting.md): a lamp that does not answer, an old iPad, a slow tablet.
 - [Plan file format](../plan-format.md): the plan's JSON, for developers and tools.
 
-Found something wrong or missing? Open an [issue](https://github.com/santonoreg/orion-home-3d/issues).
+Found something wrong or missing? Open an [issue](https://github.com/santonoreg/orion-ha/issues).

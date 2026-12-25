@@ -167,6 +167,6 @@ if (!customElements.get('orion-home-3d-card')) {
     name: 'Orion Home 3D',
     description: 'Your home in 3D, live: lights, climate, curtains and sensors.',
     preview: false,
-    documentationURL: 'https://github.com/santonoreg/orion-home-3d',
+    documentationURL: 'https://github.com/santonoreg/orion-ha',
   });
 }
