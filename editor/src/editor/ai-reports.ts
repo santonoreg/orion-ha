@@ -34,7 +34,7 @@ export interface AccountReport {
 
 // Where this browser keeps when the list was last opened: a pin that moved on since puts a dot on the account (this
 // browser's convenience only; nothing is lost without it).
-const SEEN_KEY = 'home-twin:reports-seen';
+const SEEN_KEY = 'orion-home-3d:reports-seen';
 
 /** What a report says of where it stands, with the developer's note: the same words on the pin and in the list. */
 export function reportStatusWords(status: ReportStatus, note?: string): string {

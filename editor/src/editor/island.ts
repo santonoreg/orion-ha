@@ -165,7 +165,7 @@ export function bindIsland(ed: LookEditor, editor?: Editor, cardId?: () => strin
             ed.view.setLandscape(layer, interior);
             return layer.ready;
           })
-          .catch(error => console.warn('Home Twin island:', error));
+          .catch(error => console.warn('Orion Home 3D island:', error));
       editor?.update();
     },
   };

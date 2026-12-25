@@ -224,7 +224,7 @@ export function outsideMode(ed: Editor): OutsideMode {
   let saidFailed = false;
   // The roof controls are rebuilt after a change. Keep their disclosure and its open state.
   const roofSection = el<HTMLDetailsElement>(
-    `<details class="env-section" id="roof-section" name="home-twin-finishes"></details>`,
+    `<details class="env-section" id="roof-section" name="orion-home-3d-finishes"></details>`,
   );
 
   const roof = (): RoofPlan | null => ed.plan.roof ?? null;

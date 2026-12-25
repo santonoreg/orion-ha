@@ -5,10 +5,13 @@ import {buildOf, noticeLang, watchBuild} from '../frontend-build.ts';
 import type {Hass, HassMessage} from '../core/types.ts';
 
 test('the build is the folder of the address the integration serves a file at', () => {
-  assert.equal(buildOf('http://ha.local:8123/home_twin_static/3f9a0c12be47/panel.js'), '3f9a0c12be47');
-  assert.equal(buildOf('https://x.ui.nabu.casa/home_twin_static/3f9a0c12be47/card-app.js'), '3f9a0c12be47');
+  assert.equal(buildOf('http://ha.local:8123/orion_home_3d_static/3f9a0c12be47/panel.js'), '3f9a0c12be47');
+  assert.equal(
+    buildOf('https://x.ui.nabu.casa/orion_home_3d_static/3f9a0c12be47/card-app.js'),
+    '3f9a0c12be47',
+  );
   // the address before builds had folders, the standalone app, another integration's file
-  assert.equal(buildOf('http://ha.local:8123/home_twin_static/card.js?v=1794633260'), null);
+  assert.equal(buildOf('http://ha.local:8123/orion_home_3d_static/card.js?v=1794633260'), null);
   assert.equal(buildOf('http://localhost:8766/index.html'), null);
   assert.equal(buildOf('http://ha.local:8123/hacsfiles/other/card.js'), null);
 });
@@ -23,7 +26,7 @@ test('the notice is in HA’s language, its base, or English', () => {
   assert.equal(noticeLang(undefined, languages), 'en');
 });
 
-/** A hass whose home_twin/frontend/subscribe the test drives: send() is HA telling the build it serves. */
+/** A hass whose orion_home_3d/frontend/subscribe the test drives: send() is HA telling the build it serves. */
 function fakeHass(answer: 'ok' | 'unknown'): {
   hass: Hass;
   send: (message: unknown) => void;
@@ -55,7 +58,7 @@ test('a newer build is told once; the same build, or a message without one, is n
   const told: string[] = [];
   watchBuild(hass, 'aaaaaaaaaaaa', build => told.push(build));
   await Promise.resolve();
-  assert.deepEqual(asked, [{type: 'home_twin/frontend/subscribe'}]);
+  assert.deepEqual(asked, [{type: 'orion_home_3d/frontend/subscribe'}]);
   send({build: 'aaaaaaaaaaaa'});
   send({});
   assert.deepEqual(told, []);
@@ -88,5 +91,5 @@ test('the editor says it is open, so the integration keeps its panel where it is
   const {hass, asked} = fakeHass('ok');
   watchBuild(hass, 'aaaaaaaaaaaa', () => {}, {panel: true});
   await Promise.resolve();
-  assert.deepEqual(asked, [{type: 'home_twin/frontend/subscribe', panel: true}]);
+  assert.deepEqual(asked, [{type: 'orion_home_3d/frontend/subscribe', panel: true}]);
 });

@@ -1,0 +1,14 @@
+{
+  "domain": "orion_home_3d",
+  "name": "Orion Home 3D",
+  "codeowners": ["@santonoreg"],
+  "config_flow": true,
+  "dependencies": ["frontend", "http", "panel_custom", "websocket_api"],
+  "documentation": "https://github.com/santonoreg/orion-home-3d",
+  "integration_type": "service",
+  "iot_class": "calculated",
+  "issue_tracker": "https://github.com/santonoreg/orion-home-3d/issues",
+  "requirements": [],
+  "single_config_entry": true,
+  "version": "1.0.0"
+}

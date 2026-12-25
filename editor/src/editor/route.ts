@@ -3,11 +3,11 @@
 //   standalone (hashRouter): a hash — it works on any static hosting (the online demo) without server rules
 //     (none) — the start screen · #/plan … #/preview — your plan · #/example/<id>/<page> — an example (no page — Preview, an example opens in it)
 //     · #/gallery — the gallery of homes · #/home/<id> — a home the gallery publishes, opened in Preview (a link to share it)
-//   Home Assistant (haRouter): the panel's own path, as HA's own panels have — /home-twin, /home-twin/lights …
+//   Home Assistant (haRouter): the panel's own path, as HA's own panels have — /orion-home-3d, /orion-home-3d/lights …
 // A router: read() — the route in the address; write(route, push) — show one (push — a new step in the history, else the step is corrected);
 // listen(cb) — the address was changed from outside (Back / Forward, a typed or followed link).
 // The AI build is a page of its own over the editor, a step in the history too: Back closes it, Forward opens it again.
-//   standalone: ?ai=new — the upload, ?build=<id> — a build (beside the editor's hash) · Home Assistant: /home-twin/ai, /home-twin/ai/<id>
+//   standalone: ?ai=new — the upload, ?build=<id> — a build (beside the editor's hash) · Home Assistant: /orion-home-3d/ai, /orion-home-3d/ai/<id>
 export const PAGES = ['plan', 'furniture', 'lights', 'devices', 'sensors', 'outside', 'preview'] as const;
 
 /** A page in the address. */
@@ -49,7 +49,7 @@ export interface Router {
  * The page changed by Back / Forward or a followed link (flows.ts): a dialog over the page it left closes, so it does not wait
  * under the page shown now and come back over another one. Gives the way to stop listening, for a dialog closed otherwise.
  */
-const ADDRESS_CHANGED = 'home-twin-address-changed';
+const ADDRESS_CHANGED = 'orion-home-3d-address-changed';
 export function closeOnAddressChange(close: () => void): () => void {
   addEventListener(ADDRESS_CHANGED, close, {once: true});
   return () => removeEventListener(ADDRESS_CHANGED, close);
@@ -59,11 +59,11 @@ export const tellAddressChanged = (): void => {
 };
 
 /** The mark on the history step the AI build was opened with: its in-app Back goes back to the step before it. */
-export const AI_STEP = 'home-twin-ai';
+export const AI_STEP = 'orion-home-3d-ai';
 /** Whether this history step was made by opening the AI build. */
 export const isAiStep = (state: unknown): boolean =>
-  typeof state === 'object' && state !== null && (state as {homeTwin?: unknown}).homeTwin === AI_STEP;
-const aiStepState = {homeTwin: AI_STEP};
+  typeof state === 'object' && state !== null && (state as {orionHome3D?: unknown}).orionHome3D === AI_STEP;
+const aiStepState = {orionHome3D: AI_STEP};
 
 /** The route HA sets on the panel: the panel's own path, and the rest of the address. */
 export interface PanelRoute {
@@ -101,7 +101,7 @@ export const parsePanelPath = (path: string | null | undefined): Route | null =>
   return isPage(p) ? {ex: null, page: p} : null;
 };
 
-// The AI build in the panel's path: /home-twin/ai — the upload, /home-twin/ai/<build> — that build. A build's id as the service
+// The AI build in the panel's path: /orion-home-3d/ai — the upload, /orion-home-3d/ai/<build> — that build. A build's id as the service
 // gives it: letters, digits and hyphens.
 const AI_PATH = /^ai(?:\/([A-Za-z0-9-]+))?$/;
 export function parsePanelAi(path: string | null | undefined): AiPage | null {
@@ -152,7 +152,7 @@ export function hashRouter(): Router {
   };
 }
 
-// panel: <home-twin-panel> — HA sets route {prefix, path} on it and sets it again when the address changes. We go to another page as HA's
+// panel: <orion-home-3d-panel> — HA sets route {prefix, path} on it and sets it again when the address changes. We go to another page as HA's
 // navigate() does: the history of HA's window (the panel is in an iframe of the same origin) and 'location-changed' on it.
 // HA passes the route on to the panel a moment later, so each of our own writes comes back as a route too, and after two quick
 // writes the first one comes back when the address is already the second. Neither is a change from outside: answering them
@@ -163,7 +163,7 @@ export function haRouter(panel: {route?: PanelRoute | null}): PanelRouter {
   // the editor's page as last written, and the AI build's page over it, if open
   let editorRoute: Route | null = parsePanelPath(panel.route?.path);
   let ai: AiPage | null = parsePanelAi(panel.route?.path);
-  const prefix = (): string => panel.route?.prefix || '/home-twin';
+  const prefix = (): string => panel.route?.prefix || '/orion-home-3d';
   const trim = (path: string): string => (path.length > 1 ? path.replace(/\/+$/, '') : path);
   const page = (): Window => window.parent || window;
   const addressNow = (): string | null => {

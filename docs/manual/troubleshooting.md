@@ -1,18 +1,18 @@
 # Troubleshooting
 
-What to do when something in Home Twin does not work as expected: a message you see, a lamp that does not answer, a 3D
+What to do when something in Orion Home 3D does not work as expected: a message you see, a lamp that does not answer, a 3D
 picture that is missing or slow. Each part points to the page that tells more.
 
 ## Tell us about a problem
 
 1. Click the bug button beside **Saved** at the top right (**Report a problem**). It shows where the editor can reach
-   Home Twin's service.
+   Orion Home 3D's service.
 2. Say what happened, add pictures if they help, and leave **Attach my plan** ticked so the developer sees your home.
 3. Send it. The line above **Cancel** says what else goes with it: the app version, your browser and the like.
 
 An answer from the developer shows in the editor the next time you open it, in the browser you sent the report from:
 the key to the answer is kept there. You can also open an
-[issue on GitHub](https://github.com/Alex-2t/home-twin/issues).
+[issue on GitHub](https://github.com/santonoreg/orion-home-3d/issues).
 
 ## The plan is not saved
 
@@ -27,7 +27,7 @@ The top right says **Saved** while your plan is safe. When it says **Not saved**
 while you worked. **Load from HA** opens that plan and drops what you changed here; **Keep mine** saves yours over it.
 See [Versions and backups](versions.md#two-windows-at-once).
 
-**Home Twin was updated** with **Reload**: Home Assistant now has a newer Home Twin, or a newer Home Twin saved the plan
+**Orion Home 3D was updated** with **Reload**: Home Assistant now has a newer Orion Home 3D, or a newer Orion Home 3D saved the plan
 in another window. Click **Reload**. Until you do, this editor does not save over a plan of the newer kind.
 
 Opened another plan or an example by mistake? **Restore previous plan** in the menu behind the house button brings back
@@ -39,7 +39,7 @@ the one you had (see [Start a home](start.md#start-over-or-open-another-plan)). 
   plan can be built. Click the note to select the room, then fix it or undo. A room that overlaps another, crosses
   itself, or has a side under 5 cm stops the 3D. See [Walls and rooms](walls-and-rooms.md).
 - **Walls failed to build — 3D shows the previous plan**: undo your last change (⌘Z / Ctrl+Z) and try it another way.
-- **This browser is too old for Home Twin**, with **It needs Safari 16.2 (iOS 16.2), Chrome 111 or newer. Update this
+- **This browser is too old for Orion Home 3D**, with **It needs Safari 16.2 (iOS 16.2), Chrome 111 or newer. Update this
   device or use another one.** It shows in place of the panel, the card or the editor, often on a wall tablet left on an
   old iOS. Update the tablet, or use another one.
 
@@ -57,7 +57,7 @@ On an old tablet, pick a lighter picture yourself. See [The 3D view](3d-view.md)
 ## A lamp or device does not answer
 
 After a tap, a tile says **Turning on…** while it waits for Home Assistant, and **No response** when the device has not
-changed after 8 seconds, or Home Assistant refused the command. Home Twin only sends the command: check the device in
+changed after 8 seconds, or Home Assistant refused the command. Orion Home 3D only sends the command: check the device in
 Home Assistant (its power, its Zigbee or Wi-Fi connection, its integration). The tile shows the state again once the
 device answers.
 
@@ -79,7 +79,7 @@ the build: [The AI build](ai-build.md).
 
 ## Questions
 
-**My smart plug shows up as a light.** Tell Home Twin what it powers: see
+**My smart plug shows up as a light.** Tell Orion Home 3D what it powers: see
 [Switches and smart plugs](switches.md#move-a-switch-between-lights-and-devices).
 
 **A lamp is on in Home Assistant but dark in 3D.** Check in **Lights** that the lamp is placed and linked to that light.
@@ -91,4 +91,4 @@ tablet.
 **I lost my plan.** Look in **Version history** on the start screen or in the menu (see
 [Versions and backups](versions.md)), and try **Restore previous plan**.
 
-_Checked against Home Twin 0.7.0 and later changes (20 December 2026)._
+_Checked against Orion Home 3D 0.7.0 and later changes (20 December 2026)._

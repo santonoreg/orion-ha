@@ -23,7 +23,7 @@ const SETTLE_MS = 1200;
 // as its integrations give them in every language.
 const KEPT = [
   'Home Assistant',
-  'Home Twin',
+  'Orion Home 3D',
   'HACS',
   'CO₂',
   'CO2',
@@ -114,7 +114,7 @@ async function shownTexts(devTools: DevTools, pageUrl: string, id: string, lang:
     await devTools.call(
       'Page.addScriptToEvaluateOnNewDocument',
       {
-        source: `localStorage.setItem('home-twin-editor:ui', JSON.stringify({lang: ${JSON.stringify(lang)}}))`,
+        source: `localStorage.setItem('orion-home-3d-editor:ui', JSON.stringify({lang: ${JSON.stringify(lang)}}))`,
       },
       sessionId,
     );

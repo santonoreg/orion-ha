@@ -17,7 +17,7 @@
  "0.9.0": [
   "Deuren met een deursensor gaan in 3D open en dicht, elk met een eigen vorm en kleur. Een zadeldak draait met 90° draaien dwars op het huis, een trap kan een spiltrap zijn met spullen eronder, en een plat dak bedekt de muren naast een open terras.",
   "Thermostaten, radiatoren, ventilatoren, luchtbevochtigers en meer uit Home Assistant staan op de plattegrond en tonen in 3D wat ze doen. Op het dashboard neemt een airco of thermostaat één regel of de draaiknop, ook op een eigen kaart, en kamers sleep je in je eigen volgorde.",
-  "Home Twin spreekt Deens. Verbeteren met AI corrigeert nu ook muren, deuren en ramen: vergelijk beide plannen en neem het nieuwe of houd het jouwe. De dakkleur in een planbestand wordt nu gecontroleerd: een schadelijk bestand kon eerder een script in de editor uitvoeren."
+  "Orion Home 3D spreekt Deens. Verbeteren met AI corrigeert nu ook muren, deuren en ramen: vergelijk beide plannen en neem het nieuwe of houd het jouwe. De dakkleur in een planbestand wordt nu gecontroleerd: een schadelijk bestand kon eerder een script in de editor uitvoeren."
  ],
  "0.8.0": [
   "Omgeving vervangt Buiten: het dak en meerdere dashboards, elk met een eigen weergave. Een nieuwe woning vraagt niet meer naar huis of appartement. Het zwevende eiland volgt de lokale tijd en het weer uit Home Assistant of je keuze; ’s nachts fantasiewezens, lichtslingers op jouw data.",
@@ -33,7 +33,7 @@
   "Gebruiksstatistieken staan uit tot je ja zegt: de editor vraagt het één keer, en in Instellingen (⋯) zet je ze aan of uit."
  ],
  "0.6.2": [
-  "De editor meldt wanneer er een nieuwere Home Twin is, met wat er veranderd is en een knop naar Instellingen → Updates."
+  "De editor meldt wanneer er een nieuwere Orion Home 3D is, met wat er veranderd is en een knop naar Instellingen → Updates."
  ],
  "0.6.1": [
   "De meubelcatalogus toont elke stijl als eigen kaart, gegroepeerd per soort, en zoeken vindt een stijl op naam."

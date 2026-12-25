@@ -13,7 +13,7 @@ A key may end in a `|context` suffix, e.g. `Open|verb` or `Rectangular|feminine`
 - **Units — metric, with the language's abbreviations:** cm, m, m². The code inserts the decimal separator.
 - **Wall labels** (`TEMP.`, `HUM.`, `CO₂, PPM`, `POWER`…) — upper case and short.
 - **Furniture:** names as in IKEA catalogues in that language; search tags (`tags`, words separated by spaces) — not literal, but the words people search with there (synonyms separated by spaces). Soft hyphens `­` in keys need not be repeated; long German words may get their own.
-- **Do not translate:** Home Assistant, Home Twin, HACS, key names (Shift, Tab, Delete, ⌘Z), CO₂, PM2.5, ppm, `°`, `%`.
+- **Do not translate:** Home Assistant, Orion Home 3D, HACS, key names (Shift, Tab, Delete, ⌘Z), CO₂, PM2.5, ppm, `°`, `%`.
 
 ## Home Assistant terms
 

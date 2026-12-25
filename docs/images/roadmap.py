@@ -85,7 +85,7 @@ def draw(theme_name: str) -> str:
     parts.append(
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{WIDTH}" height="{HEIGHT}" viewBox="0 0 {WIDTH} {HEIGHT}" font-family="{FONT}">'
     )
-    parts.append("<title>Home Twin roadmap</title>")
+    parts.append("<title>Orion Home 3D roadmap</title>")
 
     # the road behind: solid accent; the road ahead: dashed and quiet
     parts.append(

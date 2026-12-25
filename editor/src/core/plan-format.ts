@@ -61,11 +61,11 @@ export function upgradeFormat(plan: PlanJson): number {
   return PLAN_VERSION;
 }
 
-/** A plan file of a newer format than this editor reads (readPlan): the user is told to update Home Twin. */
+/** A plan file of a newer format than this editor reads (readPlan): the user is told to update Orion Home 3D. */
 export class NewerPlanError extends Error {
   readonly version: number;
   constructor(version: number) {
-    super(`The plan is format ${version}; this Home Twin reads up to format ${PLAN_VERSION}`);
+    super(`The plan is format ${version}; this Orion Home 3D reads up to format ${PLAN_VERSION}`);
     this.name = 'NewerPlanError';
     this.version = version;
   }
@@ -73,4 +73,4 @@ export class NewerPlanError extends Error {
 
 /** What the user is told when a home is of a newer format than this editor reads. */
 export const newerPlanText = (): string =>
-  t('This home was made in a newer version of Home Twin. Update Home Twin to open it.');
+  t('This home was made in a newer version of Orion Home 3D. Update Orion Home 3D to open it.');

@@ -1,4 +1,4 @@
-// The editor in the Home Assistant panel: real HA (editor/ha-live.ts), the plan and its photo stored in HA (the home_twin integration), no demo apartment.
+// The editor in the Home Assistant panel: real HA (editor/ha-live.ts), the plan and its photo stored in HA (the orion_home_3d integration), no demo apartment.
 // Loaded from ha-panel.ts after the HA user's language is set.
 import './i18n/boot.ts';
 import {installIsland} from './editor/island.ts';
@@ -8,13 +8,12 @@ import {browserPhotos, browserPhotosFor, storeyPhotos} from './editor/underlay.t
 import {t, setFormats} from './i18n/i18n.ts';
 import {haRouter, parsePanelAi} from './editor/route.ts';
 import {buildOf, reloadPanel, showEditorUpdateNotice, watchBuild} from './frontend-build.ts';
-import {aiBuildInPanel} from './editor/ai-from-ha.ts';
 import {sameHome} from './core/storeys.ts';
 import type {Hass} from './core/types.ts';
 import type {Editor} from './editor/editor-types.ts';
 import type {PanelRoute, PanelRouter} from './editor/route.ts';
 
-/** The <home-twin-panel> element (ha-panel.ts) as the editor reads it. */
+/** The <orion-home-3d-panel> element (ha-panel.ts) as the editor reads it. */
 export interface PanelHost {
   readonly hass: Hass | undefined;
   readonly route: PanelRoute | undefined;
@@ -60,9 +59,9 @@ export async function start(panel: PanelHost): Promise<PanelApp> {
   };
   // HA serves a newer build of the panel (an update without a restart, D-097): this one keeps working — the integration does not
   // move an open panel — and “Reload” brings the new one. The same when HA's plan is of a newer format than this editor writes
-  // (D-121): a newer Home Twin saved it in another window, and this one stops saving.
+  // (D-121): a newer Orion Home 3D saved it in another window, and this one stops saving.
   const showUpdated = (): void => {
-    const words = {text: t('Home Twin was updated'), reload: t('Reload')};
+    const words = {text: t('Orion Home 3D was updated'), reload: t('Reload')};
     showEditorUpdateNotice(words, () => reloadPanel(hass()));
   };
   const status = (): void => ed?.syncSave?.();
@@ -84,7 +83,7 @@ export async function start(panel: PanelHost): Promise<PanelApp> {
       return (await plans.load(null)).plan ?? null;
     },
   });
-  // the page in the panel's path (/home-twin/lights …, D-066): HA sets route on the panel, ha-panel.ts passes it on
+  // the page in the panel's path (/orion-home-3d/lights …, D-066): HA sets route on the panel, ha-panel.ts passes it on
   const router = haRouter(panel);
   ed = await boot({
     ha,
@@ -116,9 +115,9 @@ export async function start(panel: PanelHost): Promise<PanelApp> {
   // the subscription is made on HA's page's connection, which outlives this iframe: it is ended when the panel closes (below)
   const stopWatchingBuild = watchBuild(hass(), buildOf(import.meta.url), showUpdated, {panel: true});
   loadCardInHaPage();
-  // The AI build (D-132): its screens here, its requests through the integration, which holds the account
-  // a reload on the AI build's page (/home-twin/ai…) opens it again
-  void aiBuildInPanel(ed, hass(), parsePanelAi(panel.route?.path));
+  // Orion Home 3D has no AI build and no server of its own: the editor sends nothing outside Home Assistant.
+  // An address of the AI build's page (/orion-home-3d/ai…) goes back to the editor's page.
+  if (parsePanelAi(panel.route?.path)) ed.flows.aiLeft();
   addEventListener('pagehide', () => {
     plans.flush();
     photos.flush();
@@ -136,8 +135,8 @@ export async function start(panel: PanelHost): Promise<PanelApp> {
         status();
       }
       const dark = !!h.themes?.darkMode;
-      if (dark !== globalThis.HOME_TWIN_DARK) {
-        globalThis.HOME_TWIN_DARK = dark;
+      if (dark !== globalThis.ORION_HOME_3D_DARK) {
+        globalThis.ORION_HOME_3D_DARK = dark;
         ed.applyTheme?.();
       }
     },
@@ -154,7 +153,7 @@ function loadCardInHaPage(): void {
   const page = window.parent;
   if (page === window) return;
   try {
-    if (page.customElements.get('home-twin-card')) return;
+    if (page.customElements.get('orion-home-3d-card')) return;
     const script = page.document.createElement('script');
     script.type = 'module';
     script.src = new URL('./card.js', import.meta.url).href; // beside panel.js: the same build (serve.py)

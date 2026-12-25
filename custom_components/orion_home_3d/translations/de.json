@@ -2,15 +2,15 @@
   "config": {
     "step": {
       "user": {
-        "title": "Home Twin",
+        "title": "Orion Home 3D",
         "description": "Zeichnen Sie Ihr Zuhause, platzieren Sie Lampen, Geräte und Sensoren und sehen Sie es live in 3D."
       }
     },
     "create_entry": {
-      "default": "[Zuhause zeichnen](/home-twin). Später öffnen Sie **Home Twin** in der Seitenleiste."
+      "default": "[Zuhause zeichnen](/orion-home-3d). Später öffnen Sie **Orion Home 3D** in der Seitenleiste."
     },
     "abort": {
-      "single_instance_allowed": "Home Twin ist bereits eingerichtet."
+      "single_instance_allowed": "Orion Home 3D ist bereits eingerichtet."
     }
   }
 }

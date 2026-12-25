@@ -5,13 +5,13 @@
 // no pictures, no devices, no places. On our site the first event also says which site linked here (its domain only) and the
 // link's ref or utm_source; in Home Assistant's panel neither (the address there is the owner's own).
 // From Home Assistant's panel the events never go with the account: the integration sends them without its session
-// (custom_components/home_twin/ai.py PATHS_WITHOUT_ACCOUNT), and the panel starts them only when the integration says that it
-// does (ai-from-ha.ts). On our site the browser sends its session with them, so a signed-in visitor's are tied to the account.
+// (custom_components/orion_home_3d/ai.py PATHS_WITHOUT_ACCOUNT), and the panel starts them only when the integration says that it
+// does. On our site the browser sends its session with them, so a signed-in visitor's are tied to the account.
 // Each kind is told once per page load, but 'furniture': it goes at the first piece placed by hand, then with the pieces
 // placed since, every HEARTBEAT_SECONDS and when the page goes out of sight. A piece is told only as its catalog card and
 // the kind of room it went into (a bedroom, a kitchen), never the room's own name or where in it.
 // 'builder' says where the visitor's own home stands in the builder (the owner, 2026-12-16: how far people got, whether they
-// made a dashboard): which steps are begun, done or put off, whether the Home Twin dashboard is there (Home Assistant only),
+// made a dashboard): which steps are begun, done or put off, whether the Orion Home 3D dashboard is there (Home Assistant only),
 // and how many rooms, pieces of furniture, lights, devices and sensors the home has. Only step names and counts. It goes
 // when it changed, checked with the heartbeat and when the page goes out of sight; examples and published homes never.
 // While the page is in sight, a heartbeat ('here') every HEARTBEAT_SECONDS lets the developer's live view show who is in
@@ -59,7 +59,7 @@ export type BuilderStepState = 'started' | 'done' | 'later';
 export interface BuilderNote {
   /** The steps begun, done or put off; a step not begun is not there. */
   steps: Partial<Record<OnboardingStepId, BuilderStepState>>;
-  /** In Home Assistant: whether the Home Twin dashboard is there; null on the site, which has none. */
+  /** In Home Assistant: whether the Orion Home 3D dashboard is there; null on the site, which has none. */
   dashboard: boolean | null;
   counts: {rooms: number; furniture: number; lights: number; devices: number; sensors: number};
 }
@@ -83,12 +83,12 @@ export interface VisitNote {
 export type StatsChoice = 'yes' | 'no';
 
 // Where this browser keeps its visitor id on our site.
-const VISITOR_STORE = 'home-twin:visitor';
+const VISITOR_STORE = 'orion-home-3d:visitor';
 // And in Home Assistant's panel. Releases before 0.9.1 kept it under the site's name there and sent it with the account's
 // session, so the service may know whose that id is: the panel has a new id of its own, and the old one is forgotten.
-const PANEL_VISITOR_STORE = 'home-twin:stats-visitor';
+const PANEL_VISITOR_STORE = 'orion-home-3d:stats-visitor';
 // Where this browser keeps its answer to "Share usage statistics?".
-const CHOICE_STORE = 'home-twin:stats';
+const CHOICE_STORE = 'orion-home-3d:stats';
 const VISITOR_ID = /^[A-Za-z0-9_-]{8,40}$/;
 const VISITOR_BYTES = 12;
 // How often the page says it is still here while in sight.

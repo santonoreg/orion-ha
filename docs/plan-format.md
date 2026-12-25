@@ -5,7 +5,7 @@ A home is one JSON plan (D-005): its rooms, openings, furniture, lights, sensors
 
 | Where                                               | Written by                 | Read by                         |
 | --------------------------------------------------- | -------------------------- | ------------------------------- |
-| Home Assistant, `.storage/home_twin.plan`           | the editor in the HA panel | the panel, the dashboard card   |
+| Home Assistant, `.storage/orion_home_3d.plan`           | the editor in the HA panel | the panel, the dashboard card   |
 | The browser (the plan, undo steps, version history) | the editor                 | the editor                      |
 | A plan file the user downloaded                     | the editor                 | any later editor                |
 | The AI build service (`home.json` of a build)       | the service                | the editor in HA or on the site |
@@ -22,13 +22,13 @@ Every plan names its format: `plan.version` (a file without one is version 0). T
   never changed, so a plan from years ago goes through every step since.
 - **A newer plan** (an editor tab older than the plan, an integration rolled back) is never brought down:
   - a file, a published home or an AI build of a newer format is refused with "This home was made in a newer version of Home
-    Twin. Update Home Twin to open it." (`NewerPlanError`);
+    Twin. Update Orion Home 3D to open it." (`NewerPlanError`);
   - a newer plan already open (from HA or the browser) is shown as far as it can be, but never saved: in this browser or in HA.
-    The editor shows "Home Twin was updated · Reload" and "Not saved" (`boot.ts`);
+    The editor shows "Orion Home 3D was updated · Reload" and "Not saved" (`boot.ts`);
   - HA itself refuses a plan of an older format than the one it has (`newer_plan`), even with "Keep mine": an editor without
     this check (a tab opened before an update) cannot write over it either.
 - **Before the format goes up**, the plan as it was is kept: HA keeps the last plan of each older format in
-  `.storage/home_twin.plan.format<N>` (all devices see it); to bring one back, its `plan` goes into `home_twin.plan` while HA is
+  `.storage/orion_home_3d.plan.format<N>` (all devices see it); to bring one back, its `plan` goes into `orion_home_3d.plan` while HA is
   stopped. The browser's version history keeps what it had, and a version restored later goes through the steps again.
 - **The AI build service** is told which format the editor reads (`?format=<N>` on `/home` and `/plan`). It ignores it while
   there is one format; once there are two, it answers in the asked format when it can, or the editor tells the user to update.

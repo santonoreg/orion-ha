@@ -17058,7 +17058,7 @@ export function makeObject(item: Item3d): THREE.Group {
   try {
     return modelObject(item, c);
   } catch (error) {
-    console.warn(`Home Twin: furniture "${item.id}" (${item.model}) drawn as a box:`, error);
+    console.warn(`Orion Home 3D: furniture "${item.id}" (${item.model}) drawn as a box:`, error);
     return plainBox(item);
   }
 }

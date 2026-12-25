@@ -12,7 +12,7 @@ import type {DayNightMode, DemoHaLayer, HassAttributes} from '../core/types.ts';
 import type {Editor} from './editor-types.ts';
 
 /** The event look.ts sends when it switches a lamp that has no HA entity (the plan's own state). */
-export const LAMP_SET_EVENT = 'home-twin-lamp-set';
+export const LAMP_SET_EVENT = 'orion-home-3d-lamp-set';
 
 /** A lamp switched without HA, as the event carries it. */
 export interface LampSet {
@@ -75,7 +75,7 @@ function entityStates(ha: DemoHaLayer): Record<string, EntityState> {
 export function linkWindows(ha: DemoHaLayer, ed: Editor, search = location.search): (() => void) | null {
   const id = linkId(search);
   if (!id || typeof BroadcastChannel === 'undefined') return null;
-  const channel = new BroadcastChannel('home-twin-link:' + id);
+  const channel = new BroadcastChannel('orion-home-3d-link:' + id);
   const send = (message: LinkMessage): void => channel.postMessage(message);
 
   // Commands from here go to the others too; a command from another window runs on the demo HA alone, so it is not sent back.

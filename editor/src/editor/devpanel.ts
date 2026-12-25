@@ -34,7 +34,7 @@ const STEPS: Array<[SnapshotStep, string]> = [
   ['furniture', 'Furniture'],
   ['lights', 'Lights'],
 ];
-const KEY = 'home-twin-editor:dev';
+const KEY = 'orion-home-3d-editor:dev';
 const nameOf = (k: SnapshotStep): string => STEPS.find(s => s[0] === k)?.[1] || k;
 export function devPanel(ed: Editor, flows: Pick<EditorFlows, 'hideStart'>): void {
   if (!['localhost', '127.0.0.1'].includes(location.hostname)) return;

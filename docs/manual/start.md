@@ -1,8 +1,8 @@
 # Start a home
 
-Every home in Home Twin begins on the start screen. You trace your plan over a photo of it, draw it from scratch, let
+Every home in Orion Home 3D begins on the start screen. You trace your plan over a photo of it, draw it from scratch, let
 the AI build it, or open an example to look around. A new home then asks about the number of floors and floor area, and
-the guided setup takes you through the steps one at a time. The editor works the same in Home Assistant (the Home Twin
+the guided setup takes you through the steps one at a time. The editor works the same in Home Assistant (the Orion Home 3D
 panel in the sidebar) and in a browser at [twin.sync.md](https://twin.sync.md); what differs is at the end of this page.
 
 <!-- picture: the start screen on a return, with the Continue card, Build with AI, Draw it yourself and the examples row -->
@@ -118,7 +118,7 @@ readings on the walls — temperature, humidity, CO₂?** Click **Show** or **Sk
 At the end a summary says **The basics are done — your home is in 3D.**, or **You can return to deferred steps at any
 time.** with each step left and its state; click one to go to it. **Lights** finished with **Finish placing lights**
 while some were skipped counts as done, with how many were skipped. When every step is done and no floor is left, the
-summary also says **A star on GitHub helps others find Home Twin.** with **Star on GitHub** beside **See the result**.
+summary also says **A star on GitHub helps others find Orion Home 3D.** with **Star on GitHub** beside **See the result**.
 That is asked once in each browser: a browser asked there is not asked again after **Add to dashboard**, and one not
 asked there is asked in the note after it. **See the result** opens **Preview**; in Home Assistant, **Add to
 dashboard** there makes the home's dashboard (see [The dashboard](dashboard.md)). **Continue later**, shown while steps
@@ -151,7 +151,7 @@ home. In Home Assistant the dashboard that **Add to dashboard** makes takes the 
 ## Where your plan is saved
 
 - **In Home Assistant:** the plan and its photos are saved in Home Assistant, as you work. Every browser that opens the
-  Home Twin panel, and every dashboard card, sees the same plan. **Saved** at the top right says so. Without a
+  Orion Home 3D panel, and every dashboard card, sees the same plan. **Saved** at the top right says so. Without a
   connection it reads **Not saved**; your changes are kept in this browser and sent when Home Assistant is back.
 - **On twin.sync.md:** in this browser, as you work (**The plan saves automatically in this browser**). Another browser
   or device does not see it. While you are signed in to the AI build's account, your own plan is also kept on that
@@ -180,7 +180,7 @@ previous plan is kept in Home Assistant, and the dashboard shows it while a new 
 
 |                      | In Home Assistant                                     | On twin.sync.md                                         |
 | -------------------- | ----------------------------------------------------- | ------------------------------------------------------- |
-| Who opens it         | administrators: Home Twin in the sidebar              | anyone, with no account                                 |
+| Who opens it         | administrators: Orion Home 3D in the sidebar              | anyone, with no account                                 |
 | Home Assistant       | yours: its areas, floors, lights, sensors and devices | the demo data of an example                             |
 | The plan             | saved in Home Assistant                               | saved in this browser, and on your account if signed in |
 | Examples and gallery | open on twin.sync.md, in a new tab                    | in the editor                                           |
@@ -237,4 +237,4 @@ In the plan file, `name` holds the home's name, `docArea` the area and `docBalco
 preserves `dwelling` for older versions. Each step in `onboarding.steps` is `in_progress`, `confirmed` or `deferred`. See the
 [plan format](../plan-format.md).
 
-_Checked against Home Twin 0.7.0 and later changes (20 December 2026)._
+_Checked against Orion Home 3D 0.7.0 and later changes (20 December 2026)._

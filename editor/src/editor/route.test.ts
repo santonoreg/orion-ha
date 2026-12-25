@@ -105,9 +105,9 @@ function withPage<T>(page: unknown, run: () => T): T {
 }
 
 test("the panel's path: the AI build's page is a step of its own, the editor's page again once it closes", () => {
-  const {page, steps} = fakeHaPage('/home-twin');
+  const {page, steps} = fakeHaPage('/orion-home-3d');
   withPage(page, () => {
-    const panel: {route: PanelRoute} = {route: {prefix: '/home-twin', path: ''}};
+    const panel: {route: PanelRoute} = {route: {prefix: '/orion-home-3d', path: ''}};
     const router = haRouter(panel);
     const heard: [Route | null, AiPage | null][] = [];
     router.listen((route, ai) => heard.push([route, ai]));
@@ -116,28 +116,28 @@ test("the panel's path: the AI build's page is a step of its own, the editor's p
     router.writeAi({build: 'home-1'}, false);
     assert.equal(router.atAiStep(), true, 'the upload becoming a build keeps the step');
     // HA passes the routes on a moment later: echoes of our own writes, not changes from outside
-    router.route({prefix: '/home-twin', path: '/ai'});
-    router.route({prefix: '/home-twin', path: '/ai/home-1'});
+    router.route({prefix: '/orion-home-3d', path: '/ai'});
+    router.route({prefix: '/orion-home-3d', path: '/ai/home-1'});
     assert.deepEqual(heard, []);
     router.writeAi(null, false);
     router.write({ex: null, page: 'preview'}, false);
     assert.deepEqual(steps, [
-      'push /home-twin/ai',
-      'replace /home-twin/ai/home-1',
-      'replace /home-twin',
-      'replace /home-twin/preview',
+      'push /orion-home-3d/ai',
+      'replace /orion-home-3d/ai/home-1',
+      'replace /orion-home-3d',
+      'replace /orion-home-3d/preview',
     ]);
     // the first echo comes when the address is already the second: stale, not heard
-    router.route({prefix: '/home-twin', path: ''});
-    router.route({prefix: '/home-twin', path: '/preview'});
+    router.route({prefix: '/orion-home-3d', path: ''});
+    router.route({prefix: '/orion-home-3d', path: '/preview'});
     assert.deepEqual(heard, []);
   });
 });
 
 test("the panel's route from outside is heard once, and answering it writes nothing (the loop on Back)", () => {
-  const {page, steps} = fakeHaPage('/home-twin');
+  const {page, steps} = fakeHaPage('/orion-home-3d');
   withPage(page, () => {
-    const panel: {route: PanelRoute} = {route: {prefix: '/home-twin', path: ''}};
+    const panel: {route: PanelRoute} = {route: {prefix: '/orion-home-3d', path: ''}};
     const router = haRouter(panel);
     const heard: [Route | null, AiPage | null][] = [];
     router.listen((route, ai) => {
@@ -147,18 +147,18 @@ test("the panel's route from outside is heard once, and answering it writes noth
     });
     router.writeAi('upload', true);
     router.back();
-    router.route({prefix: '/home-twin', path: ''});
+    router.route({prefix: '/orion-home-3d', path: ''});
     // HA sets the same route again (another render): nothing new
-    router.route({prefix: '/home-twin', path: ''});
+    router.route({prefix: '/orion-home-3d', path: ''});
     assert.deepEqual(heard, [[null, null]]);
     assert.deepEqual(
       steps,
-      ['push /home-twin/ai'],
+      ['push /orion-home-3d/ai'],
       'the answer is the address already: no step, no route from HA',
     );
     // a page of the editor by HA's sidebar or a link
-    page.history.pushState(null, '', '/home-twin/furniture');
-    router.route({prefix: '/home-twin', path: '/furniture'});
+    page.history.pushState(null, '', '/orion-home-3d/furniture');
+    router.route({prefix: '/orion-home-3d', path: '/furniture'});
     assert.deepEqual(heard.at(-1), [{ex: null, page: 'furniture'}, null]);
   });
 });

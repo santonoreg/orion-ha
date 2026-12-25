@@ -44,7 +44,7 @@ import {cardPicture, factsLine, fetchGallery, galleryView, homeFacts} from './ga
 import {drawPlan, changedWhen} from './versions-panel.ts';
 import {EXAMPLE, GALLERY_KIND} from './example-info.ts';
 import {SHOWCASE} from './showcase.ts';
-import {openRepo, starAskOnce} from './star-ask.ts';
+import {openRepo} from './star-ask.ts';
 import type {ExampleInfo} from './example-info.ts';
 import type {GalleryHome, GalleryView} from './gallery.ts';
 import type {HeldFocus} from './keyboard.ts';
@@ -92,7 +92,7 @@ export interface FlowsOptions {
   previous?: PreviousStore | null;
 }
 
-/** The previous plan kept aside ('home-twin-editor:prev'): the plan and its photo's placement (null: no photo). */
+/** The previous plan kept aside ('orion-home-3d-editor:prev'): the plan and its photo's placement (null: no photo). */
 interface PrevSlot {
   plan: PlanInput;
   photo: UnderlayPlace | null;
@@ -131,7 +131,7 @@ const UPLOAD_WIDTH_M = 12; // until the scale is set, the plan image is assumed 
 const FEATURED_EXAMPLES: string[] = ['loft', 'studio', 'family', 'altbau', 'house'];
 // Homes opened from the gallery that are not examples (D-113): their rooms' fingerprints, so playing with one is not taken
 // for your own work (the backup slot below), as with an example. A few dozen at most.
-const PUBLISHED_OPENED = 'home-twin-editor:gallery-opened';
+const PUBLISHED_OPENED = 'orion-home-3d-editor:gallery-opened';
 const PUBLISHED_OPENED_MAX = 40;
 // How long a published home's plan is waited for.
 const PUBLISHED_PLAN_TIMEOUT_MS = 20000;
@@ -164,8 +164,8 @@ export function createFlows(
   const examples = givenExamples as RoomedExample[];
   // filled below, before it is returned
   const f = {} as EditorFlows;
-  const EX = 'home-twin-editor:example';
-  const COVER = 'home-twin-editor:loading';
+  const EX = 'orion-home-3d-editor:example';
+  const COVER = 'orion-home-3d-editor:loading';
   // an example in the address opens right away (also after the reload for its HA data); until then the plan saved last time is not built
   // in 3D (ed.hold, app.ts) — it would only flash before the example
   const r0 = router?.read() || null;
@@ -320,7 +320,7 @@ export function createFlows(
   let aiScreen: {close(): void} | null = null;
   // the AI build closed with the home taken: the editor's page takes its step instead of adding one
   let replaceNext = false;
-  // how a Forward or a link to the AI build's page opens it (ai-from-ha.ts, main.ts: once its service is known)
+  // how a Forward or a link to the AI build's page opens it (main.ts: once its service is known)
   let openAiAt: ((page: AiPage) => void) | null = null;
   const routeNow = (): Route | null => {
     if (!galleryBox.hidden) return {ex: null, page: 'gallery'};
@@ -1121,7 +1121,7 @@ export function createFlows(
   // In HA the slot is HA's (previous: the plan with the photos of all its floors), so any browser brings it back and the
   // dashboard shows it while the new plan has no room; a home this browser kept before that (or while HA could not keep one)
   // is still brought back from here once HA keeps none.
-  const PREV = 'home-twin-editor:prev';
+  const PREV = 'orion-home-3d-editor:prev';
   const readPrev = (): PrevSlot | null => {
     try {
       // what putPrev wrote in this browser; not checked
@@ -1288,7 +1288,7 @@ export function createFlows(
   // The area dialog: when a photo is uploaded, at the start of “Draw from scratch” and via “Back” from the first steps (to fix the area). If rooms already exist —
   // the size comes from them right away, the step stays the same. Without a photo “Don't know” means draw by eye (sizes show at the cursor). Whether a balcony counts in the documented area differs from country to country — a checkbox,
   // ticked by default (D-112), the last choice is remembered.
-  const BALC = 'home-twin-editor:docBalcony';
+  const BALC = 'orion-home-3d-editor:docBalcony';
   f.askArea = ({fromBack = false, floors = false, after} = {}) => {
     const has = ed.plan.rooms.length > 0;
     const photo = ed.underlay.ready;
@@ -2262,7 +2262,7 @@ export function createFlows(
     floors.render();
   };
   floors.render();
-  // The whole home on a dashboard (D-059, in HA only): the Home Twin dashboard with the card, in the sidebar; there already — go there.
+  // The whole home on a dashboard (D-059, in HA only): the Orion Home 3D dashboard with the card, in the sidebar; there already — go there.
   // The menu item says which of the two it will do. Until the dashboard exists, Preview also has the button in plain sight
   // (styles.css shows it in Preview only); once it is made, only the menu has it (the owner).
   const boardBtn = find(document, '[data-a=board]');
@@ -2306,16 +2306,12 @@ export function createFlows(
     try {
       await b.add(name, id);
       syncBoard();
-      // the setup's last step done, the home in 3D: the moment to ask for a GitHub star, once (star-ask.ts)
-      const star = starAskOnce();
-      let message = t('Your home is on the dashboard “{0}” in the sidebar.', name);
-      if (star) message += ' ' + star.sentence;
+      const message = t('Your home is on the dashboard “{0}” in the sidebar.', name);
       // the message is seen in Preview too: its button is there
       ed.banner(
         message,
         [
           [t('Got it'), done],
-          ...(star ? [star.link] : []),
           [
             t('Open|verb'),
             () => {

@@ -125,7 +125,7 @@ export const SIGNED_OUT = 'SIGNED_OUT';
  * Said on the page when the account here changed (signed in or out): the plan kept on the account (account-plan.ts) and the
  * user's own models (custom-models.ts) look again.
  */
-export const ACCOUNT_CHANGED = 'home-twin:account-changed';
+export const ACCOUNT_CHANGED = 'orion-home-3d:account-changed';
 
 // ---------- the service's answers, checked ----------
 
@@ -368,7 +368,7 @@ export async function claimPaymentSignedOut(api: string, payment: string): Promi
 }
 
 /** Until D-088 this browser kept its package's key here; the balance is on the account now, and the key is of no use. */
-const OLD_WALLET_KEY = 'home-twin-editor:ai-wallet';
+const OLD_WALLET_KEY = 'orion-home-3d-editor:ai-wallet';
 
 /** The package's key an older editor kept in this browser, taken away. */
 export function forgetOldWallet(): void {

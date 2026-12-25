@@ -1,5 +1,5 @@
 // A plan uploaded as a PDF of many pages (D-131): a designer's project, a brochure or a survey has its floor plan on one of
-// them, often far from the first. The AI build's service splits the PDF and guesses the plan's page (home-twin-ai-build
+// them, often far from the first. The AI build's service splits the PDF and guesses the plan's page (orion-home-3d-ai-build
 // tools/plan-pages.ts); here the owner sees the pages with that one picked, confirms or picks another, and the page they
 // pick becomes the plan photo the build uploads. A PDF of one page goes up as it always did.
 //   POST <api>/api/plan-pages            ← the PDF's bytes → {id, pages, shown, guess: {page, floors, why} | null}

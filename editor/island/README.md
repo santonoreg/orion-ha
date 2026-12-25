@@ -1,6 +1,6 @@
 # Sky Island
 
-## Home Twin editor
+## Orion Home 3D editor
 
 Run `npm run build` from `editor/` and serve `dist/` on localhost.
 In the standalone editor or the Home Assistant panel, open **Environment** and select
@@ -16,7 +16,7 @@ Use **New dashboard** to give another view of the same home a name. Each dashboa
 keeps its own display mode, time and weather. **Preview** opens the selected one.
 In the Home Assistant panel, **Add to dashboard** publishes it to the sidebar.
 The original dashboard keeps its address. A named dashboard uses its stable ID
-in the card's `dashboard` setting and its own `home-twin-3d-<id>` address.
+in the card's `dashboard` setting and its own `orion-home-3d-3d-<id>` address.
 
 The Home Assistant panel and card use `hass.config` for location and time zone.
 If the coordinates are unavailable, they use `zone.home` and then the schedule
@@ -43,7 +43,7 @@ controls, walls, storeys, furniture, lighting and roof generator. The **Roof** s
 in **Environment** changes the same model for all dashboards. Leave the roof
 unset for a cutaway. Choose a floor or room to see the interior. The home button brings the island back.
 
-The island uses temporary chalet finishes. The interior uses Home Twin's
+The island uses temporary chalet finishes. The interior uses Orion Home 3D's
 wall finish shader, with paneling, plaster and tiles by room type. Exterior
 boards, shutters and window boxes follow the plan openings and hide with
 each facade in cutaway views. Leaving the island restores the original wall
@@ -91,7 +91,7 @@ Camera movement and changes to the model or light use the full scene again.
 
 ## Original standalone study
 
-This standalone Home Twin study uses the two floors of the family-house example.
+This standalone Orion Home 3D study uses the two floors of the family-house example.
 The facade reads the example's openings and ceiling height. Its dimensions, timberwork,
 roof and landscape are designed for that particular house. The floor buttons open
 the editor's 3D view of each furnished storey. There is no live Home Assistant connection.
@@ -113,7 +113,7 @@ A tap also restores hidden controls. Pause freezes the outdoor animation.
 
 ## Textures
 
-The five local WebP files come from the earlier Home Twin outside pilot.
+The five local WebP files come from the earlier Orion Home 3D outside pilot.
 It used these CC0 Poly Haven assets, resized and with the lawn recolored.
 
 - [Cliff Side](https://polyhaven.com/a/cliff_side) for cliff color and normals

@@ -362,7 +362,7 @@ from the catalog.** Place what you like, then click **Done** (with nothing place
 
 ## In 3D and on the dashboard
 
-Every piece shows in the editor's 3D view, in **Preview** and on the dashboard (the Home Twin panel and the card), in
+Every piece shows in the editor's 3D view, in **Preview** and on the dashboard (the Orion Home 3D panel and the card), in
 its size, colour, type and pattern. On the plan, pieces are bright in **Furniture** and paler in other steps.
 
 - Materials (wood grain, a fabric's weave, marble) show when the 3D picture is **Realistic**, or with **Real materials
@@ -388,7 +388,7 @@ Furniture is not linked to any entity by itself. Through other steps:
   piece of its own from parts: you can rename, move, turn, resize or remove it, but it has no colours, materials or
   types (each part has its own). A rug it
   made may have a pattern of its own, **Custom** under **Pattern**; another drops it (⌘Z / Ctrl+Z brings it back).
-- **Unknown model “…”: drawn as a box** usually means the plan was made in a newer version of Home Twin: update Home
+- **Unknown model “…”: drawn as a box** usually means the plan was made in a newer version of Orion Home 3D: update Home
   Twin. You can still move, turn and remove that piece.
 - If you change the ceiling height, pieces that reach the ceiling follow it, and anything above it comes under it.
 - In the plan file, furniture is the `furniture` list: each piece has its `model`, `x`, `y`, `w`, `d`, `h`, `rot`, and
@@ -410,4 +410,4 @@ place another from the catalog and set it the same way.
 **The search finds nothing.** It reads the names in the editor's language. Try another word, make a
 [model from photos](#add-a-model-of-your-own-from-photos), or place the **Custom item** it offers, already named.
 
-_Checked against Home Twin 0.7.0 and later changes (20 December 2026)._
+_Checked against Orion Home 3D 0.7.0 and later changes (20 December 2026)._

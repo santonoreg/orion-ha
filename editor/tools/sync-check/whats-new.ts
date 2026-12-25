@@ -1,4 +1,4 @@
-// A release's notes (the "Home Twin X is out" popup, editor/src/editor/whats-new.ts) are written before it is tagged, in
+// A release's notes (the "Orion Home 3D X is out" popup, editor/src/editor/whats-new.ts) are written before it is tagged, in
 // every language: the service reads them from main once the release is out, and a release without them tells nothing.
 // whats-new.test.ts already checks that every language has the same versions; this checks the one being released.
 import fs from 'node:fs';

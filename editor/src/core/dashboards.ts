@@ -66,7 +66,7 @@ export function isDashboards(value: unknown): value is Dashboard[] {
 }
 
 export function dashboardPath(id?: string): string {
-  return isDashboardId(id) ? 'home-twin-3d-' + id : 'home-twin-3d';
+  return isDashboardId(id) ? 'orion-home-3d-3d-' + id : 'orion-home-3d-3d';
 }
 
 export function dashboardOf(plan: Pick<Plan, 'dashboards'>, id?: string): Dashboard | undefined {

@@ -2,7 +2,7 @@
 // photos of the rooms. A browser often gives no type for an iPhone's HEIC or a .mov on Windows, so the name's extension
 // counts too. What the build service would refuse (too many, too big) is left out here with a word, before any byte goes.
 
-/** The most the service takes (home-twin-ai-build tools/uploads.ts). */
+/** The most the service takes (orion-home-3d-ai-build tools/uploads.ts). */
 export const MOST_VIDEOS = 10;
 export const MOST_PHOTOS = 80;
 export const MOST_VIDEO_BYTES = 2 * 1024 * 1024 * 1024;
@@ -12,7 +12,7 @@ export const MOST_PLAN_BYTES = 50 * 1024 * 1024;
 const VIDEO_EXTENSION = /\.(mp4|mov|m4v|3gp|3g2|webm|mkv|avi|mts|m2ts)$/i;
 const PHOTO_EXTENSION = /\.(jpe?g|png|webp|heic|heif|avif|gif|tiff?|bmp)$/i;
 const PDF_EXTENSION = /\.pdf$/i;
-// Pictures a plan may also come as, which the service converts (home-twin-ai-build tools/photos.ts readableImage): a
+// Pictures a plan may also come as, which the service converts (orion-home-3d-ai-build tools/photos.ts readableImage): a
 // drawing program's or a scanner's (Photoshop, JPEG 2000, JPEG XL, Targa, PCX, QOI, Netpbm, DDS, OpenEXR) and a vector SVG.
 const PLAN_PICTURE_EXTENSIONS = [
   'psd',

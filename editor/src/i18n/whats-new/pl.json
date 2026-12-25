@@ -17,7 +17,7 @@
  "0.9.0": [
   "Drzwi z czujnikiem otwierają się i zamykają w 3D, każde we własnej formie i kolorze. Dach dwuspadowy obraca się przyciskiem Obróć o 90°, schody mogą być kręcone i mieć coś pod sobą, a płaski dach przykrywa ściany przy otwartym tarasie.",
   "Termostaty, grzejniki, wentylatory, nawilżacze i inne urządzenia z Home Assistant stoją na planie i pokazują w 3D, co robią. Na pulpicie klimatyzator lub termostat zajmuje jedną linię albo pokrętło, także na własnej karcie, a pokoje przeciągasz w swojej kolejności.",
-  "Home Twin mówi po duńsku. Popraw z AI poprawia teraz także ściany, drzwi i okna: porównaj dwa plany i weź nowy albo zostaw swój. Kolor dachu w pliku planu jest teraz sprawdzany: wcześniej złośliwy plik mógł uruchomić skrypt w edytorze."
+  "Orion Home 3D mówi po duńsku. Popraw z AI poprawia teraz także ściany, drzwi i okna: porównaj dwa plany i weź nowy albo zostaw swój. Kolor dachu w pliku planu jest teraz sprawdzany: wcześniej złośliwy plik mógł uruchomić skrypt w edytorze."
  ],
  "0.8.0": [
   "Otoczenie zastępuje Na zewnątrz: dach i kilka pulpitów, każdy z własnym widokiem. Nowy dom nie pyta już, czy to mieszkanie, czy dom. Latająca wyspa śledzi lokalny czas i pogodę z Home Assistant lub twój wybór; nocą fantastyczne stworzenia, lampki w wybrane daty.",
@@ -33,7 +33,7 @@
   "Statystyki użycia są wyłączone, dopóki się nie zgodzisz: edytor pyta raz, a w Ustawieniach (⋯) można je włączyć lub wyłączyć."
  ],
  "0.6.2": [
-  "Edytor informuje, gdy wyjdzie nowsza wersja Home Twin, pokazuje zmiany i ma przycisk do Ustawienia → Aktualizacje."
+  "Edytor informuje, gdy wyjdzie nowsza wersja Orion Home 3D, pokazuje zmiany i ma przycisk do Ustawienia → Aktualizacje."
  ],
  "0.6.1": [
   "Katalog mebli pokazuje każdy styl na osobnej karcie, pogrupowany według rodzaju, a wyszukiwarka znajduje styl po nazwie."

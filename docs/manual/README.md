@@ -1,8 +1,8 @@
-# Home Twin manual
+# Orion Home 3D manual
 
-Home Twin shows your home in Home Assistant as a live 3D floor plan: lamps glow, doors open, curtains, climate
+Orion Home 3D shows your home in Home Assistant as a live 3D floor plan: lamps glow, doors open, curtains, climate
 and readings sit in their rooms. You draw the plan in its editor, over a photo of your floor plan or from
-scratch, or let its AI read the photo for you. The editor runs inside Home Assistant (the Home Twin panel) and in any
+scratch, or let its AI read the photo for you. The editor runs inside Home Assistant (the Orion Home 3D panel) and in any
 browser at [twin.sync.md](https://twin.sync.md), with example homes and no account.
 
 This manual tells what each part of the editor does and how to use it. Each page stands on its own.
@@ -24,7 +24,7 @@ This manual tells what each part of the editor does and how to use it. Each page
 
 - [Rooms and areas](areas.md): link each room to its Home Assistant area.
 - [Lights](lights.md): place lamps and link them to their lights.
-- [Switches and smart plugs](switches.md): tell Home Twin what a switch powers, and see it on or off.
+- [Switches and smart plugs](switches.md): tell Orion Home 3D what a switch powers, and see it on or off.
 - [Devices](devices.md): air conditioners, curtains and blinds, robot vacuums and more.
 - [Sensors](sensors.md): temperature, humidity, CO₂, motion and presence.
 
@@ -34,7 +34,7 @@ This manual tells what each part of the editor does and how to use it. Each page
 
 ## Every day
 
-- [The dashboard and the card](dashboard.md): the Home Twin panel, the card for any dashboard, rooms, scenes, cameras.
+- [The dashboard and the card](dashboard.md): the Orion Home 3D panel, the card for any dashboard, rooms, scenes, cameras.
 - [The 3D view](3d-view.md): picture quality, day and night, the house from outside.
 - [Versions and backups](versions.md): where the plan is kept, version history, bringing back an earlier plan.
 
@@ -44,4 +44,4 @@ This manual tells what each part of the editor does and how to use it. Each page
 - [Troubleshooting](troubleshooting.md): a lamp that does not answer, an old iPad, a slow tablet.
 - [Plan file format](../plan-format.md): the plan's JSON, for developers and tools.
 
-Found something wrong or missing? Open an [issue](https://github.com/Alex-2t/home-twin/issues).
+Found something wrong or missing? Open an [issue](https://github.com/santonoreg/orion-home-3d/issues).

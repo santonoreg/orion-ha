@@ -12,9 +12,9 @@ const README = 'README.md';
 const SOURCE_FOLDER = 'editor/src';
 const STATISTICS_FILE = 'editor/src/editor/visits.ts';
 const MARKER = /<!-- sync-check: server calls ([a-z0-9 -]*); statistics ([0-9a-f]+) -->/;
-// a call to the service: `${api}/api/feedback`; Home Assistant's own /api/home_twin/… is not one
+// a call to the service: `${api}/api/feedback`; Home Assistant's own /api/orion_home_3d/… is not one
 const SERVICE_CALL = /\/api\/([a-z][a-z0-9-]*)/g;
-const HOME_ASSISTANT_OWN = new Set(['home_twin', 'home']);
+const HOME_ASSISTANT_OWN = new Set(['orion_home_3d', 'orion']);
 const FINGERPRINT_LENGTH = 12;
 
 /** The README's marker checked against the service calls and the statistics the code has now. */

@@ -1,12 +1,12 @@
-// The release's zip made as .github/workflows/release.yml makes it (the editor built with HOME_TWIN_VERSION, the version put
-// into manifest.json, custom_components/home_twin zipped), then checked: what HACS will install is what was tested.
+// The release's zip made as .github/workflows/release.yml makes it (the editor built with ORION_HOME_3D_VERSION, the version put
+// into manifest.json, custom_components/orion_home_3d zipped), then checked: what HACS will install is what was tested.
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import {runOrThrow} from './process.ts';
 import type {ReleaseContext, ReleaseZip, StepResult} from './types.ts';
 
-const INTEGRATION_FOLDER = 'custom_components/home_twin';
+const INTEGRATION_FOLDER = 'custom_components/orion_home_3d';
 // what the panel and the card need beside the integration's Python
 const FRONTEND_FILES = ['panel.js', 'card.js', 'card-app.js', 'roof-skeleton.js', 'build.json'];
 
@@ -14,7 +14,7 @@ const FRONTEND_FILES = ['panel.js', 'card.js', 'card-app.js', 'roof-skeleton.js'
 export function buildReleaseZip(context: ReleaseContext): {zip: ReleaseZip | null; result: StepResult} {
   const lines: string[] = [];
   const editorFolder = path.join(context.tree, 'editor');
-  runOrThrow('node', ['build.ts'], {cwd: editorFolder, env: {HOME_TWIN_VERSION: `v${context.version}`}});
+  runOrThrow('node', ['build.ts'], {cwd: editorFolder, env: {ORION_HOME_3D_VERSION: `v${context.version}`}});
   const integration = path.join(context.tree, INTEGRATION_FOLDER);
   const manifestFile = path.join(integration, 'manifest.json');
   const manifest = JSON.parse(fs.readFileSync(manifestFile, 'utf8')) as Record<string, unknown>;
@@ -22,7 +22,7 @@ export function buildReleaseZip(context: ReleaseContext): {zip: ReleaseZip | nul
   fs.writeFileSync(manifestFile, JSON.stringify(manifest, null, 2) + '\n');
 
   const problems = checkFrontend(integration, context.version);
-  const zipFile = path.join(context.workFolder, 'home_twin.zip');
+  const zipFile = path.join(context.workFolder, 'orion_home_3d.zip');
   fs.rmSync(zipFile, {force: true});
   runOrThrow('zip', ['-qr', zipFile, '.', '-x', '__pycache__/*', '*.pyc'], {cwd: integration});
   const sizeMegabytes = (fs.statSync(zipFile).size / 1024 / 1024).toFixed(1);
@@ -58,6 +58,6 @@ function checkFrontend(integration: string, version: string): string[] {
   // the editor knows its release (src/gen/release.gen.js), so an older one can tell of a newer
   const panel = fs.readFileSync(path.join(frontend, 'panel.js'), 'utf8');
   const stamped = panel.includes(`"${version}"`) || panel.includes(`'${version}'`);
-  if (!stamped) problems.push(`panel.js does not carry the release ${version} (HOME_TWIN_VERSION).`);
+  if (!stamped) problems.push(`panel.js does not carry the release ${version} (ORION_HOME_3D_VERSION).`);
   return problems;
 }

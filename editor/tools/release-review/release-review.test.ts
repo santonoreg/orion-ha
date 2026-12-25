@@ -112,7 +112,7 @@ test('release review: a commit of tooling only is not asked of', () => {
     isToolingOnly(['README.md'], readmeDiff('<!-- sync-check: server calls a; statistics 1 -->')),
     true,
   );
-  assert.equal(isToolingOnly(['README.md'], readmeDiff('Home Twin draws your home.')), false);
+  assert.equal(isToolingOnly(['README.md'], readmeDiff('Orion Home 3D draws your home.')), false);
 });
 
 test('release review: the call leaves out what would take it off the subscription', () => {

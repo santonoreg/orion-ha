@@ -2,15 +2,15 @@
   "config": {
     "step": {
       "user": {
-        "title": "Home Twin",
+        "title": "Orion Home 3D",
         "description": "Tegn dit hjem, placér lamper, enheder og sensorer, og se det live i 3D."
       }
     },
     "create_entry": {
-      "default": "[Tegn dit hjem](/home-twin). Senere åbner du **Home Twin** i sidepanelet."
+      "default": "[Tegn dit hjem](/orion-home-3d). Senere åbner du **Orion Home 3D** i sidepanelet."
     },
     "abort": {
-      "single_instance_allowed": "Home Twin er allerede konfigureret."
+      "single_instance_allowed": "Orion Home 3D er allerede konfigureret."
     }
   }
 }

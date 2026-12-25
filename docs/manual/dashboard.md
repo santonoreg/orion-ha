@@ -2,14 +2,14 @@
 
 The dashboard is where your home lives every day: the 3D model with a panel beside it that tells what is on and open,
 runs scenes and opens each room's page with its lights, climate, curtains and devices. It is the same view in three
-places: the Home Twin dashboard in Home Assistant's sidebar, the Home Twin card on any dashboard of yours, and
+places: the Orion Home 3D dashboard in Home Assistant's sidebar, the Orion Home 3D card on any dashboard of yours, and
 **Preview** in the editor (at the end of the row of steps at the top), which shows how the dashboard will look.
 
-<!-- picture: the Home Twin dashboard on a wide screen, the 3D on the left, the panel on the right with Now, Scenes and Rooms -->
+<!-- picture: the Orion Home 3D dashboard on a wide screen, the 3D on the left, the panel on the right with Now, Scenes and Rooms -->
 
 The loading indicator stays up until the home is drawn. If the plan is empty, administrators can open
 the editor from the card. If loading fails or takes longer than 15 seconds, **Reload** refreshes the page. Right after
-Home Assistant restarts, a card that is open waits up to three minutes for Home Twin to start, then draws the home by
+Home Assistant restarts, a card that is open waits up to three minutes for Orion Home 3D to start, then draws the home by
 itself.
 
 ## Choose a view for each dashboard
@@ -78,37 +78,37 @@ sleep and wake on the device or dashboard.
 
 ## Put your home on its own dashboard
 
-The "Home Twin" item in Home Assistant's sidebar is the editor; only administrators see it ("Configure" on Home Twin
+The "Orion Home 3D" item in Home Assistant's sidebar is the editor; only administrators see it ("Configure" on Orion Home 3D
 under Devices & services opens it too). To give everyone the home:
 
-1. Open the editor ("Home Twin" in the sidebar).
+1. Open the editor ("Orion Home 3D" in the sidebar).
 2. Open the menu behind the house button at the top left and click **Add to dashboard**. Until the dashboard exists,
    **Preview** also has an **Add to dashboard** button at the top.
 
 The editor makes a Home Assistant dashboard named after your home or the selected dashboard, with a house icon, in every
 user's sidebar, one view filled by the card. A note says **Your home is on the dashboard “My home” in the sidebar.**
 (with your home's name), and the menu item then reads **Open dashboard**. A browser the setup's summary did not ask for
-a star gets **A star on GitHub helps others find Home Twin.** in that note, with **Star on GitHub**. It is an ordinary
+a star gets **A star on GitHub helps others find Orion Home 3D.** in that note, with **Star on GitHub**. It is an ordinary
 dashboard: rename or hide it in Home Assistant's settings.
 
 ## Add the card to any dashboard
 
 1. Open a dashboard in Home Assistant and start editing it.
-2. Add a card and pick "Home Twin", or add a manual card with `type: custom:home-twin-card`.
+2. Add a card and pick "Orion Home 3D", or add a manual card with `type: custom:orion-home-3d-card`.
 
 The integration loads the card itself: there is no resource to add. In the card's code you can add four options, for
 example `floor: Upstairs` or `height: 70vh`:
 
 | Option      | What it does                                                                                                                                                                           |
 | ----------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `dashboard` | The ID after `home-twin-3d-` in a published dashboard’s address. Omit it for the main dashboard. An ID that matches no dashboard takes the main dashboard's view, without a message.   |
+| `dashboard` | The ID after `orion-home-3d-3d-` in a published dashboard’s address. Omit it for the main dashboard. An ID that matches no dashboard takes the main dashboard's view, without a message.   |
 | `floor`     | Floor name, Home Assistant floor or ID, in any letter case. By default, **Sky island** opens **Outside** and **Standard view** opens on the saved floor or the nearest entrance floor. |
 | `height`    | A number is pixels. Without it: 600 px, a compact card 360 px. In a panel view and in a sections view the card fills the space Home Assistant gives it instead.                        |
 | `compact`   | `false` keeps the card whole on any dashboard.                                                                                                                                         |
 
-**The compact card.** Once the Home Twin dashboard exists, the card on any other dashboard (not in a panel view) is
+**The compact card.** Once the Orion Home 3D dashboard exists, the card on any other dashboard (not in a panel view) is
 compact: the 3D as a live picture that does not turn (the page scrolls over it), **Now** over its top and the room chips
-along its bottom. A tap on the 3D, or on the ⤢ button (**Open**), opens the Home Twin dashboard; a tap on a room or its
+along its bottom. A tap on the 3D, or on the ⤢ button (**Open**), opens the Orion Home 3D dashboard; a tap on a room or its
 chip opens that room's page there.
 
 ## The home's overview
@@ -412,18 +412,18 @@ stores its place among the buttons. Changed scenes are in `scenes`, an `action` 
   day and night and slow tablets: see [The 3D view](3d-view.md).
 - While the plan has no room (you started a new one), the dashboard shows the home kept before, and changes to its panel
   are not saved.
-- A layout the same as the usual one is not stored; a card a later version of Home Twin adds takes its usual place even
+- A layout the same as the usual one is not stored; a card a later version of Orion Home 3D adds takes its usual place even
   in a layout you changed.
 - A device added after you changed a scene is in it only once you pick an action for it. A `climate` entity that only
   heats (a boiler, a radiator thermostat) is in no scene.
 - A doorbell ring from before the dashboard opened, or one older than a minute when it hears of it (a tablet that
   slept), opens no window. The examples at twin.sync.md have no doorbell.
-- After an update of Home Twin, an open card says **Home Twin was updated** with **Reload**.
+- After an update of Orion Home 3D, an open card says **Orion Home 3D was updated** with **Reload**.
 
 ## Questions
 
 **How do I get the 3D home on my wall tablet?** In the editor, click **Add to dashboard**, then open that dashboard on
-the tablet. Or add the Home Twin card to the tablet's own dashboard.
+the tablet. Or add the Orion Home 3D card to the tablet's own dashboard.
 
 **Can my family change the panel or the scenes?** Only Home Assistant administrators can. Everyone uses the controls.
 
@@ -435,4 +435,4 @@ and pick the lights it turns on.
 **Tapping a lamp in 3D opens the room instead.** Lamps take taps only in a room you opened: tap once to open the room,
 then tap the lamp.
 
-_Checked against Home Twin 0.7.0 and later changes (20 December 2026)._
+_Checked against Orion Home 3D 0.7.0 and later changes (20 December 2026)._

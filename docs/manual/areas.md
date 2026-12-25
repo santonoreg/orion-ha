@@ -1,6 +1,6 @@
 # Rooms and areas
 
-Each room of your plan can be linked to a Home Assistant area. The link tells Home Twin which lights, devices and
+Each room of your plan can be linked to a Home Assistant area. The link tells Orion Home 3D which lights, devices and
 sensors belong in that room, and the room takes the area's name. You link rooms in **Link rooms**, the fourth step of
 the guided setup, right after **Windows & doors**, or at any time from a room's panel in **Plan**. Rooms with no wall
 between them, such as a kitchen open to the living room, each have an area of their own.
@@ -128,7 +128,7 @@ a Home Assistant floor offers only that floor's areas and the areas on no floor.
 
 ## With Home Assistant
 
-Linking a room changes nothing in Home Assistant: Home Twin reads the areas, their names and their floors. A room keeps
+Linking a room changes nothing in Home Assistant: Orion Home 3D reads the areas, their names and their floors. A room keeps
 the area's `area_id`. A light, device or sensor is in an area when Home Assistant puts the entity there, or its device.
 When an area is renamed or deleted in Home Assistant, the editor renames or unlinks its room as it opens the plan, or at
 once while it is open.
@@ -179,4 +179,4 @@ here** in the panel that asks for the room's area, click where the kitchen ends,
 **Why is a room missing from my dashboard?** A room with no area is listed only when it has lights, readings or devices.
 Link it to its area.
 
-_Checked against Home Twin 0.7.0 and later changes (20 December 2026)._
+_Checked against Orion Home 3D 0.7.0 and later changes (20 December 2026)._

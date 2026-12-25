@@ -496,7 +496,7 @@ export interface EditorFlows {
   rotatePlan(): void;
   /** The photo's frame: move, rotate, scale. */
   moveUnderlay(): void;
-  /** Puts the home on the Home Twin dashboard in HA, or opens it. */
+  /** Puts the home on the Orion Home 3D dashboard in HA, or opens it. */
   addBoard(): Promise<void>;
   /** The menu item and Preview's “Add to dashboard” follow whether the dashboard exists. */
   syncBoard(): void;
@@ -518,7 +518,7 @@ export interface CoachEnv {
 
 /**
  * How the plan is saved in Home Assistant (ha-app.ts ed.remote). 'outdated': HA has the plan in a newer format than this
- * editor writes (another window has a newer Home Twin, D-121): this one no longer saves.
+ * editor writes (another window has a newer Orion Home 3D, D-121): this one no longer saves.
  */
 export type RemoteSaveState = 'saved' | 'offline' | 'conflict' | 'outdated';
 

@@ -472,7 +472,7 @@ export interface AiBuildScreen {
 }
 
 // What went wrong, in the words of the Error that fetch, JSON or the service threw.
-// a home of a newer format than this editor reads (the service was updated before this Home Twin): the user is told to update
+// a home of a newer format than this editor reads (the service was updated before this Orion Home 3D): the user is told to update
 /** Whether an answer was refused because the build no longer waits there (it went on): the build server's words for it. */
 export function buildMovedOn(error: unknown): boolean {
   return /not waiting|waits at/.test(messageOf(error));
@@ -528,9 +528,9 @@ const START_IDLE_POLL_MS = 60_000;
 const POLLS_PER_ACCOUNT = 5;
 // The upload page asks the account again this often while the payments service does not answer.
 const ACCOUNT_RETRY_MS = 10_000;
-const NOTES = 'home-twin-editor:ai-notes:';
+const NOTES = 'orion-home-3d-editor:ai-notes:';
 // The build this browser started or opened last: the start screen shows how it goes until its home is opened.
-const FOLLOWED = 'home-twin-editor:ai-build';
+const FOLLOWED = 'orion-home-3d-editor:ai-build';
 // A step works for minutes between the things it finds: meanwhile what it does is named in turn, a new line this often.
 const PHRASE_SECONDS = 5;
 // The review asks for the round's estimate once the pins have stopped changing for this long.
@@ -816,7 +816,7 @@ async function takeChosen(): Promise<KeptFiles | null> {
 // ---------- the account's builds, offered on a browser that follows none ----------
 
 // The builds whose finished home this browser has shown: a finished build is offered only to a browser that never showed it.
-const SEEN_BUILDS = 'home-twin-editor:ai-builds-seen';
+const SEEN_BUILDS = 'orion-home-3d-editor:ai-builds-seen';
 // At most this many are remembered (the oldest go first).
 const SEEN_BUILDS_KEPT = 50;
 
@@ -892,7 +892,7 @@ function follow(id: string | null): void {
 }
 
 // When this browser last opened each build: the start screen shows the plan or the build, whichever was touched last.
-const BUILDS_TOUCHED = 'home-twin-editor:ai-builds-touched';
+const BUILDS_TOUCHED = 'orion-home-3d-editor:ai-builds-touched';
 const BUILDS_TOUCHED_KEPT = 30;
 
 function buildsTouched(): Record<string, number> {
@@ -1128,7 +1128,7 @@ function buildStateWord(status: BuildStatus, text: BuildCardText): string {
 }
 
 // The start screen's lines the owner hid, as "<build>:<state>": the same build shows again once it moves on (built, waiting).
-const LINES_HIDDEN = 'home-twin-editor:ai-lines-hidden';
+const LINES_HIDDEN = 'orion-home-3d-editor:ai-lines-hidden';
 const LINES_HIDDEN_KEPT = 30;
 
 function linesHidden(): string[] {

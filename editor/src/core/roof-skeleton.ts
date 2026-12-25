@@ -116,7 +116,7 @@ function giveUp(): void {
   const done = queue.shift();
   if (done) {
     keep(done.key, null);
-    console.warn('Home Twin: a part of the roof took too long to work out and is left out.');
+    console.warn('Orion Home 3D: a part of the roof took too long to work out and is left out.');
   }
   sendNext();
   tellIfAllCome();
@@ -207,7 +207,7 @@ async function onThePage(url: URL): Promise<SkeletonOf> {
 
 /**
  * The skeleton builder, loaded once; a failing outline gives null, not an error. Found beside the script itself, not the
- * page: in Home Assistant the page is HA's own and the script lies at /home_twin_static/<build>/; on the site and in a
+ * page: in Home Assistant the page is HA's own and the script lies at /orion_home_3d_static/<build>/; on the site and in a
  * built dist/index.html the script is the page's (or the file it was split into), beside it too.
  */
 export function loadSkeleton(): Promise<SkeletonOf> {

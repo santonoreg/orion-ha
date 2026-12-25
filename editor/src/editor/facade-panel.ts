@@ -43,7 +43,7 @@ interface Panel {
 type Mode = 'add' | 'move' | 'aim' | 'aim2' | null;
 export function facadePanel(ed: Editor): Panel {
   const section = el<HTMLDetailsElement>(
-    '<details class="env-section" id="facade-lights" name="home-twin-finishes"></details>',
+    '<details class="env-section" id="facade-lights" name="orion-home-3d-finishes"></details>',
   );
   const body = el('<div class="facade-panel"></div>');
   const summary = el(

@@ -37,7 +37,7 @@ at the bottom of the left panel. Once it is there, that row reads **Background**
   to resize it; click to finish;
 - **⋯**: **Set scale from a wall**, **Replace…** and **Remove**.
 
-After a photo is added or replaced from this row, Home Twin asks you to set its scale from a wall. On the **Outline**
+After a photo is added or replaced from this row, Orion Home 3D asks you to set its scale from a wall. On the **Outline**
 and **Rooms** steps, until the first split, a round **Rotate photo** handle sits above the photo: drag it to turn the
 photo. It stops where the plan's lines are straight; hold Shift to turn it freely.
 
@@ -219,7 +219,7 @@ for example "“Hall” overlaps “Kitchen” — 3D on hold". Click it to sele
   (or press H) with a mouse.
 - A touchscreen has no Shift: turn off **Snap to 5 cm grid** to place things off the grid.
 - **Snap to 5 cm grid** is on again after a reload. **Per-wall thickness** is kept in this browser, not in the plan.
-- The plan photo is kept in this browser on twin.sync.md, and in Home Assistant in the Home Twin panel.
+- The plan photo is kept in this browser on twin.sync.md, and in Home Assistant in the Orion Home 3D panel.
 - In a home of several floors the floor below shows dashed, and walls snap onto it: see
   [Floors and stairs](floors-and-stairs.md).
 
@@ -242,4 +242,4 @@ under 5 cm or an area under 0.25 m². Click the note to select it, then fix it o
 **My plan photo has the wrong size. How do I fix it?** Use **Set scale from a wall** and type the length of one wall,
 measured between its inner corners.
 
-_Checked against Home Twin 0.7.0 and later changes (20 December 2026)._
+_Checked against Orion Home 3D 0.7.0 and later changes (20 December 2026)._

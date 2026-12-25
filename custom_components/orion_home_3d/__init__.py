@@ -1,33 +1,33 @@
-"""Home Twin — a live 3D twin of your home for Home Assistant.
+"""Orion Home 3D — a live 3D twin of your home for Home Assistant.
 
-The integration gives the editor a place in HA: the /home-twin panel (frontend/panel.js — the editor/ build) and plan storage
-in .storage/home_twin.plan. The panel is in the sidebar ("Home Twin", like other floor-plan integrations — each user can hide it
-with HA's own sidebar editing) and is also the integration's config panel: the “Configure” button on Home Twin in
+The integration gives the editor a place in HA: the /orion-home-3d panel (frontend/panel.js — the editor/ build) and plan storage
+in .storage/orion_home_3d.plan. The panel is in the sidebar ("Orion Home 3D", like other floor-plan integrations — each user can hide it
+with HA's own sidebar editing) and is also the integration's config panel: the “Configure” button on Orion Home 3D in
 “Devices & services” opens it too (D-056). The editor talks to HA through the hass object that HA hands to the panel, and
-reads and writes the plan with the websocket commands home_twin/plan/get and home_twin/plan/save. The revision number (rev) grows
+reads and writes the plan with the websocket commands orion_home_3d/plan/get and orion_home_3d/plan/save. The revision number (rev) grows
 with every write — that is how the editor sees that the plan was changed in another window.
 
 The plan names its format (plan.version, D-121). An older editor (a tab opened before an update) may not write over a plan of a
 newer format: it is refused (newer_plan) and the editor stops saving. When a newer editor first writes the plan in its format, the
-plan as it was is kept in .storage/home_twin.plan.format<N>, so a step of the format that went wrong never loses a home.
+plan as it was is kept in .storage/orion_home_3d.plan.format<N>, so a step of the format that went wrong never loses a home.
 
-The plan photo (D-058) is a file, .storage/home_twin.photo, sent and read over HTTP at /api/home_twin/photo. Its id, type and
-placement on the plan are kept with the plan (home_twin/photo/get, home_twin/photo/place, home_twin/photo/delete).
+The plan photo (D-058) is a file, .storage/orion_home_3d.photo, sent and read over HTTP at /api/orion_home_3d/photo. Its id, type and
+placement on the plan are kept with the plan (orion_home_3d/photo/get, orion_home_3d/photo/place, orion_home_3d/photo/delete).
 
 The home before the plan was started over or replaced (the editor's “Restore previous plan”) is kept in HA too, with its
-photos: home_twin/previous/keep puts the home there, home_twin/previous/swap brings it back (the home it replaces takes its
-place), home_twin/previous/get says what is kept. While the plan has no room, the dashboard shows the home kept there.
+photos: orion_home_3d/previous/keep puts the home there, orion_home_3d/previous/swap brings it back (the home it replaces takes its
+place), orion_home_3d/previous/get says what is kept. While the plan has no room, the dashboard shows the home kept there.
 
-The dashboard card (D-059): frontend/card.js is a small file HA loads on every page (add_extra_js_url), so “Home Twin” is in the card
+The dashboard card (D-059): frontend/card.js is a small file HA loads on every page (add_extra_js_url), so “Orion Home 3D” is in the card
 picker without setup; the 3D itself (frontend/card-app.js) loads only where a card is shown. The card follows the plan with
-home_twin/plan/subscribe: the plan now and after every write.
+orion_home_3d/plan/subscribe: the plan now and after every write.
 
-The AI build (D-131, ai.py) runs in the panel; its requests go to our service through /api/home_twin/ai/<key>/…, with the
-account's session kept in .storage/home_twin.ai for the whole home.
+Orion Home 3D grew out of Home Twin (GPL-3.0). It has no server of its own and sends nothing outside Home Assistant: Home Twin's AI
+build and usage statistics are not part of it. The first time it starts with no plan of its own it copies Home Twin's (migrate.py).
 
 The panel and the card are served build by build (serve.py, D-097): a new editor build put into frontend/ (an update) is taken up
 without restarting HA — within a minute, or as soon as a page asks for it — and panels and cards already open are told
-(home_twin/frontend/subscribe) so they offer a reload; an open editor is never reloaded by itself. A change to this Python code still
+(orion_home_3d/frontend/subscribe) so they offer a reload; an open editor is never reloaded by itself. A change to this Python code still
 needs a restart, as with any integration.
 """
 
@@ -57,7 +57,6 @@ from homeassistant.helpers.storage import Store
 from homeassistant.helpers.typing import ConfigType
 import voluptuous as vol
 
-from .ai import async_forget_ai, async_setup_ai
 from .const import (
     DOMAIN,
     PANEL_ELEMENT,
@@ -74,6 +73,7 @@ from .const import (
     STORE_KEY,
     STORE_VERSION,
 )
+from .migrate import async_copy_legacy
 from .serve import Build, FrontendFiles, FrontendView
 
 _LOGGER = logging.getLogger(__name__)
@@ -111,15 +111,16 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
         ws_frontend_update_panel,
     ):
         websocket_api.async_register_command(hass, command)
-    # the AI build through HA (D-131): the account's session is kept here, the panel's requests go on to the service
-    await async_setup_ai(hass)
     return True
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     """The integration was added: read the plan and show the panel."""
     store: Store[dict[str, Any]] = Store(hass, STORE_VERSION, STORE_KEY)
-    data = await store.async_load() or {}
+    data = await store.async_load()
+    if data is None:
+        # nothing of our own yet: the home drawn in Home Twin, if there is one, is copied over
+        data = await async_copy_legacy(hass, store) or {}
     # data is what goes to disk: plan, rev and, once a photo has been sent, photo (null — it was removed)
     hass.data[DOMAIN] = d = {"store": store, "data": {**data, "plan": data.get("plan"), "rev": int(data.get("rev", 0))}}
     # the home kept before the plan was started over or replaced: {plan, photo, storey_photos}, or None
@@ -148,16 +149,11 @@ async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     return True
 
 
-async def async_remove_entry(hass: HomeAssistant, entry: ConfigEntry) -> None:
-    """The integration is removed for good: the AI build's sign-in goes with it. The plan and the photos stay, for a reinstall."""
-    await async_forget_ai(hass)
-
-
 # ---------- the panel and the card, build by build (serve.py) ----------
 # d["build"] — the newest complete build in frontend/: card.js in every page HA sends, the build open pages are told about.
 # d["panel_build"] — the build in the panel's address. HA rebuilds an open panel whenever its registration changes, so while an
 # editor is open (d["open_panels"]: its subscription is open) the panel keeps its address: the editor is never reloaded under the
-# user's hands — it offers a reload (home_twin/frontend/update_panel) — and the panel moves on once no editor is open.
+# user's hands — it offers a reload (orion_home_3d/frontend/update_panel) — and the panel moves on once no editor is open.
 
 
 async def _async_register_panel(hass: HomeAssistant, d: dict[str, Any], build_id: str) -> None:
@@ -170,7 +166,7 @@ async def _async_register_panel(hass: HomeAssistant, d: dict[str, Any], build_id
         webcomponent_name=PANEL_ELEMENT,
         frontend_url_path=PANEL_URL,
         module_url=f"{STATIC_URL}/{build_id}/panel.js",
-        sidebar_title="Home Twin",
+        sidebar_title="Orion Home 3D",
         sidebar_icon="mdi:floor-plan",
         require_admin=True,
         # also the integration's config panel: the “Configure” button on its page opens it
@@ -195,7 +191,7 @@ async def _async_take_up(hass: HomeAssistant, build: Build) -> None:
     d = hass.data.get(DOMAIN)
     if d is None or d["build"] == build.id:
         return
-    _LOGGER.info("Home Twin frontend build %s is now served (was %s)", build.id, d["build"])
+    _LOGGER.info("Orion Home 3D frontend build %s is now served (was %s)", build.id, d["build"])
     # set before anything that waits: a second look running meanwhile then sees this build as taken up
     d["build"] = build.id
     _set_card(hass, d, build.id)
@@ -219,7 +215,7 @@ async def _async_panel_to_newest(hass: HomeAssistant) -> None:
 
 
 @websocket_api.websocket_command(
-    {vol.Required("type"): "home_twin/frontend/subscribe", vol.Optional("panel", default=False): bool}
+    {vol.Required("type"): "orion_home_3d/frontend/subscribe", vol.Optional("panel", default=False): bool}
 )
 @callback
 def ws_frontend_subscribe(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
@@ -257,7 +253,7 @@ def ws_frontend_subscribe(hass: HomeAssistant, connection: websocket_api.ActiveC
 
 
 @websocket_api.require_admin
-@websocket_api.websocket_command({vol.Required("type"): "home_twin/frontend/update_panel"})
+@websocket_api.websocket_command({vol.Required("type"): "orion_home_3d/frontend/update_panel"})
 @websocket_api.async_response
 async def ws_frontend_update_panel(
     hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]
@@ -293,11 +289,11 @@ def _save(d: dict[str, Any]) -> None:
 def _loaded(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> dict[str, Any] | None:
     d = hass.data.get(DOMAIN)
     if d is None:
-        connection.send_error(msg["id"], "not_loaded", "Home Twin is not set up")
+        connection.send_error(msg["id"], "not_loaded", "Orion Home 3D is not set up")
     return d
 
 
-@websocket_api.websocket_command({vol.Required("type"): "home_twin/plan/get"})
+@websocket_api.websocket_command({vol.Required("type"): "orion_home_3d/plan/get"})
 @callback
 def ws_plan_get(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
     """The plan and its revision number; no plan yet — plan: null."""
@@ -307,7 +303,7 @@ def ws_plan_get(hass: HomeAssistant, connection: websocket_api.ActiveConnection,
 
 @websocket_api.require_admin
 @websocket_api.websocket_command(
-    {vol.Required("type"): "home_twin/plan/save", vol.Required("plan"): dict, vol.Optional("rev"): int}
+    {vol.Required("type"): "orion_home_3d/plan/save", vol.Required("plan"): dict, vol.Optional("rev"): int}
 )
 @callback
 def ws_plan_save(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
@@ -339,7 +335,7 @@ def ws_plan_save(hass: HomeAssistant, connection: websocket_api.ActiveConnection
 
 
 @websocket_api.websocket_command(
-    {vol.Required("type"): "home_twin/plan/subscribe", vol.Optional("dashboard", default=False): bool}
+    {vol.Required("type"): "orion_home_3d/plan/subscribe", vol.Optional("dashboard", default=False): bool}
 )
 @callback
 def ws_plan_subscribe(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
@@ -439,7 +435,7 @@ class PhotoView(HomeAssistantView):
     """The plan photo. GET — the image (any signed-in user, like the plan); POST — a new image as the request body (administrators)."""
 
     url = PHOTO_URL
-    name = "api:home_twin:photo"
+    name = "api:orion_home_3d:photo"
     requires_auth = True
 
     def __init__(self, hass: HomeAssistant) -> None:
@@ -465,7 +461,7 @@ class PhotoView(HomeAssistantView):
         if not request[KEY_HASS_USER].is_admin:
             raise Unauthorized
         if (d := self.hass.data.get(DOMAIN)) is None:
-            return self.json_message("Home Twin is not set up", HTTPStatus.NOT_FOUND)
+            return self.json_message("Orion Home 3D is not set up", HTTPStatus.NOT_FOUND)
         if not request.content_type.startswith("image/"):
             return self.json_message("not an image", HTTPStatus.UNSUPPORTED_MEDIA_TYPE)
         body = await request.read()
@@ -477,7 +473,7 @@ class PhotoView(HomeAssistantView):
             return self.json_message("no such floor", HTTPStatus.BAD_REQUEST)
         photo_id = hashlib.sha256(body).hexdigest()[:16]
         await self.hass.async_add_executor_job(_write, _photo_path(self.hass, storey), body)
-        # placement comes next, from home_twin/photo/place: until then the photo is not shown
+        # placement comes next, from orion_home_3d/photo/place: until then the photo is not shown
         photo = {"id": photo_id, "type": request.content_type, "size": len(body), "place": None}
         _keep_photo(d["data"], storey, photo)
         _save(d)
@@ -485,11 +481,11 @@ class PhotoView(HomeAssistantView):
 
 
 @websocket_api.websocket_command(
-    {vol.Required("type"): "home_twin/photo/get", vol.Optional("storey"): vol.Any(str, None)}
+    {vol.Required("type"): "orion_home_3d/photo/get", vol.Optional("storey"): vol.Any(str, None)}
 )
 @callback
 def ws_photo_get(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
-    """The plan photo: id (the image is at /api/home_twin/photo?v=<id>), type, size, placement; no photo — photo: null.
+    """The plan photo: id (the image is at /api/orion_home_3d/photo?v=<id>), type, size, placement; no photo — photo: null.
     never — HA has never had a photo: the editor may bring over the one it kept in the browser before (D-058).
     storey — another floor's photo, of a home of several (D-145)."""
     if (d := _loaded(hass, connection, msg)) is None:
@@ -503,7 +499,7 @@ def ws_photo_get(hass: HomeAssistant, connection: websocket_api.ActiveConnection
 @websocket_api.require_admin
 @websocket_api.websocket_command(
     {
-        vol.Required("type"): "home_twin/photo/place",
+        vol.Required("type"): "orion_home_3d/photo/place",
         vol.Required("photo"): str,
         vol.Required("place"): dict,
         vol.Optional("storey"): vol.Any(str, None),
@@ -531,7 +527,7 @@ def ws_photo_place(hass: HomeAssistant, connection: websocket_api.ActiveConnecti
 
 @websocket_api.require_admin
 @websocket_api.websocket_command(
-    {vol.Required("type"): "home_twin/photo/delete", vol.Optional("storey"): vol.Any(str, None)}
+    {vol.Required("type"): "orion_home_3d/photo/delete", vol.Optional("storey"): vol.Any(str, None)}
 )
 @websocket_api.async_response
 async def ws_photo_delete(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
@@ -612,7 +608,7 @@ async def _async_keep_previous(hass: HomeAssistant, d: dict[str, Any], home: dic
 
 
 @websocket_api.require_admin
-@websocket_api.websocket_command({vol.Required("type"): "home_twin/previous/get"})
+@websocket_api.websocket_command({vol.Required("type"): "orion_home_3d/previous/get"})
 @callback
 def ws_previous_get(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
     """The home kept before: {previous: {name, rooms}} (its name, if it has one, and how many rooms), or previous: null."""
@@ -627,7 +623,7 @@ def ws_previous_get(hass: HomeAssistant, connection: websocket_api.ActiveConnect
 
 
 @websocket_api.require_admin
-@websocket_api.websocket_command({vol.Required("type"): "home_twin/previous/keep"})
+@websocket_api.websocket_command({vol.Required("type"): "orion_home_3d/previous/keep"})
 @websocket_api.async_response
 async def ws_previous_keep(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
     """The plan as it is now, with its photos, kept as the home before (the editor is about to start over or replace it).
@@ -651,7 +647,7 @@ async def ws_previous_keep(hass: HomeAssistant, connection: websocket_api.Active
 
 @websocket_api.require_admin
 @websocket_api.websocket_command(
-    {vol.Required("type"): "home_twin/previous/swap", vol.Optional("keep_current", default=True): bool}
+    {vol.Required("type"): "orion_home_3d/previous/swap", vol.Optional("keep_current", default=True): bool}
 )
 @websocket_api.async_response
 async def ws_previous_swap(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:

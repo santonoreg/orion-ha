@@ -1,7 +1,7 @@
-# Home Twin
+# Orion Home 3D
 
 A live 3D floor plan of a home in Home Assistant: the editor (TypeScript, `editor/`), the integration
-(`custom_components/home_twin`, Python) and the dashboard card. What it does: [README.md](README.md). How to build, run
+(`custom_components/orion_home_3d`, Python) and the dashboard card. What it does: [README.md](README.md). How to build, run
 and test: [CONTRIBUTING.md](CONTRIBUTING.md) and [editor/README.md](editor/README.md). The plan file:
 [docs/plan-format.md](docs/plan-format.md). How the editor is used, page by page: [docs/manual/](docs/manual/README.md).
 
@@ -46,5 +46,5 @@ asks.
 
 ## Not here
 
-The AI build's service (twin.sync.md) is a separate, private repository. A change the editor needs from it (an endpoint,
-a file it serves) is told to the maintainer.
+Orion Home 3D has no server. The AI build, the usage statistics and the other calls to twin.sync.md belong to Home Twin and stay
+unreachable from Home Assistant: do not wire them back in.

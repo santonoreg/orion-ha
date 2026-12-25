@@ -40,7 +40,7 @@ export async function fetchAccountPlans(api: string): Promise<KeptPlan[]> {
 }
 
 /** Where this browser keeps its id for the account's plans. */
-const DEVICE_KEY = 'home-twin:plan-device';
+const DEVICE_KEY = 'orion-home-3d:plan-device';
 
 /** This browser's id among the account's plans: made once and kept; a page that cannot keep it gets one for its own life. */
 let pageDevice: string | null = null;

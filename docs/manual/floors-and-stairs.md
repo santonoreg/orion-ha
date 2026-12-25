@@ -43,7 +43,7 @@ If the home has a roof or the selected dashboard uses **Sky island**, choose **O
 3. Check the name in **Name**. It is filled in for that place.
 4. Click **Add**.
 
-The new floor is shown, and Home Twin asks **How do you start Upstairs?** (with the floor's name):
+The new floor is shown, and Orion Home 3D asks **How do you start Upstairs?** (with the floor's name):
 
 - **Upload a plan**: a photo of this floor's plan, traced as the first floor was. When the floor next to it was traced
   from a photo, it asks **Is it on the same picture as Downstairs?**: **The same picture** takes that photo again,
@@ -79,7 +79,7 @@ To move a floor into place:
 
 **Rotate plan with photo** in the bottom bar turns the floor shown with its photo. A floor built by AI is lined up over
 the floor next to it when it first comes in: moved, and turned a quarter or a half turn when its drawing was turned.
-Home Twin keeps that move and turn, and adds yours to it, so the AI build's later rounds land where the floor stands.
+Orion Home 3D keeps that move and turn, and adds yours to it, so the AI build's later rounds land where the floor stands.
 
 ## The floor below on the plan
 
@@ -158,7 +158,7 @@ In the editor's 3D window, the floor shown is open from above, and the floors un
 with their windows (in **Environment**, whole, with their rooms); terraces and open balconies on them keep their floors
 and railings. A staircase rises through an opening in the floor over it.
 
-In **Preview** and on the dashboard (the Home Twin panel and the card), the floor switch has:
+In **Preview** and on the dashboard (the Orion Home 3D panel and the card), the floor switch has:
 
 - a tab for each floor, with the home drawn small and its floor filled in. A floor where a light is on carries a dot
   (its tooltip ends in **Lights on**);
@@ -178,7 +178,7 @@ The card opens on the floor its `floor` option names, by the floor's name or its
 aside:
 
 ```yaml
-type: custom:home-twin-card
+type: custom:orion-home-3d-card
 floor: Upstairs
 ```
 
@@ -191,7 +191,7 @@ A floor picked in the switch stays while the card is open. See
 
 ## With Home Assistant
 
-Home Assistant has floors of its own, each with a level, and each area can be on one. Home Twin uses them:
+Home Assistant has floors of its own, each with a level, and each area can be on one. Orion Home 3D uses them:
 
 - A new home's **How many floors?** starts from them: as many as Home Assistant has from the ground up (four at most;
   floors without a level count too), and **Basement** ticked when it has one under the ground (the box then reads
@@ -249,4 +249,4 @@ opening, dashed and crossed.
 **My floors do not match my Home Assistant floors.** Click the floor shown in the stack, pick its **Home Assistant
 floor**, and rename it under **Name** if you like.
 
-_Checked against Home Twin 0.7.0 and later changes (20 December 2026)._
+_Checked against Orion Home 3D 0.7.0 and later changes (20 December 2026)._

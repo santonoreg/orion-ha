@@ -1,11 +1,11 @@
 import {yardLevel, gatePosition, yardItems} from './core/yard.ts';
 // The dashboard card (D-059): the plan from HA in 3D with the home panel — the editor's “Preview” (editor/look.ts, D-047) without
-// the editor. The plan comes from home_twin/plan/subscribe and follows every write; states, commands, history and statistics — the
+// the editor. The plan comes from orion_home_3d/plan/subscribe and follows every write; states, commands, history and statistics — the
 // HA layer (editor/ha-live.ts). What goes into the 3D is what the editor sends there too (core/plan-scene.ts). Out of sight —
 // scrolled away, another page, a dashboard HA keeps in memory — the 3D stops drawing (scene.ts: pause).
 // Night follows the sun (sun.sun) until the “Day / night” button is pressed. Settings the panel writes into the plan (scenes,
 // “Customize panel”) are saved by administrators only; for others those buttons are hidden.
-// Compact (card.js decides: an ordinary dashboard while the Home Twin dashboard exists) — the 3D as a still live picture, the room strip
+// Compact (card.js decides: an ordinary dashboard while the Orion Home 3D dashboard exists) — the 3D as a still live picture, the room strip
 // and “Now”; a tap on the model, a room or ⤢ opens the whole home there, a room (its chip, or the room tapped on the model) —
 // with ?room=, which the whole card opens.
 import {facadeGeometry, facadeItems} from './core/facade.ts';
@@ -83,7 +83,7 @@ export interface CardConfig {
   dashboard?: string;
 }
 
-/** The <home-twin-card> element (card.ts) as the card's 3D and panel use it. */
+/** The <orion-home-3d-card> element (card.ts) as the card's 3D and panel use it. */
 export interface CardHost extends HTMLElement {
   /** Compact: the 3D, the room strip and “Now” (card.ts decides). */
   readonly compact: boolean;
@@ -100,7 +100,7 @@ export interface CardApp {
 }
 
 /**
- * A plan from home_twin/plan/subscribe: the plan in HA (none yet: null) and its revision. previous: the plan has no room (started
+ * A plan from orion_home_3d/plan/subscribe: the plan in HA (none yet: null) and its revision. previous: the plan has no room (started
  * over, a new one being drawn), so this is the home kept before it, shown meanwhile.
  */
 interface PlanMessage {
@@ -109,7 +109,7 @@ interface PlanMessage {
   previous?: boolean;
 }
 
-/** hass.connection.subscribeMessage for home_twin/plan/subscribe, whose messages are PlanMessage. */
+/** hass.connection.subscribeMessage for orion_home_3d/plan/subscribe, whose messages are PlanMessage. */
 type SubscribePlan = (
   onMessage: (message: PlanMessage) => void,
   subscribe: HassMessage,
@@ -689,10 +689,10 @@ export async function createCard(card: CardHost, hass0: Hass, config0: CardConfi
     if (!on) return;
     const admin = !!hass.user?.is_admin;
     emptyEl.innerHTML =
-      `<b>${esc(t('Your home is not drawn yet'))}</b><span>${esc(admin ? t('Draw it in the Home Twin editor — it shows up here.') : t('An administrator can draw it in Home Twin.'))}</span>` +
+      `<b>${esc(t('Your home is not drawn yet'))}</b><span>${esc(admin ? t('Draw it in the Orion Home 3D editor — it shows up here.') : t('An administrator can draw it in Orion Home 3D.'))}</span>` +
       (admin ? `<button type="button">${esc(t('Open the editor'))}</button>` : '');
     emptyEl.querySelector('button')?.addEventListener('click', () => {
-      history.pushState(null, '', '/home-twin');
+      history.pushState(null, '', '/orion-home-3d');
       window.dispatchEvent(new CustomEvent('location-changed'));
     });
   }
@@ -703,17 +703,17 @@ export async function createCard(card: CardHost, hass0: Hass, config0: CardConfi
     clearTimeout(saveT);
     saveT = setTimeout(
       () =>
-        hass.callWS({type: 'home_twin/plan/save', plan: p, rev}).then(
+        hass.callWS({type: 'orion_home_3d/plan/save', plan: p, rev}).then(
           r => {
-            // home_twin/plan/save answers with the plan's new revision
+            // orion_home_3d/plan/save answers with the plan's new revision
             rev = mine = (r as {rev: number}).rev;
           },
-          e => console.warn('Home Twin card:', e),
+          e => console.warn('Orion Home 3D card:', e),
         ),
       700,
     );
   }
-  // HA hands a card a hass with its connection; home_twin/plan/subscribe sends a PlanMessage. dashboard: while the plan has no
+  // HA hands a card a hass with its connection; orion_home_3d/plan/subscribe sends a PlanMessage. dashboard: while the plan has no
   // room, the home kept before it comes instead, so a dashboard never goes empty; an integration not restarted since the
   // update does not know it yet, and is asked again without it. Right after Home Assistant starts, the integration may not
   // be set up yet: the card waits for it under its loading cover (card-subscribe.ts).
@@ -735,7 +735,7 @@ export async function createCard(card: CardHost, hass0: Hass, config0: CardConfi
         if (!destroyed && token === opening) loading.ready();
       });
     } catch (error) {
-      console.error('Home Twin plan:', error);
+      console.error('Orion Home 3D plan:', error);
       if (box.hasAttribute('data-loading')) loading.fail();
     }
   }
@@ -749,13 +749,13 @@ export async function createCard(card: CardHost, hass0: Hass, config0: CardConfi
     openPlan(m.plan);
   };
   function subscribeOnce(): Promise<() => void> {
-    return subscribePlan(onPlan, {type: 'home_twin/plan/subscribe', dashboard: true}).catch(error => {
+    return subscribePlan(onPlan, {type: 'orion_home_3d/plan/subscribe', dashboard: true}).catch(error => {
       if (integrationNotReady(error)) throw error;
-      return subscribePlan(onPlan, {type: 'home_twin/plan/subscribe'});
+      return subscribePlan(onPlan, {type: 'orion_home_3d/plan/subscribe'});
     });
   }
   const unsubPlan = subscribeWhenReady(subscribeOnce, {stopped: () => destroyed}).catch(error => {
-    console.error('Home Twin subscription:', error);
+    console.error('Orion Home 3D subscription:', error);
     if (!destroyed && !received) loading.fail();
     return () => {};
   });

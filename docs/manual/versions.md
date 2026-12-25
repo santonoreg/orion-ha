@@ -1,6 +1,6 @@
 # Versions and backups
 
-Home Twin saves your plan by itself after every change: there is no save button. Each change can be undone, and copies
+Orion Home 3D saves your plan by itself after every change: there is no save button. Each change can be undone, and copies
 of the plan are kept along the way in **Version history**, so you can go back to an earlier plan. Version history and
 the other file commands are in the menu behind the house button at the top left of the editor. This page tells where the
 plan is kept, what is kept when, and how to bring an earlier plan back.
@@ -9,7 +9,7 @@ plan is kept, what is kept when, and how to bring an earlier plan back.
 
 ## Where your plan is kept
 
-**In Home Assistant** (the Home Twin panel), the plan is kept by Home Assistant, in its storage, with the plan photo
+**In Home Assistant** (the Orion Home 3D panel), the plan is kept by Home Assistant, in its storage, with the plan photo
 beside it. Every change goes there within a second. The dashboard cards show it at once, on every device. Home
 Assistant's backups take the plan and its photo with them, because they are in Home Assistant's configuration folder.
 The browser keeps a copy too, so changes made while Home Assistant cannot be reached are not lost.
@@ -33,7 +33,7 @@ When it says **Not saved**:
 - **No connection to Home Assistant. Your changes are kept in this browser and will be sent when it is back.** Keep
   working; the editor tries again every 5 seconds.
 - **The plan was changed in another window.** See [Two windows at once](#two-windows-at-once).
-- **Home Twin was updated**: Home Twin in Home Assistant is newer than this open editor. Click **Reload**. Until then
+- **Orion Home 3D was updated**: Orion Home 3D in Home Assistant is newer than this open editor. Click **Reload**. Until then
   this editor saves nothing, so that it does not spoil a plan the newer version wrote.
 - **Could not save the plan in this browser. Download the plan file.** The browser refused to keep it (it can be full,
   or a private window). Use **Save to file** now.
@@ -117,8 +117,8 @@ room yet, the dashboard keeps showing the home from before.
 - **Save to file** downloads the plan as `plan.json`. The plan photo is not in it.
 - **Open from file…** opens a `plan.json`. The plan open now is kept as **Before opening a file**, and when the file is
   another home's, your plan goes aside for **Restore previous plan**.
-- A file that is not a plan: **This isn't a plan file.** A plan from a newer Home Twin: **This home was made in a newer
-  version of Home Twin. Update Home Twin to open it.**
+- A file that is not a plan: **This isn't a plan file.** A plan from a newer Orion Home 3D: **This home was made in a newer
+  version of Orion Home 3D. Update Orion Home 3D to open it.**
 
 A plan file moves a home between twin.sync.md and Home Assistant, or between two Home Assistants. Its format is in
 [Plan file format](../plan-format.md).
@@ -136,7 +136,7 @@ Where you are signed in with an account, **Version history** lists under **In yo
 
 ## Two windows at once
 
-In Home Assistant, Home Twin sees when the plan was changed elsewhere: in another browser or tab, or by another person.
+In Home Assistant, Orion Home 3D sees when the plan was changed elsewhere: in another browser or tab, or by another person.
 At its next save the editor says **The plan was changed in another window.**:
 
 - **Load from HA**: reloads the editor with the plan Home Assistant has. What you changed here since is dropped.
@@ -154,7 +154,7 @@ one the next visit opens.
 
 - Undo steps and versions are per browser, also in Home Assistant. A plan file, Home Assistant's backups and, on
   twin.sync.md, your account are the copies that leave the browser.
-- When an update of Home Twin changes the plan file's format, Home Assistant keeps the plan as it was before in its
+- When an update of Orion Home 3D changes the plan file's format, Home Assistant keeps the plan as it was before in its
   storage. The editor has no button for it.
 - A new plan starts its own undo steps and versions. The old plan's come back with it through **Restore previous plan**,
   while it is among the six plans opened last.
@@ -174,9 +174,9 @@ plan**.
 backup takes with it. Undo steps and versions are not: they stay in the browser.
 
 **How do I move a home drawn on twin.sync.md into Home Assistant?** Click **Save to file** on the website and **Open
-from file…** in the Home Twin panel. Or sign in with the same account in both and use **Take this plan** in **Version
+from file…** in the Orion Home 3D panel. Or sign in with the same account in both and use **Take this plan** in **Version
 history**.
 
 **Two people edit at once. What happens?** The editor that saves second asks: **Load from HA** or **Keep mine**.
 
-_Checked against Home Twin 0.7.0 and later changes (20 December 2026)._
+_Checked against Orion Home 3D 0.7.0 and later changes (20 December 2026)._

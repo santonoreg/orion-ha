@@ -13,7 +13,7 @@
 //   --only commits|notes ask only those
 //   --again             ask every commit anew, even one asked before
 //   --model opus --effort high --parallel 2
-//   --out <folder>      where the report goes (or HOME_TWIN_REVIEW_FOLDER); a folder of its own in the temp by default
+//   --out <folder>      where the report goes (or ORION_HOME_3D_REVIEW_FOLDER); a folder of its own in the temp by default
 //   --list              only say which commits would be asked of, and ask nothing
 // Claude only reads (Read, Grep, Glob); the review changes nothing. When nothing stops the tag in a whole review of the
 // committed release, it leaves the stamp the tag's push looks for (.githooks/pre-push).
@@ -90,7 +90,7 @@ function readOptions(): ReviewOptions {
     model: values.model,
     effort: values.effort,
     parallel,
-    out: values.out ?? process.env.HOME_TWIN_REVIEW_FOLDER ?? null,
+    out: values.out ?? process.env.ORION_HOME_3D_REVIEW_FOLDER ?? null,
     list: values.list,
     again: values.again,
   };
@@ -129,7 +129,7 @@ function describeRun(run: ClaudeRun<unknown>): string {
 async function main(): Promise<void> {
   const options = readOptions();
 
-  const workFolder = path.join(os.tmpdir(), `home-twin-review-${options.version}`);
+  const workFolder = path.join(os.tmpdir(), `orion-home-3d-review-${options.version}`);
   const inputs = path.join(workFolder, 'inputs');
   fs.rmSync(inputs, {recursive: true, force: true});
   const refSha = resolveCommit(REPOSITORY_ROOT, options.ref);

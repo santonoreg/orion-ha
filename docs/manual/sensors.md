@@ -146,7 +146,7 @@ The paint follows the wall, and turns light in a room left dark at night. A room
 columns hanging below. A reading on an outside wall goes with the wall when the 3D cuts that wall away. A sensor with no
 number shows a dash; a sensor gone from Home Assistant shows nothing.
 
-On the dashboard (the Home Twin panel and card, and **Preview**):
+On the dashboard (the Orion Home 3D panel and card, and **Preview**):
 
 - On a room's page, **Climate** has cards for temperature, humidity and CO₂, each with a graph of its history; humidity
   and CO₂ are coloured by their level. Each comes from the reading on that room's wall, else from the area's best
@@ -199,4 +199,4 @@ all** to give every reading the same.
 **Can a motion sensor show on the wall?** No. A room where someone is glows violet in 3D, and its page says when it last
 saw anyone.
 
-_Checked against Home Twin 0.9.4 and later changes (24 December 2026)._
+_Checked against Orion Home 3D 0.9.4 and later changes (24 December 2026)._

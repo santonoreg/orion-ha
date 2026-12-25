@@ -3,7 +3,7 @@ node_modules/
 editor/src/gen/
 editor/dist/
 integration/dev/
-custom_components/home_twin/frontend/
+custom_components/orion_home_3d/frontend/
 __pycache__/
 editor/demo/own*.mjs
 editor/demo/own*.ts

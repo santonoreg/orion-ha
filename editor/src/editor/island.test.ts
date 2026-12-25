@@ -253,8 +253,8 @@ test('named dashboards keep independent environments and fall back to the origin
   assert.equal(environmentOf(plan, 'missing'), 'standard');
   plan.dashboards?.reverse();
   assert.equal(environmentOf(plan, 'study'), 'island');
-  assert.equal(dashboardPath(), 'home-twin-3d');
-  assert.equal(dashboardPath('hall'), 'home-twin-3d-hall');
+  assert.equal(dashboardPath(), 'orion-home-3d-3d');
+  assert.equal(dashboardPath('hall'), 'orion-home-3d-3d-hall');
   for (const invalid of [
     [hall, hall],
     [{...hall, id: '../test'}],

@@ -2,15 +2,15 @@
   "config": {
     "step": {
       "user": {
-        "title": "Home Twin",
+        "title": "Orion Home 3D",
         "description": "绘制您的家，摆放灯具、设备和传感器，并以 3D 实时查看。"
       }
     },
     "create_entry": {
-      "default": "[绘制您的家](/home-twin)。之后在侧边栏打开 **Home Twin**。"
+      "default": "[绘制您的家](/orion-home-3d)。之后在侧边栏打开 **Orion Home 3D**。"
     },
     "abort": {
-      "single_instance_allowed": "Home Twin 已经设置过了。"
+      "single_instance_allowed": "Orion Home 3D 已经设置过了。"
     }
   }
 }

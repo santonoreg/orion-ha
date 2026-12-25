@@ -42,7 +42,7 @@ const NOTE_EASE =
   typeof CSS !== 'undefined' && CSS.supports?.('transition-timing-function', 'linear(0, 1)')
     ? springEasing()
     : 'cubic-bezier(.2,.9,.25,1.05)';
-const STORE_KEY = 'home-twin-notes-v1:';
+const STORE_KEY = 'orion-home-3d-notes-v1:';
 
 /**
  * The markup the panel puts into its model area (canvas-wrap) and the settings it puts into its shell. The settings are a panel the
@@ -199,7 +199,7 @@ export function createNotes(source: NotesSource): NotesPanel {
       markAutomated(series, await entries);
       add(replayEvents(series, catalog, {own: wasOwnBlink}));
     } catch (error) {
-      console.warn('Home Twin: the notifications history is not available', error);
+      console.warn('Orion Home 3D: the notifications history is not available', error);
     }
   }
 

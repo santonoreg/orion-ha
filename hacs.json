@@ -1,7 +1,7 @@
 {
-  "name": "Home Twin",
+  "name": "Orion Home 3D",
   "homeassistant": "2024.7.0",
   "zip_release": true,
-  "filename": "home_twin.zip",
+  "filename": "orion_home_3d.zip",
   "hide_default_branch": true
 }

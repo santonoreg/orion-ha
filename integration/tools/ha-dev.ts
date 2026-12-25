@@ -1,7 +1,7 @@
 // Test HA for development (Docker, integration/dev): onboarding, token, websocket commands.
 //   node tools/ha-dev.ts onboard                — user dev / devdevdev, token in dev/token.json
 //   node tools/ha-dev.ts ws '{"type":"..."}'     — a single command, response to stdout
-//   node tools/ha-dev.ts seed                   — areas and assigning demo entities to them, the home_twin integration
+//   node tools/ha-dev.ts seed                   — areas and assigning demo entities to them, the orion_home_3d integration
 import fs from "node:fs";
 import type {
   HassAreaEntry,
@@ -100,7 +100,7 @@ async function onboard(): Promise<void> {
     [
       {
         type: "auth/long_lived_access_token",
-        client_name: "home-twin-dev",
+        client_name: "orion-home-3d-dev",
         lifespan: 3650,
       },
     ],
@@ -208,7 +208,7 @@ async function seed(): Promise<void> {
   }
   // the integration's entries: a list, or {error} when HA did not take the command (that is not "no entries")
   const entries = (
-    await ws([{ type: "config_entries/get", domain: "home_twin" }])
+    await ws([{ type: "config_entries/get", domain: "orion_home_3d" }])
   )[0];
   if (!Array.isArray(entries))
     throw new Error("config_entries/get failed: " + JSON.stringify(entries));
@@ -219,7 +219,7 @@ async function seed(): Promise<void> {
         authorization: "Bearer " + savedToken(),
         "content-type": "application/json",
       },
-      body: JSON.stringify({ handler: "home_twin" }),
+      body: JSON.stringify({ handler: "orion_home_3d" }),
     });
     const flow = (await j(f)) as { flow_id: string };
     await fetch(HA + "/api/config/config_entries/flow/" + flow.flow_id, {

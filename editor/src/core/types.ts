@@ -1829,7 +1829,7 @@ export interface HaEnergyPrefs {
   devices: Array<{statistic: string; name?: string; parent?: string}>;
 }
 
-/** The Home Twin dashboard in HA (D-059): whether it exists, make it (an administrator), go there. */
+/** The Orion Home 3D dashboard in HA (D-059): whether it exists, make it (an administrator), go there. */
 export interface HaBoard {
   exists(id?: string): boolean;
   add(title: string, id?: string): Promise<void>;
@@ -1891,7 +1891,7 @@ export interface HaLayer {
   deviceOf?(entity: string): string | null;
   /** Live only: the full URL for an HA path. */
   url?(path: string): string;
-  /** Live only: the Home Twin dashboard. */
+  /** Live only: the Orion Home 3D dashboard. */
   board?: HaBoard;
   /** Where to add an area and where to add a device and set its area. */
   areasUrl: string;
@@ -1983,7 +1983,7 @@ export interface SensorContext {
 /** A UI language (i18n.ts LANGS). */
 export type Lang = 'en' | 'de' | 'fr' | 'nl' | 'es' | 'zh' | 'it' | 'pl' | 'pt' | 'ru' | 'da';
 
-/** Day and night in 3D (daynight.ts, D-068), kept under 'home-twin:daynight'. */
+/** Day and night in 3D (daynight.ts, D-068), kept under 'orion-home-3d:daynight'. */
 export type DayNightMode = 'auto' | 'day' | 'night';
 
 /** The editor's steps that have a side panel. */
@@ -2007,7 +2007,7 @@ export interface WizardProgress {
   view?: boolean;
 }
 
-/** The editor's screen settings, saved in localStorage under 'home-twin-editor:ui' (app.ts saveUI). */
+/** The editor's screen settings, saved in localStorage under 'orion-home-3d-editor:ui' (app.ts saveUI). */
 export interface UiState {
   /** The main view; the other one is the small window. */
   main: 'plan' | '3d';
@@ -2036,7 +2036,7 @@ export interface UiState {
   wiz?: Record<string, WizardProgress>;
 }
 
-/** Where the plan photo sits under the plan ('home-twin-editor:underlay'; in HA, the integration keeps it). */
+/** Where the plan photo sits under the plan ('orion-home-3d-editor:underlay'; in HA, the integration keeps it). */
 export interface UnderlayPlace {
   /** The similarity world = a·z + b, where z = (u, −v) is an image pixel: a and b as complex numbers. */
   a: Point;
@@ -2049,9 +2049,9 @@ export interface UnderlayPlace {
 // The HA panel (ha-panel.ts) sets these before the editor's modules load.
 declare global {
   /** The HA user's language (hass.language). */
-  var HOME_TWIN_LANG: string | undefined;
+  var ORION_HOME_3D_LANG: string | undefined;
   /** The HA user's number and time formats (hass.locale). */
-  var HOME_TWIN_LOCALE: HassLocale | undefined;
+  var ORION_HOME_3D_LOCALE: HassLocale | undefined;
   /** HA's theme is dark (hass.themes.darkMode). */
-  var HOME_TWIN_DARK: boolean | undefined;
+  var ORION_HOME_3D_DARK: boolean | undefined;
 }

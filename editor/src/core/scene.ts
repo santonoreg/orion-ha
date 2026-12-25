@@ -3564,7 +3564,7 @@ export function createView(host: HTMLElement, options: ViewOptions = {}): SceneV
           fixtures.remove(o);
           if (isMesh(o)) o.geometry.dispose();
         }
-        console.warn(`Home Twin: light "${L0.id}" left out of the 3D:`, error);
+        console.warn(`Orion Home 3D: light "${L0.id}" left out of the 3D:`, error);
       }
     }
     for (const item of itemsNow) {

@@ -27,8 +27,8 @@ export interface SentReport {
 }
 
 // Where this browser keeps the keys of the reports it sent and the ids of the answers it has shown, and how many of each.
-const KEYS_STORE = 'home-twin:problem-keys';
-const SEEN_STORE = 'home-twin:problem-answers-seen';
+const KEYS_STORE = 'orion-home-3d:problem-keys';
+const SEEN_STORE = 'orion-home-3d:problem-answers-seen';
 const MOST_KEYS = 20;
 const MOST_SEEN = 50;
 

@@ -17,7 +17,7 @@
  "0.9.0": [
   "Portas com sensor abrem e fecham no 3D, cada uma com sua forma e cor. Um telhado de duas águas gira com Girar 90°, a escada pode ser em caracol e ter coisas embaixo, e um telhado plano cobre as paredes ao lado de um terraço aberto.",
   "Termostatos, radiadores, ventiladores, umidificadores e mais do Home Assistant ficam na planta e mostram no 3D o que fazem. No painel, um ar-condicionado ou termostato ocupa uma linha ou o seletor circular, também num cartão próprio, e os cômodos são arrastados para a sua ordem.",
-  "O Home Twin fala dinamarquês. Corrigir com IA agora corrige também paredes, portas e janelas: compare as duas plantas e use a nova ou mantenha a sua. A cor do telhado num arquivo de planta agora é verificada: antes, um arquivo malicioso podia executar um script no editor."
+  "O Orion Home 3D fala dinamarquês. Corrigir com IA agora corrige também paredes, portas e janelas: compare as duas plantas e use a nova ou mantenha a sua. A cor do telhado num arquivo de planta agora é verificada: antes, um arquivo malicioso podia executar um script no editor."
  ],
  "0.8.0": [
   "Ambiente substitui Fora: o telhado e vários painéis, cada um com sua vista. Uma residência nova não pergunta mais se é casa ou apartamento. A ilha flutuante segue a hora local e o clima do Home Assistant ou sua escolha; criaturas à noite, luzes de Natal nas datas escolhidas.",
@@ -33,7 +33,7 @@
   "As estatísticas de uso ficam desligadas até você dizer sim: o editor pergunta uma vez, e em Configurações (⋯) você as liga ou desliga."
  ],
  "0.6.2": [
-  "O editor avisa quando sai uma versão mais nova do Home Twin, com o que mudou e um botão para Configurações → Atualizações."
+  "O editor avisa quando sai uma versão mais nova do Orion Home 3D, com o que mudou e um botão para Configurações → Atualizações."
  ],
  "0.6.1": [
   "O catálogo de móveis mostra cada estilo no seu próprio cartão, agrupado por tipo, e a pesquisa encontra um estilo pelo nome."

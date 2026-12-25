@@ -1,5 +1,5 @@
 // What the home panel (editor/look.ts) offers a Home Assistant user who is not an administrator, in the dashboard card (D-059):
-// everything to see and to control, nothing that changes the plan. Only administrators may write the plan (home_twin/plan/save
+// everything to see and to control, nothing that changes the plan. Only administrators may write the plan (orion_home_3d/plan/save
 // requires one), so the buttons that open the panel's settings editors are hidden for everyone else. Controls stay: they are HA
 // service calls, and HA's own permissions decide them.
 // The rooms (the strip's buttons, the rows of “Rooms”) are dragged into a new order only where the card says the user may

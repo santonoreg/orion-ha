@@ -1,9 +1,11 @@
 # The AI build
 
+> Not part of Orion Home 3D: this page describes the AI build of Home Twin, the project this one grew out of. It is kept for the plan fields it explains.
+
 The AI build draws your home for you. From a photo of your floor plan it reads the walls, rooms, doors and windows, free
 once per account. From a video walk or photos of your rooms it adds your furniture, lamps and finishes, with a package.
-It starts from **Build with AI** on the start screen of the editor, at twin.sync.md and in the Home Twin panel of Home
-Assistant, and shows only where Home Twin's AI service answers. What it builds is a plan like one you draw: you change
+It starts from **Build with AI** on the start screen of the editor, at twin.sync.md and in the Orion Home 3D panel of Home
+Assistant, and shows only where Orion Home 3D's AI service answers. What it builds is a plan like one you draw: you change
 everything in the editor afterwards. To draw by hand, see [Walls and rooms](walls-and-rooms.md).
 
 <!-- picture: the start screen's Build with AI card with its two steps, Free and With a package -->
@@ -191,7 +193,7 @@ developer** are listed under **Pins sent to the developer** in the account's men
 
 ## With Home Assistant
 
-- The Home Twin panel offers the AI build to administrators, through the integration. Signing in once signs in every
+- The Orion Home 3D panel offers the AI build to administrators, through the integration. Signing in once signs in every
   browser and phone of that Home Assistant. Removing the integration signs them all out; your plan and photos stay, and
   after a reinstall you sign in again.
 - The build is told your areas (with their floors) and your lights (name, area, the device's maker and model), so it
@@ -229,4 +231,4 @@ hand covers the whole floor. ⌘Z / Ctrl+Z brings the tiles back.
 **Can I build a house of several floors?** Yes, one floor at a time, each with its own video. See
 [Floors and stairs](floors-and-stairs.md).
 
-_Checked against Home Twin 0.7.0 and later changes (20 December 2026)._
+_Checked against Orion Home 3D 0.7.0 and later changes (20 December 2026)._

@@ -7,7 +7,7 @@ import type {Plan} from '../core/types.ts';
 import type {UnderlaySnapshot} from './underlay.ts';
 import type {KeyValueStore, StoreOp} from './idb.ts';
 
-const KEY = 'home-twin-editor:plan';
+const KEY = 'orion-home-3d-editor:plan';
 const MAX = 200;
 const PLANS = 6;
 

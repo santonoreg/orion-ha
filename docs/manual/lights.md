@@ -26,7 +26,7 @@ example "Spots · 6"), **not on the plan**, **no room** (its area is linked to n
 ## Place a light
 
 1. Open **Lights**.
-2. Click or tap the light's row. Its panel shows seven types; the one Home Twin guesses from the name is outlined.
+2. Click or tap the light's row. Its panel shows seven types; the one Orion Home 3D guesses from the name is outlined.
 3. Click the type. The lamp appears in its room, where that type usually is (see the table).
 4. Drag it to where it really is.
 
@@ -163,7 +163,7 @@ lamp that is on lights its fitting and the room around it; a ceiling strip light
 floor. A dimmed lamp is darker in the same measure. By day lamps are a little weaker, as the sun lights the room too.
 See [The 3D view](3d-view.md) for day and night.
 
-On the dashboard (the Home Twin panel and card) and in the editor's **Preview**:
+On the dashboard (the Orion Home 3D panel and card) and in the editor's **Preview**:
 
 - A room's page has **Lighting** with a tile for each lamp, its type's icon and name. A lamp that is on glows; tap the
   tile to switch it.
@@ -184,7 +184,7 @@ lights off** and scenes.
 
 ## With Home Assistant
 
-- Home Twin lists the `light` entities, each in its own area or its device's. Hidden ones and those with an entity
+- Orion Home 3D lists the `light` entities, each in its own area or its device's. Hidden ones and those with an entity
   category (`config`, `diagnostic`) are left out. Names and areas always come from Home Assistant.
 - A light group (a light with member lights) is left out when its members are listed: place the members.
 - A wall switch's own glow (a `light` on a `switch`'s device, only on and off, with effects) is folded under **Other
@@ -225,4 +225,4 @@ Assistant, take it off the plan with the bin and pick **Lamp** again.
 
 **Can I switch a lamp from the 3D?** Yes: open the room on the dashboard and tap the lamp.
 
-_Checked against Home Twin 0.7.0 and later changes (20 December 2026)._
+_Checked against Orion Home 3D 0.7.0 and later changes (20 December 2026)._

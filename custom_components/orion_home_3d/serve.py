@@ -1,7 +1,7 @@
 """The editor panel and the dashboard card are served build by build, so a new build takes effect without restarting HA (D-097).
 
 Every build of the editor (editor: npm run build) writes frontend/build.json: the sha256 of every file and the build id made from
-them. The files are served at /home_twin_static/<build>/<file>:
+them. The files are served at /orion_home_3d_static/<build>/<file>:
 - the current build — cached by the browser for a year: that address never gets other content;
 - an older build's panel.js or card.js (an HA page or panel list that still points there) — sent on to the current build;
 - an older build's card-app.js (an old card.js loading its 3D) — not found: the old card offers a reload instead of mixing builds.
@@ -171,11 +171,11 @@ class FrontendFiles:
 
 
 class FrontendView(HomeAssistantView):
-    """/home_twin_static/<build>/<file> — the panel and the card. No sign-in, like HA's own frontend files: a page's <script> sends
+    """/orion_home_3d_static/<build>/<file> — the panel and the card. No sign-in, like HA's own frontend files: a page's <script> sends
     no token, and the files hold no data."""
 
     requires_auth = False
-    name = "home_twin:frontend"
+    name = "orion_home_3d:frontend"
 
     def __init__(
         self,

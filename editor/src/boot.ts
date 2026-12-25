@@ -147,12 +147,12 @@ export function bootFailed(error: unknown): never {
   const cover = document.getElementById('loading')!;
   delete cover.dataset.ex;
   cover.dataset.error = '';
-  cover.querySelector('.loading-message')!.textContent = t('Could not load Home Twin');
+  cover.querySelector('.loading-message')!.textContent = t('Could not load Orion Home 3D');
   throw error;
 }
 
 // A plan of a newer format than this editor writes (D-121) — this tab is older than the plan: HA's plan was saved by a newer
-// Home Twin in another window, or this browser ran a newer editor. It is shown as far as it can be, but never written back,
+// Orion Home 3D in another window, or this browser ran a newer editor. It is shown as far as it can be, but never written back,
 // in this browser or in HA: an older editor would drop or misread what it does not know. The user is told once.
 function keepNewerPlans(ed: Editor, onNewerPlan: (() => void) | null): void {
   const save = ed.history.save;
@@ -165,7 +165,7 @@ function keepNewerPlans(ed: Editor, onNewerPlan: (() => void) | null): void {
       ed.newerPlan = true;
       if (onNewerPlan) onNewerPlan();
       else
-        showEditorUpdateNotice({text: t('Home Twin was updated'), reload: t('Reload')}, () =>
+        showEditorUpdateNotice({text: t('Orion Home 3D was updated'), reload: t('Reload')}, () =>
           location.reload(),
         );
     }

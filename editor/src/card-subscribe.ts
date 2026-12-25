@@ -1,5 +1,5 @@
 // Right after Home Assistant starts, the dashboard can draw the card before the integration has set up: Home Assistant
-// does not know our commands yet and answers unknown_command. A wall tablet then showed "Could not load Home Twin" until
+// does not know our commands yet and answers unknown_command. A wall tablet then showed "Could not load Orion Home 3D" until
 // someone reloaded it, after every restart. The card asks again every few seconds, keeping its loading cover, until the
 // integration answers or a few minutes have passed.
 

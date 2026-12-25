@@ -2,15 +2,15 @@
   "config": {
     "step": {
       "user": {
-        "title": "Home Twin",
+        "title": "Orion Home 3D",
         "description": "Teken uw huis, plaats lampen, apparaten en sensoren en bekijk het live in 3D."
       }
     },
     "create_entry": {
-      "default": "[Teken uw huis](/home-twin). Open daarna **Home Twin** in de zijbalk."
+      "default": "[Teken uw huis](/orion-home-3d). Open daarna **Orion Home 3D** in de zijbalk."
     },
     "abort": {
-      "single_instance_allowed": "Home Twin is al ingesteld."
+      "single_instance_allowed": "Orion Home 3D is al ingesteld."
     }
   }
 }

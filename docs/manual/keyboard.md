@@ -180,4 +180,4 @@ and try again.
 
 **How do I move something by exactly 1 cm?** Select it and press an arrow key. Shift and an arrow moves it 10 cm.
 
-_Checked against Home Twin 0.7.0 and later changes (20 December 2026)._
+_Checked against Orion Home 3D 0.7.0 and later changes (20 December 2026)._

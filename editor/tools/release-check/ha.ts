@@ -52,13 +52,17 @@ export async function checkInHomeAssistant(
     ]);
     lines.push(`Home Assistant ${version.output.trim()} on ${url}`);
     const session = await onboard(url);
-    await addIntegration(session, 'home_twin');
-    lines.push('Home Twin added from the zip.');
+    await addIntegration(session, 'orion_home_3d');
+    lines.push('Orion Home 3D added from the zip.');
 
     const panels = (await websocket(session, [{type: 'get_panels'}]))[0] as Record<string, unknown>;
-    if (!panels['home-twin']) problems.push('No "home-twin" panel after adding the integration.');
+    if (!panels['orion-home-3d']) problems.push('No "orion-home-3d" panel after adding the integration.');
     problems.push(
-      ...(await checkFrontendServed(session, zip, path.join(context.tree, 'custom_components/home_twin'))),
+      ...(await checkFrontendServed(
+        session,
+        zip,
+        path.join(context.tree, 'custom_components/orion_home_3d'),
+      )),
     );
 
     const plans = archivePlans(context.tree);
@@ -68,10 +72,10 @@ export async function checkInHomeAssistant(
         problems.push(`${name}: the plan read back is not the plan saved.`);
     }
     lines.push(`${plans.length} reference plans saved and read back (${PLAN_ARCHIVE}).`);
-    problems.push(...homeTwinErrors(container));
+    problems.push(...orionHome3DErrors(container));
   } catch (error) {
     problems.push(error instanceof Error ? error.message : String(error));
-    problems.push(...homeTwinErrors(container));
+    problems.push(...orionHome3DErrors(container));
   } finally {
     if (options.keep) {
       lines.push(`Kept running: http://localhost:${port} (dev / devdevdev); docker rm -f ${container}`);
@@ -92,7 +96,7 @@ function startContainer(
   // only this check's own container, by its own name
   run('docker', ['rm', '-f', container]);
   fs.rmSync(folder, {recursive: true, force: true});
-  const integration = path.join(folder, 'config', 'custom_components', 'home_twin');
+  const integration = path.join(folder, 'config', 'custom_components', 'orion_home_3d');
   fs.mkdirSync(integration, {recursive: true});
   fs.writeFileSync(
     path.join(folder, 'config', 'configuration.yaml'),
@@ -109,7 +113,7 @@ function startContainer(
     '--env',
     'TZ=UTC',
     '--env',
-    `HOME_TWIN_AI_SERVICE=${NO_SERVICE}`,
+    `ORION_HOME_3D_AI_SERVICE=${NO_SERVICE}`,
     '--volume',
     `${path.join(folder, 'config')}:/config`,
     image,
@@ -265,9 +269,9 @@ async function checkFrontendServed(
     files: Record<string, string>;
   };
   for (const [name, expected] of Object.entries(buildInfo.files)) {
-    const answer = await fetch(`${session.url}/home_twin_static/${zip.build}/${name}`);
+    const answer = await fetch(`${session.url}/orion_home_3d_static/${zip.build}/${name}`);
     if (!answer.ok) {
-      problems.push(`/home_twin_static/${zip.build}/${name}: ${answer.status}`);
+      problems.push(`/orion_home_3d_static/${zip.build}/${name}: ${answer.status}`);
       continue;
     }
     const served = crypto
@@ -275,7 +279,7 @@ async function checkFrontendServed(
       .update(Buffer.from(await answer.arrayBuffer()))
       .digest('hex');
     if (served !== expected)
-      problems.push(`/home_twin_static/${zip.build}/${name} is not the file of this build.`);
+      problems.push(`/orion_home_3d_static/${zip.build}/${name} is not the file of this build.`);
   }
   return problems;
 }
@@ -292,18 +296,18 @@ function archivePlans(tree: string): Array<[string, unknown]> {
 /** Saves a plan as the editor does and reads it back as the card does. */
 async function savePlan(session: HaSession, plan: unknown): Promise<unknown> {
   const results = await websocket(session, [
-    {type: 'home_twin/plan/save', plan},
-    {type: 'home_twin/plan/get'},
+    {type: 'orion_home_3d/plan/save', plan},
+    {type: 'orion_home_3d/plan/get'},
   ]);
   return (results[1] as {plan: unknown}).plan;
 }
 
-/** Errors Home Assistant logged about Home Twin. */
-function homeTwinErrors(container: string): string[] {
+/** Errors Home Assistant logged about Orion Home 3D. */
+function orionHome3DErrors(container: string): string[] {
   const logs = run('docker', ['logs', container]).output;
   const errors = logs
     .split('\n')
-    .filter(line => /home_twin/.test(line) && /\b(ERROR|CRITICAL)\b|Traceback|Exception/.test(line));
+    .filter(line => /orion_home_3d/.test(line) && /\b(ERROR|CRITICAL)\b|Traceback|Exception/.test(line));
   if (errors.length === 0) return [];
-  return [`Home Assistant logged errors about Home Twin:\n${tail(errors.join('\n'), 10)}`];
+  return [`Home Assistant logged errors about Orion Home 3D:\n${tail(errors.join('\n'), 10)}`];
 }

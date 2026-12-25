@@ -9,8 +9,8 @@ import type {VisitNote} from './visits.ts';
 type Visits = typeof import('./visits.ts');
 
 /** Where the panel keeps its visitor id, and where releases before 0.9.1 kept it (sent with the account's session). */
-const PANEL_VISITOR = 'home-twin:stats-visitor';
-const OLD_VISITOR = 'home-twin:visitor';
+const PANEL_VISITOR = 'orion-home-3d:stats-visitor';
+const OLD_VISITOR = 'orion-home-3d:visitor';
 
 /** This browser's storage, as the statistics read it. */
 const store = new Map<string, string>();
@@ -59,9 +59,9 @@ test('the answer is kept in this browser; not asked yet is null, and closed stor
   const visits = await freshVisits('choice');
   store.clear();
   assert.equal(visits.statsChoice(), null);
-  store.set('home-twin:stats', 'yes');
+  store.set('orion-home-3d:stats', 'yes');
   assert.equal(visits.statsChoice(), 'yes');
-  store.set('home-twin:stats', 'maybe');
+  store.set('orion-home-3d:stats', 'maybe');
   assert.equal(visits.statsChoice(), null);
   const open = globalThis.localStorage;
   Object.assign(globalThis, {
@@ -93,7 +93,7 @@ test('in the panel nothing goes before a yes; a yes starts, a no stops at once a
   assert.equal(store.has(PANEL_VISITOR), false, 'no visitor id made');
 
   visits.setStatsChoice('yes');
-  assert.equal(store.get('home-twin:stats'), 'yes');
+  assert.equal(store.get('orion-home-3d:stats'), 'yes');
   assert.deepEqual(
     sent.map(note => note.event),
     ['open'],
@@ -111,7 +111,7 @@ test('in the panel nothing goes before a yes; a yes starts, a no stops at once a
   sent.length = 0;
   visits.notePlaced('bed', 'bed'); // waits for the next note
   visits.setStatsChoice('no');
-  assert.equal(store.get('home-twin:stats'), 'no');
+  assert.equal(store.get('orion-home-3d:stats'), 'no');
   assert.equal(timers.size, 0, 'the heartbeat stopped');
   assert.equal(store.has(PANEL_VISITOR), false, 'the visitor id is forgotten');
   visits.noteVisit('3d');
@@ -131,7 +131,7 @@ test('in the panel nothing goes before a yes; a yes starts, a no stops at once a
 
 test('a browser that said yes before tells as the panel opens', async () => {
   store.clear();
-  store.set('home-twin:stats', 'yes');
+  store.set('orion-home-3d:stats', 'yes');
   sent.length = 0;
   const visits = await freshVisits('said-yes');
   visits.startVisits({api: 'https://proxy', inHa: true});
@@ -144,7 +144,7 @@ test('a browser that said yes before tells as the panel opens', async () => {
 
 test('the visitor id of a release before 0.9.1, which the service may know with an account, is never sent again', async () => {
   store.clear();
-  store.set('home-twin:stats', 'yes');
+  store.set('orion-home-3d:stats', 'yes');
   store.set(OLD_VISITOR, 'kept-from-before');
   sent.length = 0;
   const visits = await freshVisits('older-id');
@@ -160,7 +160,7 @@ test('the visitor id of a release before 0.9.1, which the service may know with 
 
 test('a browser that said no is not told', async () => {
   store.clear();
-  store.set('home-twin:stats', 'no');
+  store.set('orion-home-3d:stats', 'no');
   store.set(OLD_VISITOR, 'kept-from-before');
   sent.length = 0;
   const visits = await freshVisits('said-no');

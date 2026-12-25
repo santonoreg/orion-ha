@@ -8,7 +8,7 @@ import path from 'node:path';
 import {connect, evaluate, startChrome} from './headless-chrome.ts';
 
 const OUT_DIR = 'assets/outside';
-const DOWNLOADS = path.join(os.tmpdir(), 'home-twin-outside');
+const DOWNLOADS = path.join(os.tmpdir(), 'orion-home-3d-outside');
 const PHOTOS = {garden: 'suburban_garden', city: 'portland_landing_pad'};
 // the garden's leaves and grass take much more than the city's even walls
 const VIEW_QUALITY = {garden: 0.46, city: 0.62};
@@ -414,7 +414,7 @@ async function main(): Promise<void> {
   fs.mkdirSync(DOWNLOADS, {recursive: true});
   const garden = await photo(PHOTOS.garden);
   const city = await photo(PHOTOS.city);
-  const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'home-twin-outside-chrome-'));
+  const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'orion-home-3d-outside-chrome-'));
   const chrome = await startChrome(profile, 800, 600);
   const devTools = await connect(chrome.socketUrl);
   try {

@@ -1,6 +1,6 @@
 # The 3D view
 
-Home Twin builds your home in 3D while you draw it. In the editor the 3D is a small window at the bottom right of the
+Orion Home 3D builds your home in 3D while you draw it. In the editor the 3D is a small window at the bottom right of the
 plan; you can swap the two so that the 3D fills the screen. **Preview**, near the right end of the top bar, shows the 3D
 the way the Home Assistant dashboard does. This page tells how to move around in 3D, how to set the view your home opens
 with, how to choose the picture quality, and how day and night work.
@@ -168,13 +168,13 @@ A house with a roof has an **Outside** tab in Preview, and **Environment** shows
 
 - The picture setting is kept in each browser: a wall tablet and your computer each have their own. Set the tablet to
   **Economy** or **Light**, or leave **Auto** to find its level.
-- The day and night mode is kept in each browser too. The editor's Preview and the Home Twin cards in one browser share
+- The day and night mode is kept in each browser too. The editor's Preview and the Orion Home 3D cards in one browser share
   it, so a choice made in Preview holds on that browser's dashboard.
 - On a slow device the picture may look softer while you turn it and sharpens as soon as it stops.
-- A compact Home Twin card, as on an ordinary dashboard, has no buttons over its 3D. Set the picture and day and night
+- A compact Orion Home 3D card, as on an ordinary dashboard, has no buttons over its 3D. Set the picture and day and night
   in **Preview** or on the full card in the same browser.
-- Home Twin needs Safari 16.2 (iOS 16.2), Chrome 111 or newer. An older browser, such as an iPad left on iOS 15, shows
-  **This browser is too old for Home Twin** in place of the editor, the panel or the card.
+- Orion Home 3D needs Safari 16.2 (iOS 16.2), Chrome 111 or newer. An older browser, such as an iPad left on iOS 15, shows
+  **This browser is too old for Orion Home 3D** in place of the editor, the panel or the card.
 
 ## With Home Assistant
 
@@ -211,4 +211,4 @@ Preview and on the dashboard, the sun or moon button picks day, night or **Auto*
 **Why did my picture get simpler by itself?** **Auto** found the device slow. Click **Undo** in the note to keep the
 picture you had, or pick a level by hand.
 
-_Checked against Home Twin 0.7.0 and later changes (20 December 2026)._
+_Checked against Orion Home 3D 0.7.0 and later changes (20 December 2026)._

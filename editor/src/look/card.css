@@ -1,4 +1,4 @@
-/* Apartment card styles — a copy of 3d_floor/apartment/smart-home/web/src/style.css (the owner, 2026-11-07: “take the logic entirely from the sibling project — same colors, same animations”). The copied part is not edited: our own additions go at the end, in the “home-twin” block. */
+/* Apartment card styles — a copy of 3d_floor/apartment/smart-home/web/src/style.css (the owner, 2026-11-07: “take the logic entirely from the sibling project — same colors, same animations”). The copied part is not edited: our own additions go at the end, in the “orion-home-3d” block. */
 :host {
   display: block;
   color: var(--ink);

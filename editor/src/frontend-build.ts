@@ -1,18 +1,18 @@
-// Which build of the Home Twin frontend this code is, and whether Home Assistant serves a newer one (D-097). The integration
-// serves every build at its own address, /home_twin_static/<build>/<file>, and tells open pages when it starts serving a new one
-// (home_twin/frontend/subscribe). A page keeps the code it has loaded, so the panel and the card offer a reload: it loads the
+// Which build of the Orion Home 3D frontend this code is, and whether Home Assistant serves a newer one (D-097). The integration
+// serves every build at its own address, /orion_home_3d_static/<build>/<file>, and tells open pages when it starts serving a new one
+// (orion_home_3d/frontend/subscribe). A page keeps the code it has loaded, so the panel and the card offer a reload: it loads the
 // new build whole, never a mix of old and new files. Kept small: the card's loader (card.ts) imports it on every HA page.
 import type {Hass} from './core/types.ts';
 
-/** /home_twin_static/<build>/<file>.js — the build is the folder (serve.py). */
-const BUILD_ADDRESS = /\/home_twin_static\/([^/?#]+)\/[^/?#]+\.js(?:[?#].*)?$/;
+/** /orion_home_3d_static/<build>/<file>.js — the build is the folder (serve.py). */
+const BUILD_ADDRESS = /\/orion_home_3d_static\/([^/?#]+)\/[^/?#]+\.js(?:[?#].*)?$/;
 
 /** The build a module was loaded from (its import.meta.url); null where it was not served by the integration (the standalone app). */
 export function buildOf(moduleUrl: string): string | null {
   return BUILD_ADDRESS.exec(moduleUrl)?.[1] ?? null;
 }
 
-/** An event of home_twin/frontend/subscribe: the build HA serves now. */
+/** An event of orion_home_3d/frontend/subscribe: the build HA serves now. */
 interface BuildMessage {
   build: string;
 }
@@ -42,7 +42,7 @@ export function watchBuild(
   };
   // an older integration answers unknown_command: there is nothing to watch then
   const unsubscribe = connection
-    .subscribeMessage(onMessage, {type: 'home_twin/frontend/subscribe', ...(panel ? {panel} : {})})
+    .subscribeMessage(onMessage, {type: 'orion_home_3d/frontend/subscribe', ...(panel ? {panel} : {})})
     .catch(() => null);
   return () => {
     stopped = true;
@@ -69,7 +69,7 @@ export function reloadEditor(): void {
  * page reloads. An integration without the command: the page reloads all the same. */
 export async function reloadPanel(hass: Hass): Promise<void> {
   try {
-    await hass.callWS({type: 'home_twin/frontend/update_panel'});
+    await hass.callWS({type: 'orion_home_3d/frontend/update_panel'});
   } catch {
     // an older integration, or HA unreachable: the reload still brings what HA serves
   }
@@ -94,7 +94,7 @@ export const UPDATE_NOTICE_CSS = `.ht-updated{display:flex;align-items:center;ga
 .ht-updated button{flex-shrink:0;padding:6px 12px;border:0;border-radius:14px;font:inherit;font-weight:500;cursor:pointer;
   color:var(--text-primary-color,#fff);background:var(--primary-color,#03a9f4)}`;
 
-/** “Home Twin was updated · Reload”: one short phrase and the button (the words in the user's language). */
+/** “Orion Home 3D was updated · Reload”: one short phrase and the button (the words in the user's language). */
 export function createUpdateNotice(words: {text: string; reload: string}, onReload: () => void): HTMLElement {
   const notice = document.createElement('div');
   notice.className = 'ht-updated';

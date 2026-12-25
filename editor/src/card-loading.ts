@@ -4,7 +4,7 @@ import {UPDATE_NOTICE} from './gen/update-notice.gen.js';
 import type {CardConfig, CardHost} from './card-main.ts';
 
 const shell = `<style>
-:host{display:block;height:var(--home-twin-height,600px)}:host([compact]){height:var(--home-twin-height,360px)}:host([panel]),:host([grid]){height:100%}
+:host{display:block;height:var(--orion-home-3d-height,600px)}:host([compact]){height:var(--orion-home-3d-height,360px)}:host([panel]),:host([grid]){height:100%}
 ha-card{position:relative;display:block;height:100%;overflow:hidden;isolation:isolate}
 ha-card[data-loading]>:not(.ht-loading,.ht-updated){visibility:hidden}
 .ht-loading{position:absolute;inset:0;z-index:8;display:grid;place-content:center;justify-items:center;gap:14px;
@@ -25,10 +25,10 @@ export function sizeCard(card: CardHost, config?: CardConfig) {
   const height = config?.height;
   if (height)
     card.style.setProperty(
-      '--home-twin-height',
+      '--orion-home-3d-height',
       /^\d+$/.test(String(height)) ? height + 'px' : String(height),
     );
-  else card.style.removeProperty('--home-twin-height');
+  else card.style.removeProperty('--orion-home-3d-height');
 }
 
 // Keep the same element and card dimensions from the dynamic import through the first frame.

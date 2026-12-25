@@ -11,7 +11,7 @@ export interface KeyValueStore {
 
 const db = (): Promise<IDBDatabase> =>
   new Promise((ok, err) => {
-    const r = indexedDB.open('home-twin-editor', 1);
+    const r = indexedDB.open('orion-home-3d-editor', 1);
     r.onupgradeneeded = () => r.result.createObjectStore('files');
     r.onsuccess = () => ok(r.result);
     r.onerror = () => err(r.error);

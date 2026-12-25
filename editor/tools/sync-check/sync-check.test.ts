@@ -81,7 +81,10 @@ function makeRepository(change?: (root: string) => void): string {
   write('docs/manual/rooms.md', ROOMS_PAGE);
   write('docs/manual/coverage.json', JSON.stringify(COVERAGE));
   const statistics = statisticsFingerprint(root);
-  write('README.md', `# Home Twin\n\n<!-- sync-check: server calls feedback; statistics ${statistics} -->\n`);
+  write(
+    'README.md',
+    `# Orion Home 3D\n\n<!-- sync-check: server calls feedback; statistics ${statistics} -->\n`,
+  );
   change?.(root);
   return root;
 }

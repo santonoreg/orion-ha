@@ -24,7 +24,7 @@ if (browserTooOld()) {
   const note = tooOldNote(matchMedia('(prefers-color-scheme: dark)').matches);
   note.style.minHeight = '100vh';
   document.body.replaceChildren(note);
-  throw new Error('Home Twin: this browser is too old for the editor');
+  throw new Error('Orion Home 3D: this browser is too old for the editor');
 }
 
 /** A home the standalone editor can open: an example, or the build's own demo home with its plan photo. */
@@ -41,8 +41,8 @@ const router = hashRouter();
 const inAddress = router.read()?.ex;
 let picked: string | null | undefined = list.some(x => x.id === inAddress) ? inAddress : null;
 try {
-  if (picked) localStorage.setItem('home-twin-editor:example', picked);
-  else picked = localStorage.getItem('home-twin-editor:example');
+  if (picked) localStorage.setItem('orion-home-3d-editor:example', picked);
+  else picked = localStorage.getItem('orion-home-3d-editor:example');
 } catch {}
 // the usual fallback: 'family' (the typical demo) is one of the typical homes, 'demo' the build's own. A home whose module failed
 // to load is left out of the examples (build.ts): then the first one there, and with none at all, the build's own demo home.

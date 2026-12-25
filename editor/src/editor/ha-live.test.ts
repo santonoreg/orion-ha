@@ -1,4 +1,4 @@
-// HA layer on a real hass (the Home Twin panel): the same answers as the demo, from HA registries and states.
+// HA layer on a real hass (the Orion Home 3D panel): the same answers as the demo, from HA registries and states.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {assistantSunLocation} from './solar.ts';
@@ -256,7 +256,7 @@ test('plan in HA: written with a delay and a revision number; changed in another
   const hass = {
     callWS: async (m: HassMessage) => {
       sent.push(m);
-      if (m.type === 'home_twin/plan/get') return {plan: {rooms: []}, rev};
+      if (m.type === 'orion_home_3d/plan/get') return {plan: {rooms: []}, rev};
       if (m.rev != null && m.rev !== rev) throw Object.assign(new Error('c'), {code: 'conflict'});
       return {rev: ++rev};
     },
@@ -267,11 +267,11 @@ test('plan in HA: written with a delay and a revision number; changed in another
   P.save({rooms: [1, 2]});
   await P.flush();
   assert.equal(
-    sent.filter(m => m.type === 'home_twin/plan/save').length,
+    sent.filter(m => m.type === 'orion_home_3d/plan/save').length,
     1,
     'two edits in a row — one write',
   );
-  assert.deepEqual(sent.at(-1), {type: 'home_twin/plan/save', plan: {rooms: [1, 2]}, rev: 3});
+  assert.deepEqual(sent.at(-1), {type: 'orion_home_3d/plan/save', plan: {rooms: [1, 2]}, rev: 3});
   rev = 10; // another window wrote its own
   P.save({rooms: [9]});
   await P.flush();
@@ -287,7 +287,7 @@ test('plan in HA of a newer format (D-121): HA refuses ours — this editor stop
   const hass = {
     callWS: async (m: HassMessage) => {
       sent.push(m);
-      if (m.type === 'home_twin/plan/get') return {plan: {version: 1, rooms: []}, rev: 1};
+      if (m.type === 'orion_home_3d/plan/get') return {plan: {version: 1, rooms: []}, rev: 1};
       throw Object.assign(new Error('newer'), {code: 'newer_plan'});
     },
   };
@@ -297,7 +297,7 @@ test('plan in HA of a newer format (D-121): HA refuses ours — this editor stop
   await P.flush();
   assert.equal(outdated, 1);
   assert.equal(P.state(), 'outdated');
-  const writes = (): number => sent.filter(m => m.type === 'home_twin/plan/save').length;
+  const writes = (): number => sent.filter(m => m.type === 'orion_home_3d/plan/save').length;
   assert.equal(writes(), 1);
   P.save({version: 1, rooms: [1, 2]});
   P.keepMine();
@@ -330,7 +330,7 @@ test('plan in HA: no connection — retried, the state is “offline”; the pla
     callWS: async (m: HassMessage) => {
       if (down) throw new Error('lost');
       sent.push(m);
-      return m.type === 'home_twin/plan/get' ? {plan: {rooms: []}, rev} : {rev: ++rev};
+      return m.type === 'orion_home_3d/plan/get' ? {plan: {rooms: []}, rev} : {rev: ++rev};
     },
   };
   const P = hassPlans(() => hass, {onStatus: s => states.push(s), mark});
@@ -348,7 +348,7 @@ test('plan in HA: no connection — retried, the state is “offline”; the pla
   await P.flush();
   assert.deepEqual(states, ['offline', 'saved']);
   assert.equal(mark.v, null, 'sent — the mark is gone');
-  assert.deepEqual(sent.at(-1), {type: 'home_twin/plan/save', plan: {rooms: [1]}, rev: 1});
+  assert.deepEqual(sent.at(-1), {type: 'orion_home_3d/plan/save', plan: {rooms: [1]}, rev: 1});
 });
 
 test('plan in HA: the editor changes its plan in place — every change after a write is still sent', async () => {
@@ -357,7 +357,7 @@ test('plan in HA: the editor changes its plan in place — every change after a 
   const hass = {
     callWS: async (m: HassMessage) => {
       sent.push(structuredClone(m));
-      return m.type === 'home_twin/plan/get' ? {plan: {rooms: []}, rev} : {rev: ++rev};
+      return m.type === 'orion_home_3d/plan/get' ? {plan: {rooms: []}, rev} : {rev: ++rev};
     },
   };
   const P = hassPlans(() => hass, {mark: memMark()});
@@ -369,7 +369,7 @@ test('plan in HA: the editor changes its plan in place — every change after a 
   P.save(plan);
   await P.flush();
   assert.deepEqual(
-    sent.filter(m => m.type === 'home_twin/plan/save').map(m => (m.plan as {rooms: number[]}).rooms),
+    sent.filter(m => m.type === 'orion_home_3d/plan/save').map(m => (m.plan as {rooms: number[]}).rooms),
     [[1], [1, 2]],
   );
 });
@@ -381,14 +381,14 @@ test('plan in HA: edits that did not reach HA last time — sent at the start if
   const hass = {
     callWS: async (m: HassMessage) => {
       sent.push(m);
-      return m.type === 'home_twin/plan/get' ? {plan: {rooms: ['ha']}, rev} : {rev: ++rev};
+      return m.type === 'orion_home_3d/plan/get' ? {plan: {rooms: ['ha']}, rev} : {rev: ++rev};
     },
   };
   // HA is still at revision 4 — the browser's plan wins and goes up
   let P = hassPlans(() => hass, {mark: memMark({rev: 4})});
   assert.deepEqual((await P.load({rooms: ['mine']})).plan, {rooms: ['mine']});
   await P.flush();
-  assert.deepEqual(sent.at(-1), {type: 'home_twin/plan/save', plan: {rooms: ['mine']}, rev: 4});
+  assert.deepEqual(sent.at(-1), {type: 'orion_home_3d/plan/save', plan: {rooms: ['mine']}, rev: 4});
   // another window has written since — nothing is written, the editor asks
   sent.length = 0;
   P = hassPlans(() => hass, {mark: memMark({rev: 2}), onConflict: () => conflicts++});
@@ -396,7 +396,7 @@ test('plan in HA: edits that did not reach HA last time — sent at the start if
   await P.flush();
   assert.equal(conflicts, 1);
   assert.equal(P.state(), 'conflict');
-  assert.equal(sent.filter(m => m.type === 'home_twin/plan/save').length, 0);
+  assert.equal(sent.filter(m => m.type === 'orion_home_3d/plan/save').length, 0);
   // the mark is there, but the browser has exactly what HA has (the last write did arrive) — nothing to do
   const mark = memMark({rev: 1});
   P = hassPlans(() => hass, {mark});
@@ -415,7 +415,7 @@ test('plan in HA: another window that only showed another floor is no conflict; 
   let conflicts = 0;
   const hass = {
     callWS: async (m: HassMessage) => {
-      if (m.type === 'home_twin/plan/get') return {plan: structuredClone(theirs), rev};
+      if (m.type === 'orion_home_3d/plan/get') return {plan: structuredClone(theirs), rev};
       if (m.rev != null && m.rev !== rev) throw Object.assign(new Error('c'), {code: 'conflict'});
       theirs = structuredClone(m.plan as FakePlan);
       return {rev: ++rev};
@@ -483,13 +483,13 @@ function photoHA(): FakePhotoHa {
     callWS: async (m: HassMessage) => {
       fail();
       ha.calls.push(m.type);
-      if (m.type === 'home_twin/photo/get') return {photo: ha.photo, never: ha.never};
-      if (m.type === 'home_twin/photo/place') {
+      if (m.type === 'orion_home_3d/photo/get') return {photo: ha.photo, never: ha.never};
+      if (m.type === 'orion_home_3d/photo/place') {
         if (ha.photo?.id !== m.photo) throw Object.assign(new Error('x'), {code: 'no_photo'});
         ha.photo!.place = m.place as UnderlayPlace; // the id matched, so there is a photo
         return {};
       }
-      if (m.type === 'home_twin/photo/delete') {
+      if (m.type === 'orion_home_3d/photo/delete') {
         ha.photo = null;
         ha.never = false;
         ha.file = null;
@@ -668,12 +668,12 @@ test('the home kept before, in HA: kept and swapped after what waits is sent; an
   const hass = {
     callWS: async (message: HassMessage): Promise<unknown> => {
       calls.push(message.type);
-      if (message.type === 'home_twin/previous/get') return {previous: kept};
-      if (message.type === 'home_twin/previous/keep') {
+      if (message.type === 'orion_home_3d/previous/get') return {previous: kept};
+      if (message.type === 'orion_home_3d/previous/keep') {
         kept = {name: 'Flat', rooms: 5};
         return {kept: true};
       }
-      if (message.type === 'home_twin/previous/swap') {
+      if (message.type === 'orion_home_3d/previous/swap') {
         assert.equal(message.keep_current, false);
         kept = null;
         return {rev: 7};
@@ -691,13 +691,13 @@ test('the home kept before, in HA: kept and swapped after what waits is sent; an
   assert.deepEqual(await previous.swap(false), {rooms: []});
   assert.equal(previous.known(), null);
   assert.deepEqual(calls, [
-    'home_twin/previous/get',
+    'orion_home_3d/previous/get',
     'flush',
-    'home_twin/previous/keep',
-    'home_twin/previous/get',
+    'orion_home_3d/previous/keep',
+    'orion_home_3d/previous/get',
     'flush',
-    'home_twin/previous/swap',
-    'home_twin/previous/get',
+    'orion_home_3d/previous/swap',
+    'orion_home_3d/previous/get',
   ]);
   // updated, HA not restarted: the commands are unknown — nothing kept, no swap
   const old = hassPrevious(() => ({callWS: async () => Promise.reject(new Error('unknown_command'))}), {
@@ -726,7 +726,7 @@ test('each dashboard publishes its own card once, including concurrent requests'
   assert.ok(board.exists('hall'));
   assert.deepEqual(
     ws.filter(m => m.type === 'lovelace/dashboards/create').map(m => m.url_path),
-    ['home-twin-3d', 'home-twin-3d-hall'],
+    ['orion-home-3d-3d', 'orion-home-3d-3d-hall'],
   );
   assert.deepEqual(
     ws.filter(m => m.type === 'lovelace/config/save').map(m => m.config),
@@ -737,7 +737,7 @@ test('each dashboard publishes its own card once, including concurrent requests'
           title,
           path: 'home',
           type: 'panel',
-          cards: [{type: 'custom:home-twin-card', ...(i ? {dashboard: 'hall', compact: false} : {})}],
+          cards: [{type: 'custom:orion-home-3d-card', ...(i ? {dashboard: 'hall', compact: false} : {})}],
         },
       ],
     })),
@@ -745,7 +745,7 @@ test('each dashboard publishes its own card once, including concurrent requests'
 });
 
 test('publishing leaves existing HA dashboards alone and rejects invalid IDs', async () => {
-  const {h, ws} = fakeHass({hass: {panels: {'home-twin-3d-hall': {}}}});
+  const {h, ws} = fakeHass({hass: {panels: {'orion-home-3d-3d-hall': {}}}});
   const board = liveHA(h).board;
   await board.add('Hall', 'hall');
   await assert.rejects(board.add('Home', '../bad'));
@@ -765,7 +765,7 @@ test('retry a failed card save without creating another HA sidebar entry', async
   });
   const ha = liveHA(h);
   await assert.rejects(ha.board.add('Hall', 'hall'), /Offline/);
-  ha.update({...h, panels: {'home-twin-3d-hall': {}}});
+  ha.update({...h, panels: {'orion-home-3d-3d-hall': {}}});
   assert.equal(ha.board.exists('hall'), false);
   await ha.board.add('Hall', 'hall');
   assert.equal(ha.board.exists('hall'), true);

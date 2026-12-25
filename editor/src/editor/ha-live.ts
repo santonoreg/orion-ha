@@ -1,4 +1,4 @@
-// HA layer on a real Home Assistant (the Home Twin panel). The same interface as mockHA (editor/ha.ts describes each
+// HA layer on a real Home Assistant (the Orion Home 3D panel). The same interface as mockHA (editor/ha.ts describes each
 // method), only built from the hass object that HA hands to the panel and replaces with a new one on every event:
 //   registries — hass.areas / hass.entities / hass.devices (changed — onChange), states — hass.states (changed —
 //   onState; events within a frame are merged into one: in a home they come constantly). History, statistics, energy — callWS, the answer comes later.
@@ -698,7 +698,7 @@ export function liveHA(initial: Hass): LiveHaLayer {
             });
             needsCard.add(path);
           }
-          const card = {type: 'custom:home-twin-card', ...(id ? {dashboard: id, compact: false} : {})};
+          const card = {type: 'custom:orion-home-3d-card', ...(id ? {dashboard: id, compact: false} : {})};
           await ws({
             type: 'lovelace/config/save',
             url_path: path,
@@ -744,7 +744,7 @@ export interface PlanUnsent {
   rev: number | null;
 }
 
-/** HA's answer to home_twin/plan/get: its plan (none yet: null) and the revision; save answers with the new revision. */
+/** HA's answer to orion_home_3d/plan/get: its plan (none yet: null) and the revision; save answers with the new revision. */
 export interface HassPlanAnswer {
   plan: unknown;
   rev: number | null;
@@ -753,7 +753,7 @@ export interface HassPlanAnswer {
 export interface HassPlansOptions {
   /** The plan was changed in another window: ask which one to keep. */
   onConflict?: () => void;
-  /** HA refused the plan: it has one of a newer format, saved by a newer Home Twin (D-121). This editor stops saving. */
+  /** HA refused the plan: it has one of a newer format, saved by a newer Orion Home 3D (D-121). This editor stops saving. */
   onOutdated?: () => void;
   onStatus?: (state: RemoteSaveState) => void;
   mark?: UnsentMark<PlanUnsent>;
@@ -774,14 +774,14 @@ export interface HassPlans {
   state(): RemoteSaveState;
 }
 
-// The plan in HA (the home_twin integration): read at startup, written with a delay after edits. rev — the revision the plan
+// The plan in HA (the orion_home_3d integration): read at startup, written with a delay after edits. rev — the revision the plan
 // was changed from: if it was changed in another window, HA does not write (conflict) and reports onConflict; keepMine — write ours on top.
 // No connection (HA restarts, the network dropped): the write is retried every 5 s and the state is 'offline' (onStatus). The browser
 // keeps the plan (history.ts) and a mark “not sent yet, edited from revision N”, so the next start sends it instead of losing it:
 // load(local) — the browser's plan; HA has not changed since — ours goes up, it has — ask (D-058).
 // A newer revision is not yet a change: the floor shown is saved with the plan, so another window that only looked at another
 // floor writes one too. HA's plan is read then, and the user is asked only when the home itself is not the one ours came from.
-const UNSENT = 'home-twin-editor:ha-unsent';
+const UNSENT = 'orion-home-3d-editor:ha-unsent';
 const keep = <Value>(key: string): UnsentMark<Value> => ({
   get: () => {
     try {
@@ -841,7 +841,7 @@ export function hassPlans(
     status('outdated');
     onOutdated?.();
   };
-  // HA's answers to home_twin/plan/get and save; not checked
+  // HA's answers to orion_home_3d/plan/get and save; not checked
   const ws = (message: HassMessage): Promise<HassPlanAnswer> =>
     getHass().callWS(message) as Promise<HassPlanAnswer>;
   // a snapshot (base, last) against a plan
@@ -852,7 +852,7 @@ export function hassPlans(
    * is the one we came from, ours can go over it (the revision is taken); 'changed' — another window changed the home.
    */
   async function newerRevision(ours: unknown): Promise<'ours' | 'unchanged' | 'changed'> {
-    const answer = await ws({type: 'home_twin/plan/get'});
+    const answer = await ws({type: 'orion_home_3d/plan/get'});
     const isOurs = sameAs(json(ours), answer.plan);
     if (!isOurs && !sameAs(last, answer.plan)) return 'changed';
     rev = answer.rev;
@@ -868,7 +868,7 @@ export function hassPlans(
     try {
       // the start could not read HA: read now; HA has a plan other than the one this browser started from — ask
       if (rev == null && !force) {
-        const answer = await ws({type: 'home_twin/plan/get'});
+        const answer = await ws({type: 'orion_home_3d/plan/get'});
         if (answer.plan && !sameAs(base, answer.plan)) {
           want ??= plan;
           conflict();
@@ -877,7 +877,7 @@ export function hassPlans(
         rev = answer.rev;
       }
       const sent = json(plan);
-      const answer = await ws({type: 'home_twin/plan/save', plan, ...(force ? {} : {rev})});
+      const answer = await ws({type: 'orion_home_3d/plan/save', plan, ...(force ? {} : {rev})});
       rev = answer.rev;
       last = sent;
       stop = false;
@@ -919,7 +919,7 @@ export function hassPlans(
   return {
     async load(local) {
       base = json(local);
-      const answer = await ws({type: 'home_twin/plan/get'});
+      const answer = await ws({type: 'orion_home_3d/plan/get'});
       rev = answer.rev;
       last = json(answer.plan);
       const unsent = mark.get();
@@ -970,7 +970,7 @@ export interface LocalPhotos extends PhotoStore {
   where(): unknown;
 }
 
-/** HA's answer to home_twin/photo/get: the photo HA has (null: none) and whether it has never had one. */
+/** HA's answer to orion_home_3d/photo/get: the photo HA has (null: none) and whether it has never had one. */
 interface HassPhotoAnswer {
   photo?: {id: string; place?: unknown} | null;
   never?: boolean;
@@ -994,12 +994,12 @@ export interface HassPhotos extends PhotoStore {
   state(): 'offline' | 'saved';
 }
 
-// The plan photo in HA (D-058): the image goes to /api/home_twin/photo over HTTP, its placement — home_twin/photo/place.
+// The plan photo in HA (D-058): the image goes to /api/orion_home_3d/photo over HTTP, its placement — orion_home_3d/photo/place.
 // The same interface as underlay.ts: browserPhotos. Writes wait a moment (dragging) and are retried while there is no
 // connection; until HA confirms them they also sit in the browser (local — browserPhotos, and the mark of what is not sent yet),
 // so a closed tab does not lose them. HA has never had a photo, but this browser kept one (before D-058) — it is sent once.
-const PHOTO_UNSENT = 'home-twin-editor:photo-unsent';
-const PHOTO = '/api/home_twin/photo';
+const PHOTO_UNSENT = 'orion-home-3d-editor:photo-unsent';
+const PHOTO = '/api/orion_home_3d/photo';
 export function hassPhotos(
   getHass: () => Pick<Hass, 'callWS' | 'fetchWithAuth'>,
   {
@@ -1019,7 +1019,7 @@ export function hassPhotos(
   let timer: ReturnType<typeof setTimeout> | 0 = 0;
   let busy = false;
   let fails = 0;
-  // HA's answers to home_twin/photo/get, place and delete; not checked
+  // HA's answers to orion_home_3d/photo/get, place and delete; not checked
   const ws = (message: HassMessage): Promise<HassPhotoAnswer> =>
     getHass().callWS(message) as Promise<HassPhotoAnswer>;
   const schedule = (ms = 400): void => {
@@ -1055,7 +1055,7 @@ export function hassPhotos(
     todo = {};
     try {
       if (sending.clear) {
-        await ws({type: 'home_twin/photo/delete', ...onStorey});
+        await ws({type: 'orion_home_3d/photo/delete', ...onStorey});
         id = null;
         sending.clear = false;
       }
@@ -1080,7 +1080,7 @@ export function hassPhotos(
         const place = local.where();
         if (place && id)
           try {
-            await ws({type: 'home_twin/photo/place', photo: id, place, ...onStorey});
+            await ws({type: 'orion_home_3d/photo/place', photo: id, place, ...onStorey});
           } catch (e) {
             if (errorCode(e) !== 'no_photo') throw e;
           } // another window replaced the photo
@@ -1091,7 +1091,7 @@ export function hassPhotos(
         onStatus?.('saved');
       }
     } catch (e) {
-      console.warn('Home Twin:', e);
+      console.warn('Orion Home 3D:', e);
       if (!fails++) onStatus?.('offline');
     } finally {
       busy = false;
@@ -1113,7 +1113,7 @@ export function hassPhotos(
   }
   return {
     async load() {
-      const answer = await ws({type: 'home_twin/photo/get', ...onStorey});
+      const answer = await ws({type: 'orion_home_3d/photo/get', ...onStorey});
       id = answer.photo?.id || null;
       const waiting = todo;
       if (waiting.clear) {
@@ -1164,12 +1164,12 @@ export function hassPhotos(
   };
 }
 
-/** HA's answer to home_twin/previous/get. */
+/** HA's answer to orion_home_3d/previous/get. */
 interface HassPreviousAnswer {
   previous?: PreviousHome | null;
 }
 
-// The home kept before lives in HA (the integration's home_twin/previous/…): any browser brings it back, and the dashboard shows
+// The home kept before lives in HA (the integration's orion_home_3d/previous/…): any browser brings it back, and the dashboard shows
 // it while the new plan has no room. What waits to be sent (the plan, its photos) is sent first: HA keeps what it has. An HA
 // whose integration has no such commands yet (updated, not restarted) keeps nothing: the editor keeps the home in the browser.
 // reload: the plan HA has now, read again after a swap (the plan store takes up its revision).
@@ -1178,11 +1178,11 @@ export function hassPrevious(
   {flush, reload}: {flush: () => Promise<unknown>; reload: () => Promise<unknown>},
 ): PreviousStore {
   let known: PreviousHome | null = null;
-  // HA's answers to home_twin/previous/…; not checked
+  // HA's answers to orion_home_3d/previous/…; not checked
   const ws = (message: HassMessage): Promise<unknown> => getHass().callWS(message);
   const refresh = async (): Promise<PreviousHome | null> => {
     try {
-      const answer = (await ws({type: 'home_twin/previous/get'})) as HassPreviousAnswer;
+      const answer = (await ws({type: 'orion_home_3d/previous/get'})) as HassPreviousAnswer;
       known = answer.previous ?? null;
     } catch {
       known = null;
@@ -1195,20 +1195,20 @@ export function hassPrevious(
     async keep() {
       try {
         await flush();
-        const answer = (await ws({type: 'home_twin/previous/keep'})) as {kept?: boolean};
+        const answer = (await ws({type: 'orion_home_3d/previous/keep'})) as {kept?: boolean};
         await refresh();
         return !!answer.kept;
       } catch (e) {
-        console.warn('Home Twin:', e);
+        console.warn('Orion Home 3D:', e);
         return false;
       }
     },
     async swap(keepCurrent) {
       try {
         await flush();
-        await ws({type: 'home_twin/previous/swap', keep_current: keepCurrent});
+        await ws({type: 'orion_home_3d/previous/swap', keep_current: keepCurrent});
       } catch (e) {
-        console.warn('Home Twin:', e);
+        console.warn('Orion Home 3D:', e);
         return null;
       }
       await refresh();

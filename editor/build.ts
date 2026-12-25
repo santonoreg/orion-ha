@@ -238,10 +238,10 @@ const write = (result: esbuild.BuildResult): void => {
   fs.writeFileSync('dist/index.html', out);
   console.log('dist/index.html', (out.length / 1024).toFixed(0), 'KB');
 };
-// The Home Assistant panel (the custom_components/home_twin integration): a single module frontend/panel.js with the styles and
+// The Home Assistant panel (the custom_components/orion_home_3d integration): a single module frontend/panel.js with the styles and
 // shell inside (src/gen/shell.gen.js), without the demo apartment or personal data. Non-ASCII text (e.g. Cyrillic) stays as is (charset utf8):
 // module scripts are always UTF-8, and \uXXXX escapes bloated the bundle by a third.
-const PANEL = '../custom_components/home_twin/frontend/panel.js';
+const PANEL = '../custom_components/orion_home_3d/frontend/panel.js';
 function shellGen(): void {
   const src = fs.readFileSync('src/shell.html', 'utf8');
   // shell.html always has the body with the module script at its end
@@ -262,13 +262,13 @@ function shellGen(): void {
 }
 shellGen();
 
-// The words of the “Home Twin was updated · Reload” notice in every language, for the card's small loader (card.ts), which cannot
+// The words of the “Orion Home 3D was updated · Reload” notice in every language, for the card's small loader (card.ts), which cannot
 // carry the dictionaries. The panel says the same through t(), so the translation check covers these words too.
 const UPDATE_NOTICE_KEYS = {
-  text: 'Home Twin was updated',
+  text: 'Orion Home 3D was updated',
   reload: 'Reload',
   loading: 'Loading…',
-  failed: 'Could not load Home Twin',
+  failed: 'Could not load Orion Home 3D',
 };
 function updateNoticeGen(): void {
   const notice: Record<string, typeof UPDATE_NOTICE_KEYS> = {en: UPDATE_NOTICE_KEYS};
@@ -292,11 +292,11 @@ function updateNoticeGen(): void {
 }
 updateNoticeGen();
 
-// The release this build is (0.6.2), from HOME_TWIN_VERSION, which the release workflow sets from its tag (v0.6.2); none in a
+// The release this build is (0.6.2), from ORION_HOME_3D_VERSION, which the release workflow sets from its tag (v0.6.2); none in a
 // build of one's own. The editor in Home Assistant tells of a newer release only when it is a release itself (whats-new.ts):
 // a copy of the code put into a test Home Assistant is no installed release, whatever its manifest says.
 function releaseGen(): void {
-  const release = (process.env.HOME_TWIN_VERSION || '').replace(/^v/, '');
+  const release = (process.env.ORION_HOME_3D_VERSION || '').replace(/^v/, '');
   fs.writeFileSync('src/gen/release.gen.js', `export const RELEASE=${JSON.stringify(release)};\n`);
   writeGenTypes(
     'release',
@@ -305,7 +305,7 @@ function releaseGen(): void {
 }
 releaseGen();
 
-fs.mkdirSync('../custom_components/home_twin/frontend', {recursive: true});
+fs.mkdirSync('../custom_components/orion_home_3d/frontend', {recursive: true});
 // Standalone remains self-contained. The panel and the card share two files of pictures, each loaded only when it is wanted: the
 // sky island's, and the views outside the windows.
 const PICTURE_FILES: Record<string, string> = {
@@ -326,7 +326,7 @@ const panelOpts = {
 const panelDone = (): void => console.log('panel.js', (fs.statSync(PANEL).size / 1024).toFixed(0), 'KB');
 // The dashboard card (D-059): card.js — a small file HA loads on every page; card-app.js — the 3D and the home panel,
 // loaded only where a card is shown
-const FRONT = '../custom_components/home_twin/frontend/';
+const FRONT = '../custom_components/orion_home_3d/frontend/';
 // --serve rebuilds the files one at a time: build.json is written again after each
 const watching = process.argv.includes('--serve');
 

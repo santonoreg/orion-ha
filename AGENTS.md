@@ -1,4 +1,4 @@
-# Home Twin: for AI assistants
+# Orion Home 3D: for AI assistants
 
 The instructions for any assistant working in this repository, whatever its maker, are in [CLAUDE.md](CLAUDE.md): what a
 change must bring along before it is done (its page in the manual and `docs/manual/coverage.json`, what

@@ -70,10 +70,10 @@ test('a browser that reported nothing, or was shown every answer, asks the servi
   assert.deepEqual(asked, []);
   keepSentReport({id: 'report-1', key: 'key-1'});
   keepSentReport({id: 'report-2', key: 'key-2'});
-  store.set('home-twin:problem-answers-seen', JSON.stringify(['report-1']));
+  store.set('orion-home-3d:problem-answers-seen', JSON.stringify(['report-1']));
   await showProblemAnswers('');
   assert.deepEqual(asked, ['/api/problems/answers?keys=key-2']);
-  store.set('home-twin:problem-answers-seen', JSON.stringify(['report-1', 'report-2']));
+  store.set('orion-home-3d:problem-answers-seen', JSON.stringify(['report-1', 'report-2']));
   await showProblemAnswers('');
   assert.equal(asked.length, 1);
 });

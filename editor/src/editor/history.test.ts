@@ -154,7 +154,7 @@ test('unavailable storage does not break history and does not report a successfu
 test('empty or corrupted storage is read without throwing', () => {
   const h = createHistory();
   assert.equal(h.load(), null);
-  memory.set('home-twin-editor:plan', '{broken');
+  memory.set('orion-home-3d-editor:plan', '{broken');
   assert.equal(h.load(), null);
   localStorage.getItem = () => {
     throw new Error('SecurityError');
@@ -323,7 +323,7 @@ test('undoing scale and rotation restores the photo along with the plan, in stor
   assert.deepEqual(u.snapshot(), scaledPhoto);
   assert.deepEqual(h.undo(), before);
   assert.deepEqual(u.snapshot(), photo);
-  assert.deepEqual(JSON.parse(memory.get('home-twin-editor:underlay')!).a, photo.a);
+  assert.deepEqual(JSON.parse(memory.get('orion-home-3d-editor:underlay')!).a, photo.a);
   assert.deepEqual(h.redo(), scaled);
   assert.deepEqual(u.snapshot(), scaledPhoto);
 });
@@ -342,9 +342,9 @@ test('a snapshot of another photo does not move the new underlay; a corrupted pl
   Object.assign(same, {img: {complete: true}, src: 'new', a: [1, 0], b: [0, 0]});
   u.restore(same.snapshot());
   assert.deepEqual(u.a, [1, 0]);
-  memory.set('home-twin-editor:underlay', '{broken');
+  memory.set('orion-home-3d-editor:underlay', '{broken');
   assert.equal(await u.load(), false);
-  memory.set('home-twin-editor:underlay', JSON.stringify({a: [0, 0], b: [0, 0]}));
+  memory.set('orion-home-3d-editor:underlay', JSON.stringify({a: [0, 0], b: [0, 0]}));
   assert.equal(await u.load(), false);
 });
 

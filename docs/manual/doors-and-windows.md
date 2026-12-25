@@ -187,7 +187,7 @@ In 3D:
 - A door or window with an open sensor on it gets a label on the wall above it: **DOOR** or **WINDOW** over **Open**.
   The label goes when it closes.
 
-On the dashboard (the Home Twin panel and card) and in the editor's **Preview**:
+On the dashboard (the Orion Home 3D panel and card) and in the editor's **Preview**:
 
 - **Now** shows a chip **Open: …** with the name of each open door or window sensor, and of an open garage door opener.
 - A room's page lists its door and window sensors under **More in the room**, each **Open** or **Closed** (**Device
@@ -206,7 +206,7 @@ On the dashboard (the Home Twin panel and card) and in the editor's **Preview**:
 
 These entities belong to doors and windows:
 
-| Entity                                                                                   | In Home Twin                                                                        |
+| Entity                                                                                   | In Orion Home 3D                                                                        |
 | ---------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
 | `binary_sensor`, device class `door`                                                     | goes on a door; opens and shuts it in 3D                                            |
 | `binary_sensor`, device class `window`                                                   | goes on a window; opens and shuts it in 3D                                          |
@@ -269,7 +269,7 @@ In the plan file, doors and windows are in `openings` (`kind`, `bottom`, `top`, 
 **How do I make a door open the other way?** Select it in **Plan** and click **Rotate**. Each click moves it to the next
 of four positions.
 
-**Why is my door an empty doorway in 3D?** It has no door sensor on it, so Home Twin does not know whether it is open or
+**Why is my door an empty doorway in 3D?** It has no door sensor on it, so Orion Home 3D does not know whether it is open or
 shut. Place the sensor on the door in **Devices** and the door appears. A front door with no sensor is shown shut from
 **Outside** and [inside the home](dashboard.md#see-a-room-from-inside).
 
@@ -285,7 +285,7 @@ yours does. If there is no **Rotate**, turn off **No door** under **⋯** first.
 **How do I change a door's colour?** Select it in **Plan** and click a colour. Each door has its own.
 
 **I chose a form for my door and 3D shows only its frame.** A door shows in 3D once a door sensor is on it, because only
-then does Home Twin know whether it is open or shut. The colour shows on the frame without a sensor.
+then does Orion Home 3D know whether it is open or shut. The colour shows on the frame without a sensor.
 
 **How do I add a glass balcony door?** Add a **Door** on the balcony wall, click **⋯** and turn on **Glass**.
 
@@ -299,4 +299,4 @@ seconds to open it. Closing and stopping take one tap.
 **Can I change a door's height?** Not in the editor: a door you add is 210 cm high. A window's sill and height can be
 changed.
 
-_Checked against Home Twin 0.9.4 and later changes (24 December 2026)._
+_Checked against Orion Home 3D 0.9.4 and later changes (24 December 2026)._

@@ -3,14 +3,14 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Home Twin — editor</title>
+    <title>Orion Home 3D — editor</title>
     <style>
       /*STYLES*/
     </style>
     <!-- the theme before the first paint (as app.js: themeName) -->
     <script>
       try {
-        const th = JSON.parse(localStorage.getItem('home-twin-editor:ui') || '{}').theme || 'auto';
+        const th = JSON.parse(localStorage.getItem('orion-home-3d-editor:ui') || '{}').theme || 'auto';
         document.documentElement.dataset.theme =
           th === 'dark' || (th === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches)
             ? 'dark'
@@ -49,7 +49,7 @@
     </div>
     <script>
       try {
-        const o = JSON.parse(sessionStorage.getItem('home-twin-editor:loading') || 'null'),
+        const o = JSON.parse(sessionStorage.getItem('orion-home-3d-editor:loading') || 'null'),
           e = document.getElementById('loading');
         if (o) {
           e.querySelector('.loading-ex').innerHTML = o.card;
@@ -234,7 +234,7 @@
           /></label>
           <hr />
           <button data-a="keys"><i data-ic="keyboard"></i>Keyboard shortcuts</button>
-          <button data-a="star" title="Home Twin is free and open: a star helps others find it">
+          <button data-a="star" title="Orion Home 3D is free and open: a star helps others find it">
             <i data-ic="github"></i>Star on GitHub
           </button>
         </div>

@@ -1,4 +1,4 @@
-// The Home Twin card for dashboards (D-059): <home-twin-card>, “Home Twin” in HA's card picker. The integration has HA load this
+// The Orion Home 3D card for dashboards (D-059): <orion-home-3d-card>, “Orion Home 3D” in HA's card picker. The integration has HA load this
 // small file on every page, so nothing has to be set up by hand; the 3D and the home panel (card-app.js, a few MB) load only when
 // a card is actually shown. This file must stay small: it imports only the build watch and the notice's words (type imports are erased).
 // When HA starts serving a newer build (an update without a restart), the cards on the page say so and offer a reload; an old card
@@ -41,7 +41,7 @@ const NOTICE_PLACE = `.ht-updated{position:absolute;top:10px;left:50%;transform:
 ha-card.ht-alone{display:block;position:relative;min-height:64px}`;
 
 // One watch per page for every card: HA tells when it serves a newer build than this file's.
-const shownCards = new Set<HomeTwinCard>();
+const shownCards = new Set<OrionHome3DCard>();
 let newerBuild = false;
 let watching = false;
 function watchOnce(hass: Hass): void {
@@ -53,7 +53,7 @@ function watchOnce(hass: Hass): void {
   });
 }
 
-class HomeTwinCard extends HTMLElement implements CardHost {
+class OrionHome3DCard extends HTMLElement implements CardHost {
   // the card's own state; declared only, so nothing extra is set up on the element
   declare _config: CardConfig | undefined;
   declare _hass: Hass | undefined;
@@ -84,7 +84,7 @@ class HomeTwinCard extends HTMLElement implements CardHost {
   set layout(v: string) {
     this.toggleAttribute('grid', v === 'grid');
   }
-  // Compact — the 3D, the room strip and “Now”; a tap opens the whole home on the Home Twin dashboard. So it is on an ordinary
+  // Compact — the 3D, the room strip and “Now”; a tap opens the whole home on the Orion Home 3D dashboard. So it is on an ordinary
   // dashboard once that dashboard exists; in a panel view, or without it, the card is the whole home itself. compact: false in YAML — never.
   get compact(): boolean {
     return (
@@ -138,13 +138,13 @@ class HomeTwinCard extends HTMLElement implements CardHost {
       if (newerBuild) this._showUpdated();
     } catch (e) {
       // after an update without a restart this build's card-app.js is gone: the notice says so once HA has told which build it serves
-      console.error('Home Twin card:', e);
+      console.error('Orion Home 3D card:', e);
       // A new hass state is not a retry. Leave the reload action in place.
       cover.fail();
       if (newerBuild) this._showUpdated();
     }
   }
-  // “Home Twin was updated · Reload”: over the card, or in its place when the 3D did not load
+  // “Orion Home 3D was updated · Reload”: over the card, or in its place when the 3D did not load
   _showUpdated(): void {
     const root = this.shadowRoot ?? this.attachShadow({mode: 'open'});
     if (root.querySelector('.ht-updated')) return;
@@ -160,13 +160,13 @@ class HomeTwinCard extends HTMLElement implements CardHost {
     box.append(style, createUpdateNotice(words, reloadPage));
   }
 }
-if (!customElements.get('home-twin-card')) {
-  customElements.define('home-twin-card', HomeTwinCard);
+if (!customElements.get('orion-home-3d-card')) {
+  customElements.define('orion-home-3d-card', OrionHome3DCard);
   (window.customCards ??= []).push({
-    type: 'home-twin-card',
-    name: 'Home Twin',
+    type: 'orion-home-3d-card',
+    name: 'Orion Home 3D',
     description: 'Your home in 3D, live: lights, climate, curtains and sensors.',
     preview: false,
-    documentationURL: 'https://github.com/Alex-2t/home-twin',
+    documentationURL: 'https://github.com/santonoreg/orion-home-3d',
   });
 }

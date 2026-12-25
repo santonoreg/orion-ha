@@ -142,7 +142,7 @@ function syncInert(): void {
   ) {
     for (const sibling of node.parentElement?.children || []) {
       const asleep = sibling instanceof HTMLElement && sibling !== node && sibling.tagName !== 'SCRIPT';
-      // a tooltip, and a notice marked data-awake (the panel's “Home Twin was updated”, frontend-build.ts), stay alive over dialogs
+      // a tooltip, and a notice marked data-awake (the panel's “Orion Home 3D was updated”, frontend-build.ts), stay alive over dialogs
       const awake =
         sibling instanceof HTMLElement &&
         (sibling.classList.contains('tip') || sibling.hasAttribute('data-awake'));

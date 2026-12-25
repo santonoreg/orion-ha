@@ -1674,7 +1674,7 @@ export function createLook(ed: LookEditor, host0: HTMLElement): LookPanel {
     try {
       st.data.set(k, {at: Date.now(), data: await loadSection(id, ed.ha, st.src, period)});
     } catch (e) {
-      console.warn('home-twin: statistics', k, e);
+      console.warn('orion-home-3d: statistics', k, e);
       if (!c) st.data.set(k, {at: Date.now(), data: null});
     } finally {
       st.loading.delete(k);
@@ -3539,7 +3539,7 @@ export function createLook(ed: LookEditor, host0: HTMLElement): LookPanel {
   // ---------- the home from inside it, at eye level (core/inside-view.ts) ----------
   // The way in and back above is the little man's button (manButton). Until one has walked once in this browser, a room's
   // screen offers it in words too, and tells how to walk.
-  const WALKED_KEY = 'home-twin:walked-inside';
+  const WALKED_KEY = 'orion-home-3d:walked-inside';
   let insideShown = false;
   let hasWalked = readWalked();
   // the words stay for the visit one first walks in: the way out is not taken away from under one
@@ -3730,7 +3730,7 @@ export function createLook(ed: LookEditor, host0: HTMLElement): LookPanel {
     return beside && storeyRooms(ed.plan, beside.id).length > 0 ? beside.id : null;
   }
   // ---------- the plan beside the view from inside: where one is on it, and which way one looks (look/home-map.ts) ----------
-  const MAP_FOLDED_KEY = 'home-twin:map-folded';
+  const MAP_FOLDED_KEY = 'orion-home-3d:map-folded';
   // How far what one sees is shown on the plan.
   const MAP_SIGHT_METRES = 5;
   let mapFolded = readMapFolded();

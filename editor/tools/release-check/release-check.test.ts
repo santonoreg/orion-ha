@@ -85,8 +85,8 @@ test('release check: a passed check leaves its stamp where the pre-push hook loo
   );
   const sha = resolveSha(repository, 'HEAD');
   const gitFolder = fs.realpathSync(path.join(repository, '.git'));
-  // the hook's own path: "$(git rev-parse --path-format=absolute --git-common-dir)/home-twin-release/<version>-<commit>.check"
-  const expected = path.join(gitFolder, 'home-twin-release', `0.8.0-${sha}.check`);
+  // the hook's own path: "$(git rev-parse --path-format=absolute --git-common-dir)/orion-home-3d-release/<version>-<commit>.check"
+  const expected = path.join(gitFolder, 'orion-home-3d-release', `0.8.0-${sha}.check`);
   assert.equal(
     fs.realpathSync(path.dirname(path.dirname(stampFile(repository, '0.8.0', sha, 'check')))),
     gitFolder,

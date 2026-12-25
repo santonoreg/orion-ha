@@ -176,7 +176,7 @@ export interface AppOptions {
 // A mouse wheel steps by 120 (wheelDelta), a trackpad — in small fractions and often with deltaX.
 const isMouseWheel = (e: WheelEvent & {wheelDeltaY?: number}): boolean =>
   e.deltaX === 0 && e.wheelDeltaY !== undefined && e.wheelDeltaY !== 0 && e.wheelDeltaY % 120 === 0;
-const UI = 'home-twin-editor:ui';
+const UI = 'orion-home-3d-editor:ui';
 // How far the pointer may go between pressing the right button and letting it go for a right-click, not a pan, px.
 const RIGHT_CLICK_PX = 5;
 /** The panel over the selection is not narrowed below this, CSS pixels: its row of buttons needs it. */
@@ -2431,9 +2431,9 @@ export function createApp({haLights, ha, photos, picture}: AppOptions): Editor {
 
   // Theme: light or dark; “Match system” — by the system setting (in HA later — by the HA theme). The plan drawing takes its colors from the theme.
   const mq = matchMedia('(prefers-color-scheme: dark)');
-  // “Match system”: in the HA panel — whether the HA theme is dark (ha-panel.ts: HOME_TWIN_DARK), otherwise — the system's
+  // “Match system”: in the HA panel — whether the HA theme is dark (ha-panel.ts: ORION_HOME_3D_DARK), otherwise — the system's
   ed.themeName = () =>
-    ui.theme === 'dark' || ((ui.theme || 'auto') === 'auto' && (globalThis.HOME_TWIN_DARK ?? mq.matches))
+    ui.theme === 'dark' || ((ui.theme || 'auto') === 'auto' && (globalThis.ORION_HOME_3D_DARK ?? mq.matches))
       ? 'dark'
       : 'light';
   ed.applyTheme = () => {
@@ -3543,7 +3543,7 @@ export function createApp({haLights, ha, photos, picture}: AppOptions): Editor {
           : remote === 'conflict'
             ? t('The plan was changed in another window.')
             : remote === 'outdated'
-              ? t('Home Twin was updated')
+              ? t('Orion Home 3D was updated')
               : failed
                 ? t('Could not save the plan in this browser. Download the plan file.')
                 : remote
@@ -3804,7 +3804,7 @@ export function createApp({haLights, ha, photos, picture}: AppOptions): Editor {
 }
 
 // Where the viewer's choice of how the whole home stands is kept (Editor.setWholeLayout): this browser only.
-const WHOLE_LAYOUT_KEY = 'home-twin-whole-home-layout';
+const WHOLE_LAYOUT_KEY = 'orion-home-3d-whole-home-layout';
 
 function readWholeLayout(): WholeHomeLayout {
   try {

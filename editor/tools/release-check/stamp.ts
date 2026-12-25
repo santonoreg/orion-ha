@@ -8,9 +8,9 @@ import {runOrThrow} from './process.ts';
 
 export type StampKind = 'check' | 'review';
 
-const STAMP_FOLDER = 'home-twin-release';
+const STAMP_FOLDER = 'orion-home-3d-release';
 
-/** `<git folder>/home-twin-release`: the stamps, and the release review's memory of commits. */
+/** `<git folder>/orion-home-3d-release`: the stamps, and the release review's memory of commits. */
 export function releaseFolder(repository: string): string {
   const gitFolder = runOrThrow('git', ['rev-parse', '--path-format=absolute', '--git-common-dir'], {
     cwd: repository,
@@ -18,7 +18,7 @@ export function releaseFolder(repository: string): string {
   return path.join(gitFolder, STAMP_FOLDER);
 }
 
-/** `<git folder>/home-twin-release/<version>-<commit>.<kind>` */
+/** `<git folder>/orion-home-3d-release/<version>-<commit>.<kind>` */
 export function stampFile(repository: string, version: string, sha: string, kind: StampKind): string {
   return path.join(releaseFolder(repository), `${version}-${sha}.${kind}`);
 }

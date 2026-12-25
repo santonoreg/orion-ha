@@ -24,7 +24,7 @@ export interface ReleaseContext {
 /** A finished zip of the release, as release.yml makes it. */
 export interface ReleaseZip {
   file: string;
-  /** The frontend's build id (build.json): the integration serves the files at /home_twin_static/<build>/. */
+  /** The frontend's build id (build.json): the integration serves the files at /orion_home_3d_static/<build>/. */
   build: string;
 }
 

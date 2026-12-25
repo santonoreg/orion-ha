@@ -40,7 +40,7 @@ export function dashboardList(
   const submit = find(form, '[type=submit]');
   const add = find(root, '#dash-add');
   const project = () => ed.plan.id ?? '';
-  const key = () => 'home-twin:dashboard:' + project();
+  const key = () => 'orion-home-3d:dashboard:' + project();
   let loadedProject: string | undefined;
   let selectedId = '';
   function selected() {

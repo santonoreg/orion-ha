@@ -1,5 +1,5 @@
 // What the AI build gives, on its upload page under the files (the owner, 2026-11-19: people did not see why they would use
-// it): a row of homes that open in 3D in a new tab, so a home in Home Twin can be tried before paying (what each step gives
+// it): a row of homes that open in 3D in a new tab, so a home in Orion Home 3D can be tried before paying (what each step gives
 // is said on the step's own card since 2026-12-12): three of the editor's examples the owner picked (they look best; the AI-built homes the owner
 // left out, 2026-11-19). Their list is the one the editor's build publishes (showcase/examples.json, D-116), read from our
 // service: in Home Assistant through the integration's proxy (ai.py), as the build's other requests. The homes open on our

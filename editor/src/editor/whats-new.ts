@@ -1,4 +1,4 @@
-// "Home Twin 0.6.2 is out": the editor in Home Assistant tells of a newer release, once for each, with a few lines on what
+// "Orion Home 3D 0.6.2 is out": the editor in Home Assistant tells of a newer release, once for each, with a few lines on what
 // changed and where to install it (the owner, 2026-12-16: a user kept an editor older than the fix of his own report a day
 // after it was released; HACS shows the update under Settings → Updates, and people miss it).
 //
@@ -28,7 +28,7 @@ export interface WhatsNew {
 }
 
 // Where this browser keeps the release whose popup was closed.
-const CLOSED_STORE = 'home-twin:whats-new-closed';
+const CLOSED_STORE = 'orion-home-3d:whats-new-closed';
 // The most releases the popup lists: someone far behind sees the newest ones.
 const MOST_RELEASES = 3;
 // Home Assistant's own page of updates: a release in HACS is installed from there.
@@ -133,7 +133,7 @@ function openWhatsNew(latest: string, releases: ReleaseNotes[]): void {
   const box = el(`<div class="keys report-ask whats-new">
     <div class="keys-box glass report-box" role="dialog" aria-labelledby="whats-new-title">
       <div class="report-head">
-        <b id="whats-new-title">${icon('sparkles', 17)}<span>${esc(t('Home Twin {0} is out', latest))}</span></b>
+        <b id="whats-new-title">${icon('sparkles', 17)}<span>${esc(t('Orion Home 3D {0} is out', latest))}</span></b>
         <button type="button" class="ib" data-a="close" title="${esc(t('Close'))}">${icon('x', 16)}</button>
       </div>
       ${releasesHtml}

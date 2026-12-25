@@ -1,5 +1,5 @@
 # Release: when a GitHub release is published (tag v0.1.0), build the editor, set the version number in manifest.json and attach
-# home_twin.zip (the contents of custom_components/home_twin including the built frontend/ with build.json). HACS downloads it (hacs.json: zip_release).
+# orion_home_3d.zip (the contents of custom_components/orion_home_3d including the built frontend/ with build.json). HACS downloads it (hacs.json: zip_release).
 name: Release
 on:
   release:
@@ -20,17 +20,17 @@ jobs:
         working-directory: editor
         env:
           # the editor knows the release it is: in Home Assistant it tells of a newer one (src/editor/whats-new.ts)
-          HOME_TWIN_VERSION: ${{ github.ref_name }}
+          ORION_HOME_3D_VERSION: ${{ github.ref_name }}
         run: npm ci && npm run build && npm test
       - name: Version from the tag
         run: |
           v="${GITHUB_REF_NAME#v}"
-          jq --arg v "$v" '.version=$v' custom_components/home_twin/manifest.json > manifest.tmp
-          mv manifest.tmp custom_components/home_twin/manifest.json
+          jq --arg v "$v" '.version=$v' custom_components/orion_home_3d/manifest.json > manifest.tmp
+          mv manifest.tmp custom_components/orion_home_3d/manifest.json
       - name: Pack
-        working-directory: custom_components/home_twin
-        run: zip -r "$GITHUB_WORKSPACE/home_twin.zip" . -x '__pycache__/*' '*.pyc'
+        working-directory: custom_components/orion_home_3d
+        run: zip -r "$GITHUB_WORKSPACE/orion_home_3d.zip" . -x '__pycache__/*' '*.pyc'
       - name: Attach to the release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release upload "$GITHUB_REF_NAME" home_twin.zip --clobber
+        run: gh release upload "$GITHUB_REF_NAME" orion_home_3d.zip --clobber

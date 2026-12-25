@@ -268,7 +268,7 @@ The 3D (the editor's 3D view, **Preview** and the dashboard) shows the devices p
 
 <!-- picture: a bedroom in 3D, the air conditioner's blue airflow, the curtains half open -->
 
-On the dashboard (the Home Twin panel and card, and **Preview**), every device of a room's area has its controls, placed
+On the dashboard (the Orion Home 3D panel and card, and **Preview**), every device of a room's area has its controls, placed
 or not:
 
 - **Now** has a chip **Air conditioner** while one runs (**Air conditioners** and a count for several) and **Curtains
@@ -356,4 +356,4 @@ for them: one with none is drawn closed.
 **My robot vacuum stays on its dock.** It moves only while Home Assistant says `cleaning`, and only with a **Robot
 vacuum** dock on the plan. With reduced motion set on your device, it stays on the dock.
 
-_Checked against Home Twin 0.7.0 and later changes (20 December 2026)._
+_Checked against Orion Home 3D 0.7.0 and later changes (20 December 2026)._

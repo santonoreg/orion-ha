@@ -430,4 +430,4 @@ panels on the roof are there to look like yours.
 
 **Does the AI build my roof?** No. Open **Environment** after the build and pick a roof form.
 
-_Checked against Home Twin 0.9.4 and later changes (24 December 2026)._
+_Checked against Orion Home 3D 0.9.4 and later changes (24 December 2026)._

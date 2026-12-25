@@ -1,4 +1,4 @@
-# Home Twin Editor
+# Orion Home 3D Editor
 
 A floor-plan editor: rooms, furniture, lights, sensors and a live 3D view alongside. It runs as a standalone web app and, with the same code, as a panel and a dashboard card inside Home Assistant ([integration](../integration/README.md)).
 
@@ -27,7 +27,7 @@ A plan that arrives without that check (from Home Assistant, the history, the br
 ## What is where
 ```
 src/main.ts          standalone app: demo HA data and the demo homes (build.ts puts them into src/gen/), plan in the browser
-src/ha-panel.ts, ha-app.ts  the panel in Home Assistant (integration/): real HA, plan in HA → custom_components/home_twin/frontend/panel.js
+src/ha-panel.ts, ha-app.ts  the panel in Home Assistant (integration/): real HA, plan in HA → custom_components/orion_home_3d/frontend/panel.js
 src/card.ts, card-app.ts, card-main.ts  the dashboard card (D-059): the small loader HA puts on every page, the 3D and home panel it loads, the card itself
 src/boot.ts          editor startup — shared by the standalone app and the panel
 src/frontend-build.ts  which build this code is, and whether HA serves a newer one (D-097)
@@ -108,7 +108,6 @@ src/editor/          editor UI
   ai-estimate.ts     what a build or a round of pins will about take, asked of the service first (D-094)
   ai-upload.ts, media-files.ts, video-note.ts, plan-pages.ts  the upload in 16 MB chunks (D-107); the files told apart (D-117); what the browser reads off a video (D-105); a PDF of many pages (D-131)
   ai-showcase.ts     what the AI build gives, shown on its upload page
-  ai-from-ha.ts      the AI build inside the HA panel, through the integration (D-132)
   modes/             modes: rooms.ts (Plan), furniture.ts (Furniture), lights.ts (Lights), devices.ts (Devices), sensors.ts (Sensors)
     openings.ts      working with openings in Plan mode
 src/look/            the home panel: Preview in the editor and the dashboard card (D-049, carried over from 3d_floor)
@@ -179,7 +178,7 @@ assets/lucide-LICENSE.txt  icon license (ISC)
 - **Only the user moves the view**: a panel, when it opens, lies on top. “Whole plan” fits the apartment into the part of the screen not covered by panels and the window.
 - **Above the selection — an action panel**: name, colors, rotation, “⋯” with exact dimensions (D-014), delete; below the selected item — a size tag.
 - Problems — a tag above the bottom panel, only when there are any; a click selects the culprit.
-- Layout and theme are stored in `localStorage` under the key `home-twin-editor:ui`.
+- Layout and theme are stored in `localStorage` under the key `orion-home-3d-editor:ui`.
 
 ## Walls (D-019, D-020)
 - **Rooms from a single rectangle.** Outline the apartment: drag from corner to corner or click in a corner, then in the opposite one (Esc — cancel one in progress). Then “Split” (S): the line goes through the cursor; the direction follows the mouse movement: move up-down — the line is horizontal and follows the cursor, left-right — vertical (like dragging a ruler). Close to a wall (within 25 px) — parallel to it; a slanted wall the line turns with is highlighted. Tab rotates the line and holds the direction until the cursor approaches a wall or leaves the room. A click — a partition, the areas of both parts are shown. The position snaps to corners of other rooms and to the grid; Shift — no snapping. At a wall the cursor becomes ↔ / ↕ — it can be dragged, and a click on it opens its menu. Over the room under the cursor — the same panel as for a selected one, and the room itself is slightly tinted: name, area, “⋯”, trash (appears after 0.15 s; moves to a neighboring room after 0.2 s, and outside rooms and when leaving the plan it hides after 0.35 s — to give time to reach it). If a wall menu is open or a room is selected, the first click elsewhere only closes it. After the first rectangle the tool turns on by itself; with no rooms, “Split” turns on “Room”.

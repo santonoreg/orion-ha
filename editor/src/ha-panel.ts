@@ -1,12 +1,12 @@
-// The Home Twin panel in Home Assistant (custom_components/home_twin, panel_custom with embed_iframe): HA creates
-// <home-twin-panel> in its iframe and sets hass on it (plus narrow, route, panel). The iframe has its own document — we insert
+// The Orion Home 3D panel in Home Assistant (custom_components/orion_home_3d, panel_custom with embed_iframe): HA creates
+// <orion-home-3d-panel> in its iframe and sets hass on it (plus narrow, route, panel). The iframe has its own document — we insert
 // the styles and the editor shell there and start it (ha-app.ts) once the HA registries arrive. Language, number and time formats and theme follow HA.
 import {SHELL, BODY, STYLES} from './gen/shell.gen.js';
 import type {PanelApp, PanelHost} from './ha-app.ts';
 import type {PanelRoute} from './editor/route.ts';
 import type {Hass, UiState} from './core/types.ts';
 
-class HomeTwinPanel extends HTMLElement implements PanelHost {
+class OrionHome3DPanel extends HTMLElement implements PanelHost {
   // the panel's own state; declared only, so nothing extra is set up on the element
   declare _hass: Hass | undefined;
   declare _app: PanelApp | undefined;
@@ -34,9 +34,9 @@ class HomeTwinPanel extends HTMLElement implements PanelHost {
   async _start(): Promise<void> {
     this._starting = true;
     const h = this._hass!; // the hass setter starts the panel once it has set it
-    globalThis.HOME_TWIN_LANG = h.language;
-    globalThis.HOME_TWIN_LOCALE = h.locale;
-    globalThis.HOME_TWIN_DARK = !!h.themes?.darkMode;
+    globalThis.ORION_HOME_3D_LANG = h.language;
+    globalThis.ORION_HOME_3D_LOCALE = h.locale;
+    globalThis.ORION_HOME_3D_DARK = !!h.themes?.darkMode;
     const st = document.createElement('style');
     st.textContent = STYLES;
     document.head.append(st);
@@ -47,11 +47,11 @@ class HomeTwinPanel extends HTMLElement implements PanelHost {
       try {
         // the editor's saved screen settings
         th =
-          (JSON.parse(localStorage.getItem('home-twin-editor:ui') || '{}') as Partial<UiState>).theme ||
+          (JSON.parse(localStorage.getItem('orion-home-3d-editor:ui') || '{}') as Partial<UiState>).theme ||
           'auto';
       } catch {}
       document.documentElement.dataset.theme =
-        th === 'dark' || (th === 'auto' && globalThis.HOME_TWIN_DARK) ? 'dark' : 'light';
+        th === 'dark' || (th === 'auto' && globalThis.ORION_HOME_3D_DARK) ? 'dark' : 'light';
     }
     // a browser too old for the editor: a note in its place, in the HA user's language (look/old-browser.ts)
     const {browserTooOld, tooOldNote} = await import('./look/old-browser.ts');
@@ -76,4 +76,5 @@ class HomeTwinPanel extends HTMLElement implements PanelHost {
     this._app.update(this._hass!); // set before the start
   }
 }
-if (!customElements.get('home-twin-panel')) customElements.define('home-twin-panel', HomeTwinPanel);
+if (!customElements.get('orion-home-3d-panel'))
+  customElements.define('orion-home-3d-panel', OrionHome3DPanel);

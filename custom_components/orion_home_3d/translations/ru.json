@@ -2,15 +2,15 @@
   "config": {
     "step": {
       "user": {
-        "title": "Home Twin",
+        "title": "Orion Home 3D",
         "description": "Нарисуйте свой дом, расставьте свет, устройства и датчики и смотрите его вживую в 3D."
       }
     },
     "create_entry": {
-      "default": "[Нарисуйте дом](/home-twin). Потом откройте **Home Twin** в боковом меню."
+      "default": "[Нарисуйте дом](/orion-home-3d). Потом откройте **Orion Home 3D** в боковом меню."
     },
     "abort": {
-      "single_instance_allowed": "Home Twin уже добавлен."
+      "single_instance_allowed": "Orion Home 3D уже добавлен."
     }
   }
 }

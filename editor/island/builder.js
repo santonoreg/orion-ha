@@ -1,7 +1,7 @@
 import {garlands} from './garlands.ts';
 import {campfire} from './campfire.ts';
 import {chimney} from './chimney.js';
-// Scenery and temporary finishes around Home Twin’s live building.
+// Scenery and temporary finishes around Orion Home 3D’s live building.
 import * as T from 'three';
 import {takeIsland, halo, flush, resetSeed, textures, stone, leaves, mossy} from './kit.js';
 import {seasons} from './seasons.js';

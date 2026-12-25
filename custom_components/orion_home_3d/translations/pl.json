@@ -2,15 +2,15 @@
   "config": {
     "step": {
       "user": {
-        "title": "Home Twin",
+        "title": "Orion Home 3D",
         "description": "Narysuj swój dom, rozmieść lampy, urządzenia i czujniki i oglądaj go na żywo w 3D."
       }
     },
     "create_entry": {
-      "default": "[Narysuj swój dom](/home-twin). Później otwórz **Home Twin** na pasku bocznym."
+      "default": "[Narysuj swój dom](/orion-home-3d). Później otwórz **Orion Home 3D** na pasku bocznym."
     },
     "abort": {
-      "single_instance_allowed": "Home Twin jest już skonfigurowany."
+      "single_instance_allowed": "Orion Home 3D jest już skonfigurowany."
     }
   }
 }

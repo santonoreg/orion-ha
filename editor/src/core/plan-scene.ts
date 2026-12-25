@@ -92,7 +92,7 @@ export function tryPlanWalls(plan: WallsInput): PlanWalls | null {
   try {
     return planWalls(plan);
   } catch (error) {
-    console.warn('Home Twin: the walls failed to build', error);
+    console.warn('Orion Home 3D: the walls failed to build', error);
     return null;
   }
 }

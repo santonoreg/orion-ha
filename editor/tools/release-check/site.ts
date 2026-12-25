@@ -8,7 +8,7 @@ import path from 'node:path';
 import {runOrThrow} from './process.ts';
 import type {ReleaseContext, StepResult} from './types.ts';
 
-export const SITE = process.env.HOME_TWIN_SITE || 'https://twin.sync.md';
+export const SITE = process.env.ORION_HOME_3D_SITE || 'https://twin.sync.md';
 // the page itself and its inlined bundle are served as the page; the rest of dist/ is fetched beside it
 const NOT_FETCHED = new Set(['index.html', 'bundle.js']);
 // as the service names the page's script (its editor-page.ts): the first 16 hex of the script's sha256
@@ -22,7 +22,7 @@ const BUILD_TIME = /\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z/g;
 /** The editor built as the site builds it (no release stamp, the typical home as its demo): its dist/ folder. */
 export function buildSiteEditor(context: ReleaseContext): string {
   const editorFolder = path.join(context.tree, 'editor');
-  runOrThrow('node', ['build.ts', '--demo=typical'], {cwd: editorFolder, env: {HOME_TWIN_VERSION: ''}});
+  runOrThrow('node', ['build.ts', '--demo=typical'], {cwd: editorFolder, env: {ORION_HOME_3D_VERSION: ''}});
   return path.join(editorFolder, 'dist');
 }
 

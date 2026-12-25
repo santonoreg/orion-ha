@@ -3,7 +3,7 @@
 // catalog is the account's and shared by its homes, an entity is this home's own.
 import {validSignal} from '../core/smart-state.ts';
 
-const STORE = 'home-twin:model-entities';
+const STORE = 'orion-home-3d:model-entities';
 
 /** Read anew each time: another tab of the editor may have linked one since. */
 function links(): Record<string, string> {

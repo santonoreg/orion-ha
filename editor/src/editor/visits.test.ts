@@ -71,7 +71,7 @@ test("a link's ref, else its utm_source, when it is a plain word", () => {
 });
 
 test("where the visitor came from goes with our site's first event only, never from Home Assistant's panel", () => {
-  freshPage('https://community.home-assistant.io/t/home-twin/123', 'https://twin.sync.md/?ref=forum');
+  freshPage('https://community.home-assistant.io/t/orion-home-3d/123', 'https://twin.sync.md/?ref=forum');
   const first = visitNote('open', false, 'en', true);
   assert.equal(first.from, 'community.home-assistant.io');
   assert.equal(first.ref, 'forum');

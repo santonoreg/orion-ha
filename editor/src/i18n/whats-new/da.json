@@ -17,7 +17,7 @@
  "0.9.0": [
   "Døre med en dørsensor åbner og lukker i 3D, hver med sin egen form og farve. Et sadeltag drejes på tværs af huset med Drej 90°, en trappe kan være en spindeltrappe med ting under, og et fladt tag dækker væggene ved siden af en åben terrasse.",
   "Termostater, radiatorer, ventilatorer, luftfugtere og mere fra Home Assistant står på plantegningen og viser i 3D, hvad de gør. På betjeningspanelet fylder en aircondition eller termostat én linje eller drejeskiven, også på et eget kort, og rum trækkes i din egen rækkefølge.",
-  "Home Twin taler dansk. Ret med AI kan nu også rette vægge, døre og vinduer: sammenlign de to plantegninger, og brug den nye eller behold din. Tagfarven i en planfil kontrolleres nu: før kunne en skadelig fil køre et script i editoren."
+  "Orion Home 3D taler dansk. Ret med AI kan nu også rette vægge, døre og vinduer: sammenlign de to plantegninger, og brug den nye eller behold din. Tagfarven i en planfil kontrolleres nu: før kunne en skadelig fil køre et script i editoren."
  ],
  "0.8.0": [
   "Omgivelser afløser Udenfor i alle hjem: taget og flere betjeningspaneler, hver med sin egen visning. Et nyt hjem spørger ikke længere om lejlighed eller hus. På Svævende ø følger hvert betjeningspanel lokal tid og Home Assistants vejr eller dit valg, med væsner om natten og festlys på dine datoer.",
@@ -33,7 +33,7 @@
   "Brugsstatistik er slået fra, indtil du siger ja: editoren spørger én gang, og under Indstillinger (⋯) slår du den til eller fra."
  ],
  "0.6.2": [
-  "Editoren fortæller dig, når en nyere Home Twin er udkommet, med hvad der er ændret og en knap til Indstillinger → Opdateringer."
+  "Editoren fortæller dig, når en nyere Orion Home 3D er udkommet, med hvad der er ændret og en knap til Indstillinger → Opdateringer."
  ],
  "0.6.1": [
   "Møbelkataloget viser hver stil som sit eget kort, grupperet efter type, og søgningen finder en stil ud fra dens navn."

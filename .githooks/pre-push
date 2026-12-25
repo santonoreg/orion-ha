@@ -13,8 +13,8 @@
 # twice. The GitHub release is published from the pushed tag after: gh release create vX.Y.Z --verify-tag.
 #
 #   turn it on once per clone:   git config core.hooksPath .githooks
-#   optional, per clone:         git config hometwin.serviceRepo <the AI build service's folder>   (release check)
-#                                git config hometwin.reviewFolder <where the review's reports go>
+#   optional, per clone:         git config orionhome3d.serviceRepo <the AI build service's folder>   (release check)
+#                                git config orionhome3d.reviewFolder <where the review's reports go>
 #   on the maintainer's word only (an assistant never sets these on its own, it asks):
 #     SKIP_SYNC_CHECK=1 git push …      the sync check's findings are shown but let through
 #     SKIP_RELEASE_CHECK=1 git push …   the tag goes out without the release check
@@ -22,7 +22,7 @@
 
 zero=0000000000000000000000000000000000000000
 repository=$(git rev-parse --show-toplevel)
-stamps="$(git rev-parse --path-format=absolute --git-common-dir)/home-twin-release"
+stamps="$(git rev-parse --path-format=absolute --git-common-dir)/orion-home-3d-release"
 status=0
 notes=""
 
@@ -71,7 +71,7 @@ Sync check: fix what it found, or, on the maintainer's word: SKIP_SYNC_CHECK=1 g
   elif [ "$SKIP_RELEASE_CHECK" = "1" ]; then
     echo "Release check of $release: skipped (SKIP_RELEASE_CHECK=1)."
   else
-    service=$(git config --get hometwin.serviceRepo)
+    service=$(git config --get orionhome3d.serviceRepo)
     node "$editor/tools/release-check/index.ts" "$release" --ref "$commit" ${service:+--service "$service"} </dev/null
     if [ ! -f "$stamps/$release-$commit.check" ]; then
       status=1
@@ -86,7 +86,7 @@ Release check of $release failed: fix it and tag the fixed commit, or, on the ma
   elif [ "$RELEASE_REVIEW_OK" = "1" ]; then
     echo "Release review of $release: its findings accepted (RELEASE_REVIEW_OK=1)."
   else
-    folder=$(git config --get hometwin.reviewFolder)
+    folder=$(git config --get orionhome3d.reviewFolder)
     node "$editor/tools/release-review/index.ts" "$release" --ref "$commit" ${folder:+--out "$folder"} </dev/null
     if [ ! -f "$stamps/$release-$commit.review" ]; then
       status=1

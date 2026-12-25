@@ -1,4 +1,4 @@
-# Checks for the integration's Python (custom_components/home_twin). The editor's TypeScript has its own in editor/.
+# Checks for the integration's Python (custom_components/orion_home_3d). The editor's TypeScript has its own in editor/.
 # Run: uvx ruff check .   (CI runs the same, .github/workflows/validate.yml). The lint only: the code is laid out by hand, at
 # about 120 columns, with the comments as long as their sentence; the formatter would fold those lines into parentheses.
 [tool.ruff]

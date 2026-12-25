@@ -1,7 +1,7 @@
 # Switches and smart plugs
 
 A Home Assistant switch (a relay, a smart plug, a wall switch) is only on or off. What matters is what it powers, so
-Home Twin gives every switch a kind: a light, a TV, heating, a kitchen appliance, the network… A switch that powers a
+Orion Home 3D gives every switch a kind: a light, a TV, heating, a kitchen appliance, the network… A switch that powers a
 light is set up in the **Lights** step, like your other lights. Any other switch is set up in the **Devices** step,
 where you can put it on the thing it powers so that the 3D shows that thing on or off. Every switch that is not a light
 also gets a tile on its room's page of the dashboard, placed or not. **Lights** and **Devices** are in the row of steps
@@ -9,14 +9,14 @@ at the top of the editor; the setup (**Run setup**) asks about devices after the
 
 <!-- picture: the Devices step, a list of switches with their kind chips, a kettle and a towel rail outlined on the plan -->
 
-## Tell Home Twin what a switch powers
+## Tell Orion Home 3D what a switch powers
 
-Home Twin guesses the kind from the switch's icon and name (see [With Home Assistant](#with-home-assistant)). To set it
+Orion Home 3D guesses the kind from the switch's icon and name (see [With Home Assistant](#with-home-assistant)). To set it
 yourself:
 
 1. Open **Devices**.
 2. Find the switch in the list, under its Home Assistant area. The chip on its row shows the kind, or **Choose** when
-   Home Twin does not know it.
+   Orion Home 3D does not know it.
 3. Tap the chip. The list **What does it power?** opens.
 4. Tap one: **Light**, **TV or computer**, **Ventilation**, **Heating**, **Laundry or dishes**, **Water heater**,
    **Kitchen appliance**, **Air purifier**, **Fridge or freezer**, **Network**, **Pump or watering**, **Aquarium** or
@@ -30,7 +30,7 @@ Lights.**, and **Open Lights** takes you there to place it like any other light 
 
 ## Move a switch between Lights and Devices
 
-A switch Home Twin takes for a light, or one it cannot tell, is offered in **Lights** with the word _switch_ and an
+A switch Orion Home 3D takes for a light, or one it cannot tell, is offered in **Lights** with the word _switch_ and an
 **It's a light** button. A switch whose kind is not known is listed in **Devices** too, until you say what it is.
 
 1. Open **Lights**.
@@ -150,7 +150,7 @@ in a room opened on the dashboard, a tap on the lamp in 3D switches it.
 
 ## With Home Assistant
 
-- Home Twin lists the entities of the `switch` domain that have an area (their own or their device's). Hidden switches
+- Orion Home 3D lists the entities of the `switch` domain that have an area (their own or their device's). Hidden switches
   and those with an entity category (`config`, `diagnostic`) are left out.
 - A switch of a device that also has a `climate`, `cover`, `fan`, `vacuum`, `camera`, `media_player`, `water_heater`,
   `humidifier`, `lock`, `lawn_mower`, `alarm_control_panel` or `valve` entity is that device's option (an air
@@ -200,7 +200,7 @@ what it is. One whose name says it is no light (a socket, a plug, a sensor, a th
 - A switch in a room's own custom card shows there and not again in Devices. A custom card's tile switches without asking.
 - `input_boolean` helpers and switches with no area are not in Lights or Devices; you can add them to a room's custom card
   (see [The dashboard](dashboard.md)).
-- A plan from before Home Twin 0.7.0 has nothing told of its switches: every kind is guessed, and switches you had made
+- A plan from before Orion Home 3D 0.7.0 has nothing told of its switches: every kind is guessed, and switches you had made
   lights with **It's a light** stay lights. An editor older than 0.7.0 that opens a newer plan keeps a switch's model as
   plain furniture and the switch unplaced.
 - A switch gone from Home Assistant no longer shows in 3D; a model put there for it stays as furniture.
@@ -208,7 +208,7 @@ what it is. One whose name says it is no light (a socket, a plug, a sensor, a th
 
 ## Questions
 
-**My smart plug shows up as a light.** Its icon or name looks like a light's, or Home Twin cannot tell. In **Lights**,
+**My smart plug shows up as a light.** Its icon or name looks like a light's, or Orion Home 3D cannot tell. In **Lights**,
 point at its row and click ✕ (**Not a light**), then pick its kind in **Devices**. If you already tapped **It's a
 light**, click ↶ on the light's row (or select it and tap **Delete** if placed).
 
@@ -224,4 +224,4 @@ under it; on a bare spot it takes its usual height.
 
 **Can I pick the icon?** The icon follows the kind: pick another kind in the switch's chip.
 
-_Checked against Home Twin 0.7.0 and later changes (20 December 2026)._
+_Checked against Orion Home 3D 0.7.0 and later changes (20 December 2026)._

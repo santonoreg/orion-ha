@@ -97,7 +97,7 @@ const listOr = <Entry>(value: Entry[]): Entry[] => (Array.isArray(value) ? value
 function tellMended(notes: ReturnType<typeof mendPlan>): void {
   if (!notes.length || typeof console === 'undefined') return;
   const lines = notes.map(n => `${n.list}${n.id ? ' ' + n.id : ''}: ${n.what}`);
-  console.warn(`Home Twin: the plan had values it cannot draw, mended:\n  ${lines.join('\n  ')}`);
+  console.warn(`Orion Home 3D: the plan had values it cannot draw, mended:\n  ${lines.join('\n  ')}`);
 }
 // Bring old, incomplete and damaged plans up to the current shape: an older format step by step (plan-format.ts), then what is
 // missing filled in and what is damaged mended (plan-mend.ts). A plan of a newer format keeps its own version: the editor then

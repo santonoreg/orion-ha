@@ -10,9 +10,9 @@
 //     6. the site's server names every file the editor's page fetches beside itself (with the service's repository).
 //   --ha 2024.7.4,stable   the Home Assistant versions (the oldest supported and the newest by default); --no-ha: none
 //   --keep-ha              leave them running to look at
-//   --service <folder>     the AI build service's repository (or HOME_TWIN_SERVICE_REPO), for step 6
+//   --service <folder>     the AI build service's repository (or ORION_HOME_3D_SERVICE_REPO), for step 6
 //   --ref v0.8.0           check that commit instead of HEAD (after a deploy, HEAD may have moved on)
-//   --site                 after a deploy: twin.sync.md serves this release's editor and files (HOME_TWIN_SITE for another)
+//   --site                 after a deploy: twin.sync.md serves this release's editor and files (ORION_HOME_3D_SITE for another)
 // What needs judgement (is the manual right, are the notes fair) is the release review's, not this check's.
 import os from 'node:os';
 import path from 'node:path';
@@ -62,7 +62,7 @@ function readOptions(): Options {
     throw new Error('Name the version being released: node tools/release-check/index.ts 0.8.0');
   }
   const haVersions = values['no-ha'] ? [] : values.ha.split(',').filter(Boolean);
-  const service = values.service ?? process.env.HOME_TWIN_SERVICE_REPO ?? null;
+  const service = values.service ?? process.env.ORION_HOME_3D_SERVICE_REPO ?? null;
   return {version, haVersions, keepHa: values['keep-ha'], service, site: values.site, ref: values.ref};
 }
 
@@ -105,7 +105,7 @@ function commandStep(command: string, args: string[], cwd: string, passed: strin
 
 async function main(): Promise<void> {
   const options = readOptions();
-  const workFolder = path.join(os.tmpdir(), `home-twin-release-${options.version}`);
+  const workFolder = path.join(os.tmpdir(), `orion-home-3d-release-${options.version}`);
   const context: ReleaseContext = {
     version: options.version,
     repository: REPOSITORY_ROOT,
@@ -156,7 +156,7 @@ async function main(): Promise<void> {
   await step(results, "The site's server names the page's files", () =>
     options.service
       ? checkServiceNamesFiles(dist, path.resolve(options.service))
-      : {status: 'skip', lines: ['No service repository given (--service or HOME_TWIN_SERVICE_REPO).']},
+      : {status: 'skip', lines: ['No service repository given (--service or ORION_HOME_3D_SERVICE_REPO).']},
   );
   if (options.site) await step(results, `${SITE} after the deploy`, () => checkSiteServes(dist));
 

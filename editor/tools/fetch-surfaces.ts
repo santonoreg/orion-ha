@@ -103,7 +103,7 @@ interface SurfaceEntry {
 }
 
 const OUT_DIR = 'assets/surfaces';
-const DOWNLOADS = path.join(os.tmpdir(), 'home-twin-surfaces');
+const DOWNLOADS = path.join(os.tmpdir(), 'orion-home-3d-surfaces');
 const COLOR_PX = 512;
 const ROUGH_PX = 128;
 const COLOR_QUALITY = 0.72;
@@ -214,7 +214,7 @@ async function main(): Promise<void> {
     ? JSON.parse(fs.readFileSync(manifestFile, 'utf8'))
     : {};
 
-  const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'home-twin-surfaces-chrome-'));
+  const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'orion-home-3d-surfaces-chrome-'));
   const chrome = await startChrome(profile, 800, 600);
   const devTools = await connect(chrome.socketUrl);
   try {

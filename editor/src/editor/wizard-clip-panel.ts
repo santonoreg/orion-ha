@@ -49,10 +49,10 @@ export type ClipChoice = 'open' | 'closed' | null;
 /** Where the card is a panel on the left; narrower, it stays at the bottom (styles.css uses the same width). */
 export const DOCK_QUERY = '(min-width: 761px)';
 
-const CHOICE_KEY = 'home-twin-editor:step-clip';
-const WIDTH_KEY = 'home-twin-editor:coach-width';
-const SPOT_KEY = 'home-twin-editor:coach-spot';
-const DETAIL_KEY = 'home-twin-editor:step-detail';
+const CHOICE_KEY = 'orion-home-3d-editor:step-clip';
+const WIDTH_KEY = 'orion-home-3d-editor:coach-width';
+const SPOT_KEY = 'orion-home-3d-editor:coach-spot';
+const DETAIL_KEY = 'orion-home-3d-editor:step-detail';
 // The panel's width: about 30 % of the screen, from 360 to 420 px; narrower, down to 300 px, only to keep above the toolbar.
 const WIDTH_SHARE = 0.3;
 const WIDEST = 420;

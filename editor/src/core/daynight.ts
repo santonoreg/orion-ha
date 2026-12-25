@@ -3,8 +3,8 @@
 // editor and the HA card (in Home Assistant they share an origin): a choice made in the panel's Preview holds on the dashboard too.
 import type {DayNightMode} from './types.ts';
 
-const KEY = 'home-twin:daynight';
-const TIP = 'home-twin:daynight-tip';
+const KEY = 'orion-home-3d:daynight';
+const TIP = 'orion-home-3d:daynight-tip';
 export const MODES: DayNightMode[] = ['auto', 'day', 'night'];
 const get = (key: string): string | null => {
   try {

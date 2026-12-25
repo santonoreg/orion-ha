@@ -1,19 +1,19 @@
 name: Bug report
-description: Something in Home Twin does not work as it should
+description: Something in Orion Home 3D does not work as it should
 title: "[Bug] "
 labels: ["bug"]
 body:
   - type: markdown
     attributes:
       value: |
-        Thanks for taking the time. Home Twin is in beta, so reports like this are how it gets better.
+        Thanks for taking the time. Orion Home 3D is in beta, so reports like this are how it gets better.
         If the problem is about money or your AI build account (a purchase, a balance, a sign-in), write to support@sync.md instead: a public issue is no place for payment details.
   - type: textarea
     id: what-happened
     attributes:
       label: What happened
       description: What you did, what you saw, and what you expected to see instead.
-      placeholder: I clicked "Add to dashboard" after the setup and nothing appeared in the sidebar; I expected a new "Home Twin" dashboard.
+      placeholder: I clicked "Add to dashboard" after the setup and nothing appeared in the sidebar; I expected a new "Orion Home 3D" dashboard.
     validations:
       required: true
   - type: textarea
@@ -22,7 +22,7 @@ body:
       label: Steps to reproduce
       description: As exactly as you can, from a fresh page.
       placeholder: |
-        1. Open Home Twin in the sidebar
+        1. Open Orion Home 3D in the sidebar
         2. ...
     validations:
       required: true
@@ -37,8 +37,8 @@ body:
   - type: input
     id: ht-version
     attributes:
-      label: Home Twin version
-      description: Settings → Devices & services → Home Twin, or the release you installed.
+      label: Orion Home 3D version
+      description: Settings → Devices & services → Orion Home 3D, or the release you installed.
       placeholder: "0.3.0"
     validations:
       required: true
@@ -55,8 +55,8 @@ body:
       label: Where it happens
       multiple: true
       options:
-        - The floor-plan editor (the Home Twin panel)
-        - The dashboard card or the Home Twin dashboard
+        - The floor-plan editor (the Orion Home 3D panel)
+        - The dashboard card or the Orion Home 3D dashboard
         - Build with AI
         - Installation or setup
         - Somewhere else

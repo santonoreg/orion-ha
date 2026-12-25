@@ -562,7 +562,7 @@ export function panelPop(anchor: HTMLElement, content: Node, cls = ''): HTMLElem
   return m;
 }
 // Collapsible section of the left panel; whether it is open is remembered between sessions.
-const SEC = 'home-twin-editor:sections';
+const SEC = 'orion-home-3d-editor:sections';
 /** A section's options: the count beside its title, open the first time, and a button in its title: label, action, tooltip. */
 export interface SectionOptions {
   count?: number | string | null;

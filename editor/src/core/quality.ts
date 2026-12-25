@@ -45,9 +45,9 @@ export interface PictureSettings {
   autoLevel: QualityLevel;
 }
 
-const PICTURE_KEY = 'home-twin-picture';
+const PICTURE_KEY = 'orion-home-3d-picture';
 // the earlier setting, realistic or light (a button toggled them): read once, when there are no settings yet
-const OLD_QUALITY_KEY = 'home-twin-quality';
+const OLD_QUALITY_KEY = 'orion-home-3d-quality';
 
 const isLevel = (value: unknown): value is QualityLevel => QUALITY_LEVELS.includes(value as QualityLevel);
 const isChoice = (value: unknown): value is QualityChoice =>
