@@ -975,6 +975,9 @@ body:not([data-mode='rooms']) #rotate-plan {
   border-radius: 10px;
   background: var(--chip);
 }
+#island-settings.plain :is(.island-only, .day-preview, .sky-current time) {
+  display: none;
+}
 .sky-preview summary,
 .sky-current,
 .sky-condition,

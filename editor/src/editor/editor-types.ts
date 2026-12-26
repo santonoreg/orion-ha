@@ -568,6 +568,8 @@ export interface Editor {
     readonly ready: Promise<unknown> | undefined;
     set(on: boolean, interior?: boolean): void;
     syncTime(): {night: boolean; light: SkyLight};
+    /** The weather to draw: the dashboard's own choice, or Home Assistant's; undefined: its effects are off, or there is none. */
+    condition(): string | undefined;
     sunTimes(now: number): Pick<HaWeather, 'sunrise' | 'sunset'> | null;
   };
   // ---------- the plan ----------

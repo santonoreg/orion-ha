@@ -1,4 +1,7 @@
 {
+ "1.2.0": [
+  "The standard view shows the weather of Home Assistant round your home: moving clouds, rain, snow, fog and lightning, the sun by day, the moon and stars at night. Turn it off, or keep one weather, in Environment."
+ ],
  "1.1.0": [
   "Turning the home, the walls on your side now turn see-through instead of going into the floor, and tall furniture stays in view.",
   "A floor with others under it shows them open too, with their rooms and furniture and see-through walls on your side, in Preview and on the dashboard."

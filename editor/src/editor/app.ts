@@ -3715,6 +3715,8 @@ export function createApp({haLights, ha, photos, picture}: AppOptions): Editor {
   const showNight = (force = false): void => {
     // The island's light also reaches a floor or a room opened from its overview.
     const previewNight = ed.yardPreview?.night;
+    const isAtHome = look || ed.mode.id === 'outside';
+    ed.view.setWeather(isAtHome && !ed.island?.enabled ? ed.island?.condition() : null);
     const sky = (look || ed.mode.id === 'outside') && ed.island?.enabled ? ed.island.syncTime() : undefined;
     const n =
       previewNight ?? sky?.night ?? (look ? isNight(dayMode, ha.sunDown?.()) : NIGHT_MODES.has(ed.mode.id));

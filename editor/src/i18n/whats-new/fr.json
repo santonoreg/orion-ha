@@ -1,4 +1,7 @@
 {
+ "1.2.0": [
+  "La vue standard montre la météo de Home Assistant autour de la maison : nuages en mouvement, pluie, neige, brouillard et éclairs, le soleil le jour, la lune et les étoiles la nuit. Vous pouvez la désactiver ou fixer un temps dans l’environnement."
+ ],
  "1.1.0": [
   "Quand vous tournez la maison, les murs de votre côté deviennent transparents au lieu de disparaître dans le sol, et les meubles hauts restent visibles.",
   "Sous l’étage affiché, les étages inférieurs sont ouverts eux aussi, avec leurs pièces, leurs meubles et des murs transparents de votre côté, dans l’aperçu et sur le tableau de bord."

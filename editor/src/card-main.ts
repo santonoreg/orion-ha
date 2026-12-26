@@ -230,6 +230,7 @@ export async function createCard(card: CardHost, hass0: Hass, config0: CardConfi
   let themeDark = dark();
   let previousLight: SkyLight | undefined;
   const showNight = (): boolean => {
+    view.setWeather(ed.island?.enabled ? null : ed.island?.condition());
     const sky = ed.island?.enabled ? ed.island.syncTime() : undefined;
     const n = sky?.night ?? isNight(dayMode, sunDown());
     if (n === night && previousLight === sky?.light) return false;

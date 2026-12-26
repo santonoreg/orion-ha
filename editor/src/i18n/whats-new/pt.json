@@ -1,4 +1,7 @@
 {
+ "1.2.0": [
+  "A vista padrão mostra o tempo do Home Assistant à volta da casa: nuvens em movimento, chuva, neve, nevoeiro e relâmpagos, o sol de dia, a lua e as estrelas à noite. Pode desligá-lo ou fixar um tempo no ambiente."
+ ],
  "1.1.0": [
   "Ao rodar a casa, as paredes do seu lado ficam transparentes em vez de descerem para o chão, e os móveis altos continuam visíveis.",
   "Por baixo do piso mostrado, os inferiores também aparecem abertos, com divisões, móveis e paredes transparentes do seu lado, na pré-visualização e no painel."

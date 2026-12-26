@@ -1,4 +1,7 @@
 {
+ "1.2.0": [
+  "De standaardweergave toont het weer uit Home Assistant rond je huis: bewegende wolken, regen, sneeuw, mist en bliksem, overdag de zon, ’s nachts de maan en sterren. Je kunt het in de omgeving uitzetten of één weertype vastzetten."
+ ],
  "1.1.0": [
   "Als je het huis draait, worden de muren aan jouw kant doorzichtig in plaats van in de vloer te zakken, en hoge meubels blijven in beeld.",
   "Onder de getoonde verdieping zijn ook de lagere open te zien, met kamers, meubels en doorzichtige muren aan jouw kant, in het voorbeeld en op het dashboard."

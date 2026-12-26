@@ -1,4 +1,7 @@
 {
+ "1.2.0": [
+  "Standardvisningen viser vejret fra Home Assistant omkring huset: drivende skyer, regn, sne, tåge og lyn, solen om dagen, månen og stjernerne om natten. Du kan slå det fra eller holde ét vejr fast under omgivelser."
+ ],
  "1.1.0": [
   "Når du drejer huset, bliver væggene på din side gennemsigtige i stedet for at forsvinde ned i gulvet, og høje møbler bliver stående.",
   "Under den viste etage er de nederste også åbne, med rum, møbler og gennemsigtige vægge på din side, i forhåndsvisningen og på dashboardet."

@@ -62,6 +62,10 @@ export function bindIsland(ed: LookEditor, editor?: Editor, cardId?: () => strin
   // A viewer trying the day/night shortcut on an automatic island changes only this view.
   let quickMode: DayNightMode = 'auto';
   const settings = () => dashboardOf(ed.plan, dashboard()) ?? ed.plan;
+  const conditionNow = (): string | undefined => {
+    const {islandWeather, islandCondition} = settings();
+    return islandWeather === false ? undefined : (islandCondition ?? ed.ha.currentCondition?.());
+  };
   let active = false;
   let interior = false;
   const island: NonNullable<Editor['island']> = {
@@ -87,6 +91,7 @@ export function bindIsland(ed: LookEditor, editor?: Editor, cardId?: () => strin
       const home = island.enabled && assistantSunLocation(ed);
       return home ? nextSunTimes(now, home) : null;
     },
+    condition: conditionNow,
     syncTime() {
       const clock = editor && !editor.look() && editor.mode.id === 'outside' ? controls?.clock : undefined;
       const realTime = Date.now();
@@ -100,8 +105,7 @@ export function bindIsland(ed: LookEditor, editor?: Editor, cardId?: () => strin
       const mode = typeof choice === 'string' ? choice : quickMode;
       const schedule = owner.islandHolidays;
       const fixedWeather = owner.islandWeather !== false && owner.islandCondition !== undefined;
-      const condition =
-        owner.islandWeather === false ? undefined : (owner.islandCondition ?? ed.ha.currentCondition?.());
+      const condition = conditionNow();
       const minute = Math.floor(realTime / 60000);
       const surfaceOwner = JSON.stringify([ed.plan.id, dashboard(), owner.islandWeather !== false]);
       const sample = [

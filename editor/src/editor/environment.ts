@@ -105,6 +105,7 @@ export function environmentPanel(ed: Editor, current: (id?: string) => Environme
     () => selected() ?? ed.plan,
     () => apply(true),
   );
+  holidays.root.classList.add('island-only');
   sky.before(holidays.root);
   settingTip(
     find(display, 'summary'),
@@ -191,12 +192,16 @@ export function environmentPanel(ed: Editor, current: (id?: string) => Environme
     for (const button of panel.querySelectorAll<HTMLButtonElement>('[data-environment]')) {
       button.setAttribute('aria-pressed', String(button.dataset.environment === value));
     }
-    details.hidden = value === 'standard';
+    // the plain view has the weather; its time is the home's own, and the decorations are the island's
+    const isPlain = value === 'standard';
+    details.hidden = false;
+    details.classList.toggle('plain', isPlain);
+    sky.hidden = isPlain && !weather.checked;
     weather.checked = (selected() ?? ed.plan).islandWeather !== false;
     holidays.sync();
-    heading.textContent = weather.checked ? t('Time and weather') : t('Time of day');
+    heading.textContent = isPlain ? t('Weather') : weather.checked ? t('Time and weather') : t('Time of day');
     preview.hidden = conditionIcon.hidden = !weather.checked;
-    if (!details.hidden) showWeather();
+    showWeather();
     find(display, 'summary span').textContent = value === 'standard' ? t('Standard view') : t('Sky island');
     syncBoard();
   }

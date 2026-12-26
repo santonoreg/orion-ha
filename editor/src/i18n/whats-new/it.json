@@ -1,4 +1,7 @@
 {
+ "1.2.0": [
+  "La vista standard mostra il meteo di Home Assistant intorno alla casa: nuvole in movimento, pioggia, neve, nebbia e fulmini, il sole di giorno, la luna e le stelle di notte. Si può disattivare o fissare un tempo nell’ambiente."
+ ],
  "1.1.0": [
   "Girando la casa, i muri dal tuo lato diventano trasparenti invece di sparire nel pavimento, e i mobili alti restano visibili.",
   "Sotto il piano mostrato anche quelli inferiori sono aperti, con stanze, mobili e muri trasparenti dal tuo lato, nell’anteprima e sulla dashboard."

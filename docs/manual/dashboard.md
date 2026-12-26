@@ -47,7 +47,12 @@ On **Sky island**, selecting a floor opens the house from above. Selecting a roo
 The house stays on the island throughout. Select **Outside** to see the whole house again. The island's wall
 finishes and trim only affect this view. Switch to **Standard view** to see your original finishes.
 
-Open **Time and weather** to set the sky for the selected dashboard. Time and weather each have their own
+**Standard view** shows the weather too: clouds, rain, snow, fog and lightning move round the home, with the sun by day and
+the moon and stars on a clear night. Nothing falls in the rooms. It follows Home Assistant; under **Weather** you can choose
+one to keep, and **Weather effects** turns it off. Without weather data the background stays plain. In reduced motion the
+weather stands still.
+
+On **Sky island**, open **Time and weather** to set the sky for the selected dashboard. Time and weather each have their own
 **Auto** button. With both on, the sun moves with the time at home and weather follows Home Assistant.
 When weather data is unavailable the island keeps its usual day and night sky.
 

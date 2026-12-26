@@ -54,6 +54,7 @@ import {gardenRoom, GARDEN_WARM} from './garden-lights.ts';
 import {gardenLightIds} from './accessories.ts';
 import {GhostWall} from './ghost-wall.ts';
 import {WallFades} from './wall-fade.ts';
+import {WeatherSky, dryPlaceOf, skyOf, type DryPlace} from './weather-sky.ts';
 import {MaterialOrder, drawInOrder} from './depth-order.ts';
 import {sendTablesOnce} from './sent-tables.ts';
 import {drawByProgram} from './program-order.ts';
@@ -383,6 +384,8 @@ export interface SceneView {
   /** Light only in this room (null: everywhere); with ids, only these lamps, in a darkened scene. */
   setSolo(roomId: string | null | undefined, ids?: string[] | null): void;
   setNight(night: boolean, light?: SkyLight): void;
+  /** The weather round the home, a Home Assistant condition; none: the plain background. Not drawn on the Sky island. */
+  setWeather(condition: string | null | undefined): void;
   lightCount(): number;
   /** How long the last shading map took, ms. */
   aoMs(): number;
@@ -1237,7 +1240,8 @@ export function createView(host: HTMLElement, options: ViewOptions = {}): SceneV
   /** What moves by itself now: the airflow, and the appliances at work (whole: their other parts may flicker or show through). */
   function movingNow(): THREE.Object3D[] {
     const flows = [...airs.values()].map(({group}) => group).filter(group => group.visible);
-    return [...flows, ...running];
+    const sky = weatherSky.group.visible && !reducedMotion() ? [weatherSky.group] : [];
+    return [...sky, ...flows, ...running];
   }
   /** Hides the materials of the shown meshes and sprites that pass the test, for one render; showMaterials brings them back. */
   /** The curtains and blinds shown (furniture that moves open and shut): drawn over the occlusion (drawnLate). */
@@ -1373,6 +1377,16 @@ export function createView(host: HTMLElement, options: ViewOptions = {}): SceneV
   backdrop.renderOrder = -1e3;
   backdrop.raycast = () => {};
   scene.add(backdrop);
+  // the clouds, the stars, the rain and the snow of the plain view, over the backdrop
+  const weatherSky = new WeatherSky();
+  scene.add(weatherSky.group);
+  let belowSpots: DryPlace[] = [];
+  /** Tells the weather where the home stands: nothing falls in it. */
+  function placeWeather(): void {
+    const shown = plan2dNow && dryPlaceOf(plan2dNow.footprint);
+    const top = plan2dNow?.height ?? WALL.height;
+    weatherSky.setHome([...(shown ? [shown] : []), ...belowSpots], ground.position.y, top);
+  }
   const stage = new THREE.Mesh(
     new THREE.PlaneGeometry(2, 2),
     new THREE.ShaderMaterial({
@@ -1520,6 +1534,14 @@ export function createView(host: HTMLElement, options: ViewOptions = {}): SceneV
   function fitLandscape(box: THREE.Box3): void {
     landscapeView = landscape?.fit(box, ground.position.y, floorsApart) ?? null;
   }
+  function showWeather(): void {
+    weatherSky.group.visible = weatherSky.isShown && !landscape && !inside.drawn;
+  }
+  function setWeather(condition: string | null | undefined): void {
+    if (!weatherSky.setWeather(skyOf(condition))) return;
+    showWeather();
+    redraw();
+  }
   function setLandscape(layer: Landscape | null, interior = false): void {
     // Entering a floor changes the camera destination, not the scenery or its clock.
     landscapeInterior = interior;
@@ -1559,6 +1581,7 @@ export function createView(host: HTMLElement, options: ViewOptions = {}): SceneV
     const eyeLevel = inside.drawn;
     const effects = landscape?.effects;
     backdrop.visible = !landscape && !eyeLevel;
+    showWeather();
     stage.visible = ground.visible = !landscape;
     stage.material.uniforms.fade.value = 1;
     if (effects) effects.visible = !eyeLevel;
@@ -2059,6 +2082,10 @@ export function createView(host: HTMLElement, options: ViewOptions = {}): SceneV
       camera.position.y += dy;
     }
     ground.position.y = GROUND_Y + lowest;
+    belowSpots = list
+      .map(storey => dryPlaceOf(storey.walls.footprint, storey.whole?.apart?.dx))
+      .filter(place => place !== null);
+    placeWeather();
     stage.position.y = STAGE_Y + lowest;
     applyBelowGlow();
   }
@@ -2278,6 +2305,7 @@ export function createView(host: HTMLElement, options: ViewOptions = {}): SceneV
     floors = new Map();
     occluders = [];
     plan2dNow = plan2d;
+    placeWeather();
     floorChanged('walls', String(++wallsBuilt));
     // new walls: the open doors' labels find their wall faces again at the next setContacts
     for (const o of opens.values()) dropContact(o);
@@ -4120,6 +4148,7 @@ export function createView(host: HTMLElement, options: ViewOptions = {}): SceneV
   );
   let dark = false;
   function bg() {
+    weatherSky.setLight(night, dark);
     const a = BG[night ? 'night' : dark ? 'dark' : 'light'];
     const b = BG.focus;
     const t = 1 - amb;
@@ -5807,6 +5836,7 @@ export function createView(host: HTMLElement, options: ViewOptions = {}): SceneV
     motion?.removeEventListener('change', onMotion);
     renderer.domElement.removeEventListener('webglcontextrestored', restored);
     movingLayer.dispose();
+    weatherSky.dispose();
     highlight.dispose();
     releaseLowerModels();
     for (const object of objs.values()) removeItem(object);
@@ -6219,6 +6249,7 @@ export function createView(host: HTMLElement, options: ViewOptions = {}): SceneV
   }
   // The shaders of the walls on their way are made ready once the view has been quiet for a moment.
   const FADES_READY_AFTER_MS = 150;
+  const bufferSize = new THREE.Vector2();
   let lastFastAt = 0;
   function readyFades(now: number, fast: boolean): void {
     if (fast || dirty > 1) lastFastAt = now;
@@ -6244,7 +6275,10 @@ export function createView(host: HTMLElement, options: ViewOptions = {}): SceneV
     const camChanged = camMoved();
     const fading = fades.step((now - lastLoopAt) / 1000);
     const animateIsland = !!scenery && !reducedMotion();
-    const ambient = animateIsland ? sceneryClock.ready(timestamp) : tickDevices() && now - drawnAt >= 41;
+    const weatherMoves = weatherSky.group.visible && !reducedMotion() && weatherSky.isDue(now, drawnAt);
+    const ambient = animateIsland
+      ? sceneryClock.ready(timestamp)
+      : (tickDevices() && now - drawnAt >= 41) || weatherMoves;
     const covering = stepCovers();
     // every floor's doors and windows take their step
     const below = [...belowOpenings.values()];
@@ -6289,6 +6323,17 @@ export function createView(host: HTMLElement, options: ViewOptions = {}): SceneV
     dirty--;
     drawnAt = now;
     if (animateIsland) tickDevices();
+    if (weatherSky.group.visible) {
+      const height = host.clientHeight || 1;
+      weatherSky.setCovered(coveredParts(host.clientWidth || 1, height).bottom / height);
+      weatherSky.step(
+        now,
+        renderer.getDrawingBufferSize(bufferSize),
+        renderer.getPixelRatio(),
+        reducedMotion(),
+      );
+      showWeather();
+    }
     // A floating projection, and what moves by itself, leave all facade and furniture cutaways unchanged.
     if (!unchanged || resized || roofChanged) syncVisibility();
     renderer.shadowMap.needsUpdate = shadows.takeUpdate();
@@ -6667,6 +6712,7 @@ export function createView(host: HTMLElement, options: ViewOptions = {}): SceneV
     shine,
     setSolo,
     setNight,
+    setWeather,
     lightCount: () => devs.reduce((s, d) => s + d.lights.length, 0),
     aoMs: () => aoMs,
     setPicture,

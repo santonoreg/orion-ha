@@ -1,4 +1,7 @@
 {
+ "1.2.0": [
+  "Die Standardansicht zeigt das Wetter aus Home Assistant rund ums Haus: ziehende Wolken, Regen, Schnee, Nebel und Blitze, am Tag die Sonne, nachts Mond und Sterne. In der Umgebung lässt es sich abschalten oder festlegen."
+ ],
  "1.1.0": [
   "Beim Drehen des Hauses werden die Wände auf deiner Seite jetzt durchsichtig, statt im Boden zu verschwinden, und hohe Möbel bleiben sichtbar.",
   "Unter dem gezeigten Stockwerk sind auch die unteren offen zu sehen, mit Räumen, Möbeln und durchsichtigen Wänden auf deiner Seite, in der Vorschau und auf dem Dashboard."

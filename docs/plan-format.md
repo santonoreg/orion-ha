@@ -192,7 +192,7 @@ Additions within version 1, no step needed (an older plan reads as it did):
   `islandTime` to `day`, `night` or an integer minute on the home's current date (0–1440, including the next
   midnight). Without it the island follows the sun. Optional `islandCondition` is `sunny`, `cloudy`, `rainy`,
   `snowy` or `fog`. Without it the island uses live weather. `islandWeather: false` hides both live and fixed
-  weather. Neither field changes the forecast. Older readers ignore the two settings.
+  weather. Neither field changes the forecast. The standard view shows the same weather (since 1.2.0). Older readers ignore the two settings.
 - **New Year mode (2026-12-20).** Optional `islandHolidays` on the plan or a named dashboard stores
   `enabled` (boolean), `from` and `to` (valid `MM-DD` dates, including `02-29`). Both endpoints count.
   The range repeats annually in the home's time zone, crossing January 1 when the start is later than the end.

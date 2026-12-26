@@ -1,4 +1,7 @@
 {
+ "1.2.0": [
+  "La vista estándar muestra el tiempo de Home Assistant alrededor de la casa: nubes en movimiento, lluvia, nieve, niebla y relámpagos, el sol de día, la luna y las estrellas de noche. Puede desactivarlo o fijar un tiempo en el entorno."
+ ],
  "1.1.0": [
   "Al girar la casa, las paredes de tu lado se vuelven transparentes en lugar de hundirse en el suelo, y los muebles altos siguen a la vista.",
   "Bajo la planta mostrada, las inferiores también se ven abiertas, con sus habitaciones, sus muebles y paredes transparentes de tu lado, en la vista previa y en el panel."
