@@ -166,12 +166,6 @@ export function roomReadings(
  */
 export type WholeHomeLayout = 'stacked' | 'apart';
 
-/**
- * How the floors under the one shown are drawn: as the whole home stands, or `open`, under a floor shown by itself: as built,
- * each with its rooms, as `stacked` has them.
- */
-export type FloorsUnder = WholeHomeLayout | 'open';
-
 /** How far apart the floors stand side by side (WholeHomeLayout `apart`), metres. */
 export const WHOLE_HOME_GAP_METRES = 2.5;
 /** How far before the home's front the floors' names lie on the ground (side by side), metres. */
@@ -183,7 +177,7 @@ const WHOLE_HOME_LABEL_METRES = 1.2;
 // under the top one drawn whole, its rooms' floors, walls and furniture. Stacked, each floor also gets the mass of the
 // building under what the floors over it reach past it (overhang.ts), down to the lowest; drawn as a block, its rooms open
 // to the sky come with their floors, railings and furniture, and no ceiling over them.
-export function lowerStoreys(plan: Plan, whole: FloorsUnder | null = null): LowerStorey[] {
+export function lowerStoreys(plan: Plan, whole: WholeHomeLayout | null = null): LowerStorey[] {
   const shown = shownStorey(plan);
   const lower = storeysOf(plan).filter(storey => storey.level < shown.level);
   const list: LowerStorey[] = [];
@@ -220,7 +214,7 @@ export function lowerStoreys(plan: Plan, whole: FloorsUnder | null = null): Lowe
     if (!walls) continue;
     const stairs = storey.furniture.filter(isStairs).map(item => withRoomUnder(storey, item));
     const filler = apart ? [] : overhang(over, walls.g.footprint);
-    const wing = whole && whole !== 'open' ? [] : notUnder(walls.g.footprint, over);
+    const wing = whole ? [] : notUnder(walls.g.footprint, over);
     if (!apart) over = joined(roofedFootprint(walls.g, rooms), filler);
     const open = whole ? [] : rooms.filter(openToSky);
     list.push({
@@ -244,7 +238,6 @@ export function lowerStoreys(plan: Plan, whole: FloorsUnder | null = null): Lowe
         ? {
             whole: {
               id: facts.id,
-              ...(whole === 'open' ? {isUnderOneFloor: true} : {}),
               rooms,
               items: planFurniture(storey, {open: new Map()}).filter(item => !isStairs(item)),
               doorLooks: walls.looks,
@@ -317,7 +310,7 @@ export function openingsBelow(plan: Plan, ha: Parameters<typeof liveScene>[1]): 
 }
 
 /** What lowerStoreys reads: the 3D view builds the floors under the one shown again only when it changes. */
-export function lowerStoreysKey(plan: Plan, whole: FloorsUnder | null = null): string {
+export function lowerStoreysKey(plan: Plan, whole: WholeHomeLayout | null = null): string {
   const shown = shownStorey(plan);
   const lower = (plan.storeys ?? []).filter(storey => storey.level < shown.level);
   return JSON.stringify([

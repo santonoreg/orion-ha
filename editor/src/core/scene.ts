@@ -349,7 +349,8 @@ export interface SceneView {
    * The floors under the one shown, of a home of several (D-145): each a closed block of its outer walls, windows and slab,
    * at its height under it; none: a home of one floor. Before set: the next walls fit the whole house.
    */
-  setBelow(list: LowerStorey[]): void;
+  /** `isAlone`: the floor shown is seen by itself from above; the ones under it are there at eye level, down the stairs. */
+  setBelow(list: LowerStorey[], isAlone?: boolean): void;
   /**
    * The rooms of the floors drawn whole under the one shown whose lamps are on (`floor|room`): at night their floors glow
    * warm, as a lit room does (their lamps are not drawn: the light the 3D view has is the floor shown's).
@@ -477,8 +478,6 @@ export interface LowerStorey {
    */
   whole?: {
     id: string;
-    /** Open under a floor shown by itself (FloorsUnder `open`), not in a view of the whole home. */
-    isUnderOneFloor?: boolean;
     rooms: Room[];
     items: Item3d[];
     /** How each of `openings` looks as a door, as `set` takes it for the floor shown. */
@@ -1581,6 +1580,7 @@ export function createView(host: HTMLElement, options: ViewOptions = {}): SceneV
     const eyeLevel = inside.drawn;
     const effects = landscape?.effects;
     backdrop.visible = !landscape && !eyeLevel;
+    settleFloors();
     showWeather();
     stage.visible = ground.visible = !landscape;
     stage.material.uniforms.fade.value = 1;
@@ -1813,11 +1813,10 @@ export function createView(host: HTMLElement, options: ViewOptions = {}): SceneV
   const BELOW_IN_FIT = 1.5;
   const modelBox = (shown: THREE.Group): THREE.Box3 => {
     const box = new THREE.Box3().setFromObject(shown);
-    if (below.children.length) {
+    if (below.children.length && below.visible) {
       box.union(new THREE.Box3().setFromObject(below));
       // the whole home seen at once fits every floor, and so does the home seen from outside: its ground floor was cut off
-      if (!wholeBelow && !openBelow && !outsideView)
-        box.min.y = Math.max(box.min.y, -STOREY_SLAB - BELOW_IN_FIT);
+      if (!wholeBelow && !outsideView) box.min.y = Math.max(box.min.y, -STOREY_SLAB - BELOW_IN_FIT);
     }
     // the home seen from outside fits its roof too, lifted or not: its ridge went past the view's edge
     if (homeRoof && outsideView) box.union(new THREE.Box3().setFromObject(homeRoof));
@@ -1844,14 +1843,33 @@ export function createView(host: HTMLElement, options: ViewOptions = {}): SceneV
   // The whole home seen at once (LowerStorey.whole): the floors under the one shown open, their facades on
   // the camera's side see-through as the floor shown's are (the loop below), and the view fitting all of them.
   let belowSides: Omit<FacadeGroup, 'id'>[] = [];
-  /** The ceilings over one-storey wings of the floors drawn open: there at eye level alone. */
-  let wingLids: THREE.Mesh[] = [];
   /** The ceilings over one-storey wings of the floors drawn as blocks, each with its underside's height. */
   let wingCeilings: {mesh: THREE.Mesh; bottom: number}[] = [];
   let belowItems: THREE.Object3D[] = [];
   let wholeBelow = false;
-  /** The floors under the one shown are open as built, under a floor that is seen by itself: its own saved view holds. */
-  let openBelow = false;
+  /** The floor shown is seen by itself (setBelow). */
+  let isFloorAlone = false;
+  /** How far down the lowest floor under the one shown stands, metres. */
+  let lowestFloor = 0;
+  let floorsUnder: LowerStorey[] = [];
+  /** What closes the stairwells of a floor seen by itself, at the bottom of its slab: the steps down go out of sight there. */
+  let wellLids: THREE.Object3D[] = [];
+  /** The top of that lid: its slab is this much thinner than the floor's, metres. */
+  const WELL_LID_TOP = -STOREY_SLAB + 0.02;
+  const wellLidMat = new THREE.MeshStandardMaterial({color: 0x23262c, roughness: 0.95});
+  /** Shows the floors under the one shown, or the one shown on the ground by itself. */
+  function settleFloors(): void {
+    const isAlone = isFloorAlone && !inside.drawn && !landscape;
+    below.visible = !isAlone;
+    for (const lid of wellLids) lid.visible = isAlone;
+    const down = isAlone ? 0 : lowestFloor;
+    ground.position.y = GROUND_Y + down;
+    stage.position.y = STAGE_Y + down;
+    belowSpots = (isAlone ? [] : floorsUnder)
+      .map(storey => dryPlaceOf(storey.walls.footprint, storey.whole?.apart?.dx))
+      .filter(place => place !== null);
+    placeWeather();
+  }
   // the floors of those floors' rooms (`floor|room`), and which of them are lit (setBelowLit)
   const belowFloors = new Map<string, THREE.MeshStandardMaterial>();
   let belowLit = new Set<string>();
@@ -1945,7 +1963,7 @@ export function createView(host: HTMLElement, options: ViewOptions = {}): SceneV
     }
     lowerModels.length = 0;
   }
-  function setBelow(list: LowerStorey[]): void {
+  function setBelow(list: LowerStorey[], isAlone = false): void {
     releaseLowerModels();
     below.traverse(o => {
       if (isMesh(o)) {
@@ -1966,12 +1984,10 @@ export function createView(host: HTMLElement, options: ViewOptions = {}): SceneV
     stairsBelow = null;
     floorVersion++;
     belowSides = [];
-    wingLids = [];
     wingCeilings = [];
     belowItems = [];
     belowFloors.clear();
-    wholeBelow = list.some(storey => storey.whole && !storey.whole.isUnderOneFloor);
-    openBelow = list.some(storey => storey.whole?.isUnderOneFloor);
+    wholeBelow = list.some(storey => storey.whole);
     floorsApart = list.some(storey => storey.whole?.apart);
     let lowest = 0;
     for (const storey of list) {
@@ -2081,12 +2097,10 @@ export function createView(host: HTMLElement, options: ViewOptions = {}): SceneV
       controls.target.y += dy;
       camera.position.y += dy;
     }
-    ground.position.y = GROUND_Y + lowest;
-    belowSpots = list
-      .map(storey => dryPlaceOf(storey.walls.footprint, storey.whole?.apart?.dx))
-      .filter(place => place !== null);
-    placeWeather();
-    stage.position.y = STAGE_Y + lowest;
+    isFloorAlone = isAlone;
+    lowestFloor = lowest;
+    floorsUnder = list;
+    settleFloors();
     applyBelowGlow();
   }
   /** The outline a room's floor is laid along: its own, or of all the rooms open to it with the same floor (D-151). */
@@ -2192,11 +2206,6 @@ export function createView(host: HTMLElement, options: ViewOptions = {}): SceneV
       const ghost = new GhostWall([{geometry, isTop: false}], out, belowWallMat, capMat);
       group.add(ghost.group);
       belowSides.push({grp, out, ghost});
-    }
-    // a one-storey wing is open from above; from a window of the floor over it its ceiling is there
-    if (storey.wing) {
-      const ceiling = add(prism(storey.wing, walls.height, walls.height + STOREY_SLAB), slabMat);
-      if (ceiling) wingLids.push(ceiling);
     }
     const facades = new Map<FacadeSideId, THREE.Group>();
     for (const s of walls.sides) {
@@ -2354,6 +2363,12 @@ export function createView(host: HTMLElement, options: ViewOptions = {}): SceneV
     }
     glowFloors();
     add(prism(cutWells(plan2d.footprint, wellsUp), -STOREY_SLAB, 0), [slabMat, slabMat], model);
+    wellLids = [];
+    for (const well of wellsUp) {
+      const lid = add(prism([[closed(well)]], -STOREY_SLAB, WELL_LID_TOP), wellLidMat, model);
+      if (lid) wellLids.push(lid);
+    }
+    for (const lid of wellLids) lid.visible = !below.visible;
     // the walls under a staircase go up to its underside, not through its steps
     for (const b of underStairs(plan2d.interior, plan2d.stairs ?? [])) {
       const m = add(prism(b.mp, b.bottom, b.top), [b.last ? capMat : wallMat, wallMat], model);
@@ -2613,6 +2628,7 @@ export function createView(host: HTMLElement, options: ViewOptions = {}): SceneV
       o.rotation.y = THREE.MathUtils.degToRad(it.rot || 0);
       o.userData.tall = !it.facade && zOf(it) + it.h > 1.5 && !byId(it.model)?.free;
     }
+    o.userData.goesDown = !it.geo && zOf(it) + it.h <= 0;
   }
   // Curtains and blinds move as their motor does (D-122): what is drawn travels toward the position HA (or the demo) reports at the
   // pace of its kind (COVER_TRAVEL_MS), speeding up and slowing down over COVER_RAMP_MS. HA reports a moving cover's position only now
@@ -6036,6 +6052,10 @@ export function createView(host: HTMLElement, options: ViewOptions = {}): SceneV
         const {lampTwin} = item.userData;
         if (lampTwin !== undefined) showForView(item, !(eyeLevel && lampTwin));
       }
+    // with no floor under it, what goes down through the slab (steps to the floor below) would hang under the home
+    const isOnGround =
+      !below.visible || !below.children.length || floorsUnder.some(storey => storey.whole?.apart);
+    for (const item of furn.children) if (item.userData.goesDown) showForView(item, !isOnGround);
     if (climateDetails.size || liveThings.size) {
       camera.updateMatrixWorld();
       viewProjection.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse);
@@ -6048,7 +6068,6 @@ export function createView(host: HTMLElement, options: ViewOptions = {}): SceneV
     }
     for (const s of belowSides)
       s.ghost.show(1 - fades.show(s.grp, whole || s.out.dot(along) > -0.25, {instant}));
-    for (const lid of wingLids) showForView(lid, eyeLevel);
     thinWingCeilings();
     // an open door's label hides with its facade
     for (const o of opens.values())

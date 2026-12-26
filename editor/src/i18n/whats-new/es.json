@@ -1,4 +1,7 @@
 {
+ "1.3.0": [
+  "El selector de plantas muestra cada planta sola, sin nada debajo. La nueva opción «Todos» muestra todas apiladas como están construidas, y «Uno al lado del otro» las pone una junto a otra."
+ ],
  "1.2.0": [
   "La vista estándar muestra el tiempo de Home Assistant alrededor de la casa: nubes en movimiento, lluvia, nieve, niebla y relámpagos, el sol de día, la luna y las estrellas de noche. Puede desactivarlo o fijar un tiempo en el entorno."
  ],

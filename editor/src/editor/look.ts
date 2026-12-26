@@ -28,6 +28,7 @@ import {
   storeysOf,
   withStoreyShown,
 } from '../core/storeys.ts';
+import type {WholeHomeLayout} from '../core/plan-scene.ts';
 import {switchWithFeedback} from './view-switch.ts';
 import CARD_CSS from '../look/card.css';
 import {
@@ -480,8 +481,8 @@ const OWN = `:host{position:absolute;inset:0;z-index:5;display:block;pointer-eve
 .fav-panel .tile.unavailable,.room-fav .tile.unavailable{opacity:.55}`; // there may be several robots — each gets its own row
 // statistics room colors — the 3d_floor card palette (--room-*, checked for color blindness) in plan room order, plus four
 // The whole home under the floor switch: its floors side by side (plan-scene.ts WholeHomeLayout `apart`), two slabs beside
-// each other. The whole home stacked looked the same as its top floor from above (the owner, 2026-12-12: "two identical
-// buttons"), so the switch offers the floors and this alone.
+// each other. The whole home stacked has a tab of its own beside the floors' ("All"): a floor's own tab shows that floor
+// alone, nothing under it, so the two do not look the same.
 const SIDE_BY_SIDE_SVG =
   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="7" width="8" height="10" rx="1.5"/><rect x="13.5" y="7" width="8" height="10" rx="1.5"/></svg>';
 
@@ -3222,6 +3223,11 @@ export function createLook(ed: LookEditor, host0: HTMLElement): LookPanel {
     if (ed.wholeHome?.()) ed.setWholeHome?.(false, floor);
     else if (floor !== shownStorey(ed.plan).id) ed.showStorey?.(floor);
   }
+  function showAllFloors(layout: WholeHomeLayout) {
+    ed.setOutsideLook?.(false);
+    ed.setWholeLayout?.(layout);
+    ed.setWholeHome?.(true);
+  }
   function showOutside() {
     if (hasStoreys(ed.plan)) {
       if (!ed.island?.enabled) ed.setWholeLayout?.('stacked');
@@ -3265,12 +3271,19 @@ export function createLook(ed: LookEditor, host0: HTMLElement): LookPanel {
     const outsideTab = outsideOffered()
       ? `<button class="floor-tab${outside ? ' on' : ''}" role="tab" aria-selected="${outside}" data-action="outside">${floorGlyph(storeys.length, 'outside', belowGround, 18)}<span>${escape(t('Outside'))}</span></button>`
       : '';
-    const switchTabs = column ? outsideTab + floors : floors + outsideTab;
+    // every floor at once, as built: over the floors in the column, after them in the row
+    const all = whole && ed.wholeLayout?.() === 'stacked';
+    const allTab =
+      ed.setWholeLayout && several
+        ? `<button class="floor-tab${all ? ' on' : ''}" role="tab" aria-selected="${all}" data-action="all-floors" title="${escape(t('Whole home'))}">${floorGlyph(storeys.length, 'all', belowGround, 18)}<span>${escape(t('All'))}</span></button>`
+        : '';
+    const switchTabs = column ? outsideTab + allTab + floors : floors + allTab + outsideTab;
     // the whole home's floors side by side, on and off: off, the floor shown before it again
+    const apart = whole && !all;
     const sideBySide = escape(t('All floors side by side'));
     const layouts =
       ed.setWholeLayout && several
-        ? `<button class="layout-tab${whole ? ' on' : ''}" aria-pressed="${whole}" data-action="whole-layout" title="${sideBySide}" aria-label="${sideBySide}">${SIDE_BY_SIDE_SVG}<span>${escape(t('Side by side'))}</span></button>`
+        ? `<button class="layout-tab${apart ? ' on' : ''}" aria-pressed="${apart}" data-action="whole-layout" title="${sideBySide}" aria-label="${sideBySide}">${SIDE_BY_SIDE_SVG}<span>${escape(t('Side by side'))}</span></button>`
         : '';
     return (
       `<div class="floor-switch" role="tablist" aria-label="${escape(t('Floors'))}">${switchTabs}</div>` +
@@ -4441,13 +4454,13 @@ export function createLook(ed: LookEditor, host0: HTMLElement): LookPanel {
       } else if (floor && nav.current.level === 'room') goHome();
     } else if (a === 'whole-layout') {
       switchView(b, () => {
-        if (ed.wholeHome?.() && !ed.outsideLook?.()) ed.setWholeHome?.(false);
-        else {
-          ed.setOutsideLook?.(false);
-          ed.setWholeLayout?.('apart');
-          ed.setWholeHome?.(true);
-        }
+        const isApart = ed.wholeHome?.() && !ed.outsideLook?.() && ed.wholeLayout?.() === 'apart';
+        if (isApart) ed.setWholeHome?.(false);
+        else showAllFloors('apart');
       });
+    } else if (a === 'all-floors') {
+      const isShown = ed.wholeHome?.() && !ed.outsideLook?.() && ed.wholeLayout?.() === 'stacked';
+      if (!isShown) switchView(b, () => showAllFloors('stacked'));
     } else if (a === 'outside') {
       if (!ed.outsideLook?.()) switchView(b, showOutside);
     } else if (a === 'night') {

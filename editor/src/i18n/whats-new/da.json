@@ -1,4 +1,7 @@
 {
+ "1.3.0": [
+  "Etagevælgeren viser hver etage for sig, uden noget under. Den nye »Alle« viser alle etager oven på hinanden som bygget, og »Side om side« stiller dem ved siden af hinanden."
+ ],
  "1.2.0": [
   "Standardvisningen viser vejret fra Home Assistant omkring huset: drivende skyer, regn, sne, tåge og lyn, solen om dagen, månen og stjernerne om natten. Du kan slå det fra eller holde ét vejr fast under omgivelser."
  ],

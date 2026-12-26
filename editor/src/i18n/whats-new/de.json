@@ -1,4 +1,7 @@
 {
+ "1.3.0": [
+  "Die Etagenauswahl zeigt jede Etage für sich, ohne die darunter. Neu: „Alle“ zeigt alle Etagen übereinander wie gebaut, „Nebeneinander“ legt sie nebeneinander."
+ ],
  "1.2.0": [
   "Die Standardansicht zeigt das Wetter aus Home Assistant rund ums Haus: ziehende Wolken, Regen, Schnee, Nebel und Blitze, am Tag die Sonne, nachts Mond und Sterne. In der Umgebung lässt es sich abschalten oder festlegen."
  ],

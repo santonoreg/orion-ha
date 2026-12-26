@@ -410,8 +410,8 @@ export async function createCard(card: CardHost, hass0: Hass, config0: CardConfi
     // another floor is seen whole, from its own fit
     refreshView();
   };
-  // The whole home at once, its floors side by side (look.ts "Side by side"), as in the editor's Preview (the walks of 12.12:
-  // the card had no such choice). On: the top floor shown, every floor under it laid beside it; off: the floor shown before.
+  // The whole home at once, stacked or its floors side by side (look.ts "All", "Side by side"), as in the editor's Preview (the walks of 12.12:
+  // the card had no such choice). On: the top floor shown, every floor under it below or beside it; off: the floor shown before.
   // Given these, the panel shows one floor switch, as Preview does (look.ts: the corner's buttons were a second one).
   let wholeHome = false;
   let wholeFrom: string | null = null;
@@ -524,13 +524,14 @@ export async function createCard(card: CardHost, hass0: Hass, config0: CardConfi
       view.setLights(placed, plan.rooms, ceiling, ed.island?.active ? plan.storeys : undefined);
     }
     // the floors under the one shown (D-145), before its walls: they fit the whole house
-    const whole = ed.wholeHome?.() ? (ed.island?.active && outsideLook ? 'stacked' : wholeLayout) : 'open';
+    const whole = ed.wholeHome?.() ? (ed.island?.active && outsideLook ? 'stacked' : wholeLayout) : null;
     const bk = lowerStoreysKey(plan, whole);
     if (bk !== keys.below) {
       keys.below = bk;
       keys.belowLit = '';
       keys.belowOpenings = '';
-      view.setBelow(lowerStoreys(plan, whole));
+      // a floor picked is seen by itself
+      view.setBelow(lowerStoreys(plan, whole), !whole);
       keys.walls = '';
     }
     liveBelow();

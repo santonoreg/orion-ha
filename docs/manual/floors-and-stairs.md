@@ -3,7 +3,7 @@
 A home can have up to six floors, a basement among them. Each floor has its own rooms, doors and windows, furniture,
 lights, devices, sensors and plan photo, its own wall thicknesses and ceiling height, and its own place in the guided
 setup. You edit one floor at a time; the floor below shows faintly under it. A staircase joins a floor to the one over
-it. In 3D and on the dashboard a floor switch shows each floor, or all floors side by side.
+it. In 3D and on the dashboard a floor switch shows each floor by itself, the whole home, or all floors side by side.
 
 <!-- picture: Plan of an upper floor, the floor stack at the right, the floor below dashed under it, a stairwell crossed -->
 
@@ -159,19 +159,18 @@ with their windows (in **Environment**, whole, with their rooms); terraces and o
 and railings. A staircase rises through an opening in the floor over it.
 
 As you turn the home, the exterior walls on your side turn see-through, and are solid again once they are behind the rooms.
-In **Preview** and on the dashboard, the floors under the one shown are open too, with their rooms and furniture, and their
-walls on your side turn see-through with it.
-
 In **Preview** and on the dashboard (the Orion Home 3D panel and the card), the floor switch has:
 
-- a tab for each floor, with the home drawn small and its floor filled in. A floor where a light is on carries a dot
+- a tab for each floor, with the home drawn small and its floor filled in. It shows that floor by itself, nothing under
+  it (**Step inside** still leads down the stairs; on a sky island the floors under it stay). A floor where a light is on carries a dot
   (its tooltip ends in **Lights on**);
+- **All**: every floor stacked as built, with its rooms and furniture, the walls on your side see-through on each;
 - **Side by side** (**All floors side by side**): every floor on the ground, 2.5 m apart, each open from above with its
   name on the ground in front of it. Tap it again to go back to one floor;
 - **Outside** shows the home with its [roof](roof.md) or on its [sky island](dashboard.md).
 
-The overview's heading is the floor's name, or **Whole home** while the floors are side by side; its rooms are that
-floor's, or every floor's. A room opened from side by side opens on its own floor. On a wide screen the switch is a
+The overview's heading is the floor's name, or **Whole home** in **All** and **Side by side**; its rooms are that
+floor's, or every floor's. A room opened from there opens on its own floor. On a wide screen the switch is a
 column at the right edge of the 3D, the top floor on top; on a phone or a small card, a row in the panel under the
 heading, from the ground floor up.
 

@@ -1,4 +1,7 @@
 {
+ "1.3.0": [
+  "Le sélecteur d’étages montre chaque étage seul, sans rien dessous. Le nouveau « Tout » montre tous les étages superposés comme ils sont construits, et « Côte à côte » les place l’un à côté de l’autre."
+ ],
  "1.2.0": [
   "La vue standard montre la météo de Home Assistant autour de la maison : nuages en mouvement, pluie, neige, brouillard et éclairs, le soleil le jour, la lune et les étoiles la nuit. Vous pouvez la désactiver ou fixer un temps dans l’environnement."
  ],

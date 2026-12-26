@@ -1,4 +1,7 @@
 {
+ "1.3.0": [
+  "Przełącznik pięter pokazuje każde piętro osobno, bez niczego pod spodem. Nowe „Wszystkie” pokazuje wszystkie piętra jedno nad drugim, jak w budynku, a „Obok siebie” ustawia je obok siebie."
+ ],
  "1.2.0": [
   "Widok standardowy pokazuje wokół domu pogodę z Home Assistant: płynące chmury, deszcz, śnieg, mgłę i błyskawice, w dzień słońce, w nocy księżyc i gwiazdy. W otoczeniu można ją wyłączyć lub ustawić na stałe."
  ],

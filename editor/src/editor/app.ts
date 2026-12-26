@@ -104,7 +104,6 @@ import {
   planFurniture,
   planSpots,
   roomReadings,
-  type FloorsUnder,
   type WholeHomeLayout,
 } from '../core/plan-scene.ts';
 import {createPath, fitProgressLine} from './wizard-path.ts';
@@ -1118,12 +1117,14 @@ export function createApp({haLights, ha, photos, picture}: AppOptions): Editor {
       // the floors under the one shown (D-145), before its walls: they fit the whole house
       {
         const whole = floorsBelowShown();
-        const bk = lowerStoreysKey(plan, whole);
+        // a floor picked in Preview is seen by itself, as on the dashboard; while the home is drawn, over the ones under it
+        const isAlone = look && !whole;
+        const bk = lowerStoreysKey(plan, whole) + isAlone;
         if (bk !== keys.below) {
           keys.below = bk;
           keys.belowLit = '';
           keys.belowOpenings = '';
-          ed.view.setBelow(lowerStoreys(plan, whole));
+          ed.view.setBelow(lowerStoreys(plan, whole), isAlone);
           if (keys.walls !== 'empty') keys.walls = '';
         }
         // the whole home: which rooms of the floors under the top one have a lamp on (HA's state, else the plan's)
@@ -1802,10 +1803,9 @@ export function createApp({haLights, ha, photos, picture}: AppOptions): Editor {
   // behind them; closed blocks with dark panes under a real top floor looked like two houses (the owner's screenshot, 2026-12-24).
   const environmentOutside = (): boolean =>
     !look && ed.mode.id === 'outside' && ed.view.outsideViewOn() && hasStoreys(ed.plan);
-  const floorsBelowShown = (): FloorsUnder | null => {
+  const floorsBelowShown = (): WholeHomeLayout | null => {
     if (environmentOutside()) return 'stacked';
-    // a floor by itself: open to the one under it in Preview, as on the dashboard; while it is drawn, quiet blocks
-    if (!wholeShown()) return look ? 'open' : null;
+    if (!wholeShown()) return null;
     return ed.island?.active && outsideLook ? 'stacked' : wholeLayout;
   };
   // stacked or side by side, as the viewer last chose, in this browser (a stack until then)

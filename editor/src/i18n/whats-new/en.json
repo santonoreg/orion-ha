@@ -1,4 +1,7 @@
 {
+ "1.3.0": [
+  "The floor switch shows each floor by itself, with nothing under it. The new All shows every floor stacked as built, and Side by side lays them next to each other."
+ ],
  "1.2.0": [
   "The standard view shows the weather of Home Assistant round your home: moving clouds, rain, snow, fog and lightning, the sun by day, the moon and stars at night. Turn it off, or keep one weather, in Environment."
  ],
