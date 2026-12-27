@@ -1,4 +1,7 @@
 {
+ "1.4.1": [
+  "Die Leiste mit Ansichtsknöpfen, Etagen und Räumen steht jetzt unten im 3D-Bild und verdeckt Mond und Sonne nicht mehr. Kamera und Konnektivität nutzen im Panel die volle Breite."
+ ],
  "1.4.0": [
   "Auf breiten Bildschirmen stehen die Ansichtsknöpfe, die Etagen und die Räume in einer Leiste über dem 3D-Bild. Das Panel ist schmaler und wiederholt die Räume nicht mehr: mehr Platz für das Zuhause.",
   "Die gewählte Etage ist auch bei Designs mit Farbverlauf auf den Karten lesbar."

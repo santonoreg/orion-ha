@@ -1,4 +1,7 @@
 {
+ "1.4.1": [
+  "The bar with the view's buttons, floors and rooms is now at the bottom of the 3D, clear of the moon and the sun. In the panel, the camera and Connectivity take the full width."
+ ],
  "1.4.0": [
   "On a wide screen the view's buttons, the floors and the rooms are in one bar over the 3D, and the panel is narrower and no longer repeats the rooms: the home gets more room.",
   "The selected floor is readable with themes that give cards a gradient."

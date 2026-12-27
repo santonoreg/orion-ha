@@ -1,4 +1,7 @@
 {
+ "1.4.1": [
+  "Pasek z przyciskami widoku, piętrami i pokojami jest teraz na dole widoku 3D i nie zasłania księżyca ani słońca. W panelu kamera i łączność zajmują całą szerokość."
+ ],
  "1.4.0": [
   "Na szerokim ekranie przyciski widoku, piętra i pokoje są na jednym pasku nad widokiem 3D. Panel jest węższy i nie powtarza już pokoi: dom ma więcej miejsca.",
   "Wybrane piętro jest czytelne także w motywach z gradientem na kartach."

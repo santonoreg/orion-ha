@@ -1,4 +1,7 @@
 {
+ "1.4.1": [
+  "La barra con i pulsanti della vista, i piani e le stanze ora è in basso nel 3D e non copre più la luna e il sole. Nel pannello la telecamera e la connettività occupano tutta la larghezza."
+ ],
  "1.4.0": [
   "Sugli schermi larghi i pulsanti della vista, i piani e le stanze sono in un’unica barra sopra il 3D. Il pannello è più stretto e non ripete più le stanze: la casa ha più spazio.",
   "Il piano scelto si legge anche con i temi che danno una sfumatura alle schede."

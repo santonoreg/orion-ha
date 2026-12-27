@@ -302,9 +302,9 @@ export async function createCard(card: CardHost, hass0: Hass, config0: CardConfi
       return;
     }
     const i = look.insets();
-    view.setInsets(0, i.right, i.bottom, i.top);
+    view.setInsets(0, i.right, i.bottom);
   };
-  // the bar over the 3D came or went: the model fits under it again
+  // the bar over the 3D came or went: the model fits over it again
   ed.insets3d = fit;
 
   // ---------- compact, and the way to the whole home ----------

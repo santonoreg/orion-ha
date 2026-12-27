@@ -2611,7 +2611,7 @@ export function createApp({haLights, ha, photos, picture}: AppOptions): Editor {
     }
     if (look) {
       const i = lookUI.insets();
-      ed.view.setInsets(0, i.right, i.bottom, i.top);
+      ed.view.setInsets(0, i.right, i.bottom);
       return;
     }
     ed.view.setInsets(mainPane() === '3d' && floatingOpen() ? side.offsetWidth + 24 : 0, 0);

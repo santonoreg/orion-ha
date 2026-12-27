@@ -6828,12 +6828,12 @@ button.mini-tile:hover:not(:disabled) {
   border-color: var(--glass-edge);
   box-shadow: 0 4px 14px #0b153510;
 }
-.island-view :is(.note-gear, .view-controls, .top-bar) {
+.island-view :is(.note-gear, .view-controls, .view-bar) {
   --card: color-mix(in srgb, var(--paper) 82%, transparent);
   -webkit-backdrop-filter: blur(16px);
   backdrop-filter: blur(16px);
 }
-.island-view .top-bar :is(.floor-tab, .layout-tab).on {
+.island-view .view-bar :is(.floor-tab, .layout-tab).on {
   background: var(--floor-selection);
   color: #f0f6ff;
   box-shadow: inset 0 0 0 1px #d4e4ff36;
@@ -6873,7 +6873,7 @@ button.mini-tile:hover:not(:disabled) {
   --card: #ffdece;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .island-view :is(.forecast, .scene-choices button, .room-list, .top-bar, .view-controls, .note-gear) {
+  .island-view :is(.forecast, .scene-choices button, .room-list, .view-bar, .view-controls, .note-gear) {
     transition:
       background-color 0.45s ease,
       border-color 0.45s ease,
@@ -7139,11 +7139,11 @@ button.mini-tile:hover:not(:disabled) {
   height: 32px;
 }
 
-/* ── The bar over the 3D ─────────────────────────────────────────────────
-   On a wide card the view's own buttons, the floors and the rooms are one bar along the top of the 3D, so that nothing
-   stands over the home itself. On a phone, a low card and a compact one there is no bar: each has its own place there. Where
+/* ── The bar at the bottom of the 3D ─────────────────────────────────────
+   On a wide card the view's own buttons, the floors and the rooms are one bar along the bottom of the 3D, so that nothing
+   stands over the home itself or the moon and the sun in the sky. On a phone, a low card and a compact one there is no bar: each has its own place there. Where
    the rooms are in the bar, the panel does not list them a second time; a card too narrow for them there keeps the list. */
-.top-bar {
+.view-bar {
   display: contents;
 }
 @container twin (aspect-ratio>1/1) and (width>=540px) and (height>=600px) {
@@ -7153,13 +7153,12 @@ button.mini-tile:hover:not(:disabled) {
   .panel-glass {
     top: -12px;
   }
-  :host(:not(.compact)) .top-bar {
+  :host(:not(.compact)) .view-bar {
     --bar-h: 48px;
     position: absolute;
-    top: var(--bar-top, 0);
+    bottom: 14px;
     left: 14px;
-    /* the notifications' dots and gear end the bar's line */
-    right: calc(var(--panel-w) + 116px);
+    right: calc(var(--panel-w) + 14px);
     z-index: 6;
     display: flex;
     align-items: center;
@@ -7172,10 +7171,7 @@ button.mini-tile:hover:not(:disabled) {
     box-shadow: 0 6px 18px rgb(0 0 0 / 18%);
     pointer-events: auto;
   }
-  :host(:not(.compact)) .below-modes .top-bar {
-    right: calc(var(--panel-w) + 14px);
-  }
-  :host(:not(.compact)) .top-bar > * {
+  :host(:not(.compact)) .view-bar > * {
     position: static;
     margin: 0;
     border: 0;
@@ -7184,66 +7180,66 @@ button.mini-tile:hover:not(:disabled) {
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
-  .top-bar .view-controls {
+  .view-bar .view-controls {
     flex: none;
     flex-direction: row;
     align-items: center;
     gap: 2px;
     padding: 0;
   }
-  .top-bar .view-controls .divider {
+  .view-bar .view-controls .divider {
     display: none;
   }
-  .top-bar .icon-btn {
+  .view-bar .icon-btn {
     width: 38px;
     height: 38px;
     border-radius: 11px;
   }
-  .top-bar .icon-btn.dn-auto::after {
+  .view-bar .icon-btn.dn-auto::after {
     right: 5px;
     bottom: 5px;
   }
-  .top-bar .man-btn[aria-pressed='true'] {
+  .view-bar .man-btn[aria-pressed='true'] {
     background: color-mix(in srgb, var(--ink) 17%, transparent);
     color: var(--ink);
   }
-  .top-bar .floor-row:not([hidden]) {
+  .view-bar .floor-row:not([hidden]) {
     flex: 0 1 auto;
     min-width: 0;
     gap: 2px;
     align-items: center;
   }
-  .top-bar .floor-row:not([hidden]),
-  :host(:not(.compact)) .top-bar .room-strip:not(:empty) {
+  .view-bar .floor-row:not([hidden]),
+  :host(:not(.compact)) .view-bar .room-strip:not(:empty) {
     margin-left: 7px;
     padding-left: 7px;
     border-left: 1px solid var(--line);
   }
-  .top-bar :is(.floor-switch, .whole-layout) {
+  .view-bar :is(.floor-switch, .whole-layout) {
     gap: 2px;
     padding: 0;
     background: none;
   }
-  .top-bar .floor-tab {
+  .view-bar .floor-tab {
     display: flex;
     align-items: center;
     height: 38px;
     padding: 0 11px;
     border-radius: 11px;
   }
-  .top-bar .layout-tab {
+  .view-bar .layout-tab {
     width: 38px;
     height: 38px;
     border-radius: 11px;
   }
   /* A tint of the text colour: a theme may give the cards a gradient, which is no colour to write on a filled button with. */
-  .top-bar :is(.floor-tab, .layout-tab).on,
-  .top-bar .room-chip.selected {
+  .view-bar :is(.floor-tab, .layout-tab).on,
+  .view-bar .room-chip.selected {
     background: color-mix(in srgb, var(--ink) 17%, transparent);
     color: var(--ink);
     box-shadow: none;
   }
-  :host(:not(.compact)) .top-bar .room-strip {
+  :host(:not(.compact)) .view-bar .room-strip {
     flex: 1;
     min-width: 0;
     display: flex;
@@ -7254,7 +7250,7 @@ button.mini-tile:hover:not(:disabled) {
     -webkit-mask-image: linear-gradient(to left, transparent, #000 14px);
     mask-image: linear-gradient(to left, transparent, #000 14px);
   }
-  :host(:not(.compact)) .top-bar .room-chip {
+  :host(:not(.compact)) .view-bar .room-chip {
     flex: none;
     flex-direction: row;
     gap: 7px;
@@ -7266,43 +7262,34 @@ button.mini-tile:hover:not(:disabled) {
     font-weight: 500;
     white-space: nowrap;
   }
-  :host(:not(.compact)) .top-bar .room-chip:not(.selected, .room-lifted) {
+  :host(:not(.compact)) .view-bar .room-chip:not(.selected, .room-lifted) {
     background: none;
   }
-  :host(:not(.compact)) .top-bar .room-chip:hover {
+  :host(:not(.compact)) .view-bar .room-chip:hover {
     color: var(--ink);
   }
-  .top-bar .room-chip svg {
+  .view-bar .room-chip svg {
     width: 17px;
     height: 17px;
   }
-  .top-bar .room-chip .room-grip {
+  .view-bar .room-chip .room-grip {
     top: 0;
     height: 11px;
   }
-  .top-bar .room-chip .room-grip svg {
+  .view-bar .room-chip .room-grip svg {
     width: 11px;
     height: 11px;
   }
-  .shell:not(.below-modes) .note-gear {
-    top: 0;
-    right: calc(var(--panel-w) + 14px);
-    justify-content: center;
-    width: 94px;
-    height: 48px;
-    border-radius: 16px;
-  }
-  .notifications {
-    top: 58px;
-  }
-  .below-modes .notifications {
-    top: calc(var(--bar-top) + 58px);
+  /* what stood at the bottom of the 3D stands over the bar */
+  .home-map,
+  .round-bar,
+  .inside-bar {
+    bottom: 76px;
   }
   .pic-settings {
-    top: calc(var(--bar-top, 0px) + 56px);
-    bottom: auto;
+    bottom: 70px;
     left: 14px;
-    max-height: calc(100% - var(--bar-top, 0px) - 74px);
+    max-height: calc(100% - 84px);
   }
 }
 @container twin (aspect-ratio>1/1) and (width>=1000px) and (height>=600px) {
@@ -7311,11 +7298,32 @@ button.mini-tile:hover:not(:disabled) {
   }
 }
 @container twin (aspect-ratio>1/1) and (540px<=width<1000px) and (height>=600px) {
-  :host(:not(.compact)) .top-bar .room-strip {
+  :host(:not(.compact)) .view-bar .room-strip {
     display: none;
   }
-  :host(:not(.compact)) .top-bar {
+  :host(:not(.compact)) .view-bar {
     right: auto;
-    max-width: calc(100% - var(--panel-w) - 130px);
+    max-width: calc(100% - var(--panel-w) - 28px);
+  }
+}
+
+/* The camera and the statistics: a tile alone in its row takes the whole row, and in a narrow panel each has a row. */
+.watch-grid:has(.cam-tile):not(:has(.mini-tile)) {
+  grid-template-columns: minmax(0, 1fr);
+}
+.watch-grid:not(:has(.mini-tile)) .cam-tile {
+  aspect-ratio: 16 / 9;
+}
+.stats-panel .stats-mini-tile:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+@container twin (aspect-ratio>1/1) and (width<1600px) {
+  .watch-grid .cam-tile {
+    grid-row: auto;
+    grid-column: 1 / -1;
+    aspect-ratio: 16 / 9;
+  }
+  .stats-panel .stats-tiles {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

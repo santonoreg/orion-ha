@@ -1,4 +1,7 @@
 {
+ "1.4.1": [
+  "A barra com os botões da vista, os pisos e as divisões está agora em baixo no 3D e já não tapa a lua nem o sol. No painel, a câmara e a conectividade ocupam toda a largura."
+ ],
  "1.4.0": [
   "Em ecrãs largos, os botões da vista, os pisos e as divisões estão numa só barra sobre o 3D. O painel é mais estreito e já não repete as divisões: a casa tem mais espaço.",
   "O piso escolhido lê-se também com temas que dão um gradiente aos cartões."

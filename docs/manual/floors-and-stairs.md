@@ -171,7 +171,7 @@ In **Preview** and on the dashboard (the Orion Home 3D panel and the card), the 
 
 The overview's heading is the floor's name, or **Whole home** in **All** and **Side by side**; its rooms are that
 floor's, or every floor's. A room opened from there opens on its own floor. On a wide screen the switch is in
-[the bar over the 3D](dashboard.md); on a phone or a small card, a row in the panel under the heading. The floors go from
+[the bar at the bottom of the 3D](dashboard.md); on a phone or a small card, a row in the panel under the heading. The floors go from
 the lowest up.
 
 [Inside a room](dashboard.md#see-a-room-from-inside) (**Step inside**) you can walk to another floor: tap the staircase to
@@ -190,7 +190,7 @@ saved with **Save view**. If there is no saved view, it opens on the ground floo
 A floor picked in the switch stays while the card is open. See
 [The dashboard and the card](dashboard.md).
 
-<!-- picture: Preview of a two-storey house with Side by side on, the floors in the bar over the 3D -->
+<!-- picture: Preview of a two-storey house with Side by side on, the floors in the bar at the bottom -->
 
 ## With Home Assistant
 

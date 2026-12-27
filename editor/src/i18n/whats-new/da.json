@@ -1,4 +1,7 @@
 {
+ "1.4.1": [
+  "Bjælken med visningens knapper, etager og rum er nu nederst i 3D-billedet og dækker ikke længere månen og solen. I panelet fylder kameraet og forbindelsen hele bredden."
+ ],
  "1.4.0": [
   "På en bred skærm er visningens knapper, etagerne og rummene samlet i én bjælke over 3D-billedet. Panelet er smallere og gentager ikke længere rummene: hjemmet får mere plads.",
   "Den valgte etage kan også læses med temaer, der giver kortene en farveovergang."

@@ -281,7 +281,7 @@ export interface SceneView {
   /** Draws the next frames. */
   redraw(): void;
   /** Panels cover l pixels on the left, r on the right and b at the bottom: the model fits into the rest. */
-  setInsets(l: number, r?: number, b?: number, t?: number): void;
+  setInsets(l: number, r?: number, b?: number): void;
   setTheme(dark: boolean): void;
   setSensors(list: SensorSpot[]): void;
   /** Frames the reading picked in the editor; null: none. */
@@ -5727,19 +5727,19 @@ export function createView(host: HTMLElement, options: ViewOptions = {}): SceneV
   let insetL = 0;
   let insetR = 0;
   let insetB = 0;
-  let insetT = 0;
+  /** How much the panel under the 3D covers (a phone); the bar at the bottom of a wide view, beside its panel, is no panel. */
+  const panelBelow = (): number => (insetR ? 0 : insetB);
   /** What the panels leave of a view this large: never less than a part of it, however large they are. */
   function coveredParts(width: number, height: number): ViewFrame {
     // In portrait Preview the toolbar occupies the top of the small map above the panel.
-    const toolbar = landscape && insetB ? Math.min(116, height * 0.15) : 0;
-    const top = Math.max(toolbar, Math.min(insetT, height * 0.3));
+    const top = landscape && panelBelow() ? Math.min(116, height * 0.15) : 0;
     return {
       width,
       height,
       left: Math.min(insetL, width * 0.5),
       right: Math.min(insetR, width * 0.5),
       top,
-      bottom: Math.min(insetB, height * (toolbar ? 0.66 : 0.6)),
+      bottom: Math.min(insetB, height * (top ? 0.66 : 0.6)),
     };
   }
   /** Half the width of the view of a canvas of w × h pixels that fits this much, clear of the panels over it, metres. */
@@ -5784,19 +5784,13 @@ export function createView(host: HTMLElement, options: ViewOptions = {}): SceneV
     resolution.setRatios(fullPixelRatio, Math.min(fullPixelRatio, MOVING_PIXEL_RATIO));
     setPixelRatio(fullPixelRatio);
   }
-  // Panels cover L pixels on the left, R on the right, B at the bottom (Preview's on a narrow screen) and T at the top (the bar over the 3D): the model fits into
+  // Panels cover L pixels on the left, R on the right and B at the bottom (Preview's on a narrow screen, the bar on a wide one): the model fits into
   // the middle of the free part.
-  const setInsets = (l: number, r = 0, b = 0, t = 0): void => {
-    const isAsBefore =
-      Math.abs(l - insetL) < 1 &&
-      Math.abs(r - insetR) < 1 &&
-      Math.abs(b - insetB) < 1 &&
-      Math.abs(t - insetT) < 1;
-    if (isAsBefore) return;
+  const setInsets = (l: number, r = 0, b = 0): void => {
+    if (Math.abs(l - insetL) < 1 && Math.abs(r - insetR) < 1 && Math.abs(b - insetB) < 1) return;
     insetL = l;
     insetR = r;
     insetB = b;
-    insetT = t;
     resize();
   };
   const sizes = new ResizeObserver(resize);
@@ -6352,7 +6346,8 @@ export function createView(host: HTMLElement, options: ViewOptions = {}): SceneV
     if (animateIsland) tickDevices();
     if (weatherSky.group.visible) {
       const height = host.clientHeight || 1;
-      weatherSky.setCovered(coveredParts(host.clientWidth || 1, height).bottom / height);
+      const covered = panelBelow() && coveredParts(host.clientWidth || 1, height).bottom;
+      weatherSky.setCovered(covered / height);
       weatherSky.step(
         now,
         renderer.getDrawingBufferSize(bufferSize),
@@ -6377,7 +6372,15 @@ export function createView(host: HTMLElement, options: ViewOptions = {}): SceneV
       const seconds = reducedMotion() ? 0 : sceneryClock.draw(timestamp, scenery.ambientFps);
       // Float the island independently of its sky. Keep the inverse in sync for pointer picking.
       const lift = (0.018 * Math.sin(0.83 * seconds)) / Math.max(1, camera.zoom);
-      scenery.draw(seconds, night, host.clientWidth, host.clientHeight, insetB, lift, landscapeInterior);
+      scenery.draw(
+        seconds,
+        night,
+        host.clientWidth,
+        host.clientHeight,
+        panelBelow(),
+        lift,
+        landscapeInterior,
+      );
       camera.updateProjectionMatrix();
       camera.projectionMatrix.elements[13] += lift;
       camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert();

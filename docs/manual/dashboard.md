@@ -5,7 +5,7 @@ runs scenes and opens each room's page with its lights, climate, curtains and de
 places: the Orion Home 3D dashboard in Home Assistant's sidebar, the Orion Home 3D card on any dashboard of yours, and
 **Preview** in the editor (at the end of the row of steps at the top), which shows how the dashboard will look.
 
-<!-- picture: the Orion Home 3D dashboard on a wide screen, the 3D on the left, the bar over it, the panel on the right with Now and Scenes -->
+<!-- picture: the Orion Home 3D dashboard on a wide screen, the 3D on the left, the bar at its bottom, the panel on the right with Now and Scenes -->
 
 The loading indicator stays up until the home is drawn. If the plan is empty, administrators can open
 the editor from the card. If loading fails or takes longer than 15 seconds, **Reload** refreshes the page. Right after
@@ -131,8 +131,8 @@ something:
   **Turn lights off** turns off every light that is on, and **Walk round**
   [leads you to them](#walk-round-the-home-before-the-night). Nothing on: **Everything is off**.
 - **Scenes**: **Home**, **Away** and **Night** (see below).
-- **Rooms** (on a phone and on a card under 1000 px wide or 600 px high; on a wider one the rooms are in the bar over
-  the 3D): a row per room with its temperature and a small line of its last hours, humidity and CO₂ (or **Lights on**
+- **Rooms** (on a phone and on a card under 1000 px wide or 600 px high; on a wider one the rooms are in the bar under
+  the home): a row per room with its temperature and a small line of its last hours, humidity and CO₂ (or **Lights on**
   / **Lights off**), and badges for someone in the room, lights on and running climate. A tap opens the room. A room is
   listed when it is linked to a Home Assistant area or has a light, a reading or a device.
 - **Lights & climate**: a tile per room with a round button for each light, curtain and air conditioner. When they do
@@ -144,8 +144,8 @@ something:
 - **Statistics**: what Home Assistant records, by **Climate**, **Energy** and **Connectivity**, over a **Week**,
   **Month** or **Year**.
 
-**The bar over the 3D.** On a card at least 600 px high and wider than it is high, the view's buttons, the floors and the
-rooms are in one bar along the top of the 3D. From 1000 px wide it has the rooms; those that do not fit scroll sideways.
+**The bar at the bottom of the 3D.** On a card at least 600 px high and wider than it is high, the view's buttons, the floors and the
+rooms are in one bar along the bottom of the 3D. From 1000 px wide it has the rooms; those that do not fit scroll sideways.
 On a phone or a lower card, the view's buttons are at the bottom left of the 3D, and the floors and rooms in the panel.
 
 **Notifications.** When the dashboard is at least 600 px wide and 500 px high, the home's events stack at the top right
@@ -155,8 +155,8 @@ smoke, a vacuum's error) always show.
 
 ## Open a room
 
-1. Tap the room in the 3D, its row in **Rooms**, its name in **Lights & climate**, or its button in the bar over the
-   3D. With a mouse, pointing at a row or a button makes the room's floor glow.
+1. Tap the room in the 3D, its row in **Rooms**, its name in **Lights & climate**, or its button in the bar at the bottom of
+   the 3D. With a mouse, pointing at a row or a button makes the room's floor glow.
 2. The camera flies to the room, its floor is outlined, and the panel shows the room's page.
 3. To go back, tap the arrow (**Back**) at the top of the panel: the camera returns to where it was. The house button
    (**Whole home**), the first of the view's buttons, goes back to the overview from anywhere.
@@ -360,7 +360,7 @@ Home Assistant, so a stray tap never unlocks a door.
 
 ## Change the order of rooms
 
-Drag a room where you see it: a button of the bar over the 3D along the bar, or a row of **Rooms** up and down
+Drag a room where you see it: a button of the bar along the bar, or a row of **Rooms** up and down
 the list (on a phone, where there is no bar, the list is the way). A handle shows on it when the pointer is over it.
 With a finger, hold the room a moment first; a short swipe still scrolls and a tap still opens the room. The other rooms
 make way, and the new order is saved when you let go. From the keyboard, focus a room and press Alt with ← or → on the
@@ -418,7 +418,7 @@ stores its place among the buttons. Changed scenes are in `scenes`, an `action` 
 ## Good to know
 
 - The card follows the plan: a save in the editor shows on every card at once.
-- On a phone or an upright tablet the 3D sits on top, the panel under it, and there is no bar over the 3D. Picture quality,
+- On a phone or an upright tablet the 3D sits on top, the panel under it, and there is no bar in the 3D. Picture quality,
   day and night and slow tablets: see [The 3D view](3d-view.md).
 - While the plan has no room (you started a new one), the dashboard shows the home kept before, and changes to its panel
   are not saved.

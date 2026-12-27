@@ -553,7 +553,7 @@ export function createLook(ed: LookEditor, host0: HTMLElement): LookPanel {
   root.innerHTML = `<style>${CARD_CSS}\n${OWN}</style>
     <div class="shell night" data-level="overview" style="${NOTE_EASE_STYLE}"><main class="main"><div class="workspace">
       <section class="map-card" aria-label="${escape(t('Interactive 3D model of the home'))}"><div class="canvas-wrap"><div class="pins"></div><div class="lamp-tip" aria-hidden="true" hidden></div><div class="reading-tip" aria-hidden="true" hidden><b></b><small></small></div><div class="man-dragged" aria-hidden="true" hidden>${icon('man')}</div>${NOTES_MARKUP()}</div>
-        <div class="top-bar"><div class="view-controls"></div><div class="floor-row floor-float" hidden></div><nav class="room-strip" aria-label="${escape(t('Rooms|spaces'))}"></nav></div><div class="inside-bar" hidden><p class="inside-hint" hidden></p><button class="inside-btn" data-action="inside"></button></div><div class="view-wait" role="status" hidden><span><i class="loader"></i><b></b></span></div><div class="round-bar" role="group" aria-label="${escape(t('A round of the home'))}" hidden></div><section class="home-map" hidden><div class="map-plan" role="img" aria-label="${escape(t('Plan of the floor'))}" title="${escape(t('Tap the plan to walk there'))}"><div class="map-floor"></div><i class="map-mark" hidden></i><div class="map-man">${MAP_MAN}</div></div><button class="map-fold" data-action="map-fold"></button></section><div class="thing-card" role="group" hidden></div><section class="pic-settings" aria-label="${escape(t('3D picture'))}" hidden></section><p class="room-order-said" role="status" aria-live="polite"></p>
+        <div class="view-bar"><div class="view-controls"></div><div class="floor-row floor-float" hidden></div><nav class="room-strip" aria-label="${escape(t('Rooms|spaces'))}"></nav></div><div class="inside-bar" hidden><p class="inside-hint" hidden></p><button class="inside-btn" data-action="inside"></button></div><div class="view-wait" role="status" hidden><span><i class="loader"></i><b></b></span></div><div class="round-bar" role="group" aria-label="${escape(t('A round of the home'))}" hidden></div><section class="home-map" hidden><div class="map-plan" role="img" aria-label="${escape(t('Plan of the floor'))}" title="${escape(t('Tap the plan to walk there'))}"><div class="map-floor"></div><i class="map-mark" hidden></i><div class="map-man">${MAP_MAN}</div></div><button class="map-fold" data-action="map-fold"></button></section><div class="thing-card" role="group" hidden></div><section class="pic-settings" aria-label="${escape(t('3D picture'))}" hidden></section><p class="room-order-said" role="status" aria-live="polite"></p>
         <aside class="layout-tray" aria-label="${escape(t('Add to panel'))}" hidden></aside></section>
       <div class="panel-glass" aria-hidden="true"></div>
       <aside class="sidebar" aria-label="${escape(t('Home controls'))}">
@@ -1975,26 +1975,13 @@ export function createLook(ed: LookEditor, host0: HTMLElement): LookPanel {
   }
   // in the editor the mode panel hangs above the model — the shade starts below it (the HA card has none)
   function trayTop(): void {
-    const over = belowModes();
-    $('.layout-tray').style.setProperty('--tray-top', over ? over + 'px' : '');
-  }
-  /** Where the 3D is free of the editor's mode panel, pixels from its top; 0: the panel is not over it, as on the card. */
-  function belowModes(): number {
     const m = document.getElementById('modes');
     const c = $('.map-card').getBoundingClientRect();
     const b = m?.getBoundingClientRect();
-    const isOver = b && b.bottom > c.top && b.left < c.right && b.right > c.left;
-    return isOver ? Math.round(b.bottom - c.top + 10) : 0;
-  }
-  /** The bar over the 3D: at its top on the dashboard, under the mode panel in the editor's Preview. */
-  function placeTopBar(): void {
-    const over = belowModes();
-    const shell = $('.shell');
-    shell.classList.toggle('below-modes', over > 0);
-    shell.style.setProperty('--bar-top', `${over}px`);
+    const over = b && b.bottom > c.top && b.left < c.right && b.right > c.left ? b.bottom - c.top + 10 : 0;
+    $('.layout-tray').style.setProperty('--tray-top', over ? Math.round(over) + 'px' : '');
   }
   addEventListener('resize', () => {
-    if (on) placeTopBar();
     if (lay) trayTop();
   });
   function closeLayout(): void {
@@ -3086,7 +3073,7 @@ export function createLook(ed: LookEditor, host0: HTMLElement): LookPanel {
       .join('');
     showChip(strip);
   }
-  // The room opened has its button in sight, where the rooms do not all fit in the bar over the 3D.
+  // The room opened has its button in sight, where the rooms do not all fit in the bar.
   let chipShown: string | null = null;
   function showChip(strip: HTMLElement): void {
     const room = cur() ?? null;
@@ -3198,12 +3185,12 @@ export function createLook(ed: LookEditor, host0: HTMLElement): LookPanel {
   }
   // The whole home and each floor, the one shown on; beside it, how the whole home stands: stacked as built, or its floors
   // side by side (a tap shows the whole home so).
-  /** How far down the bar over the 3D reaches from the top of the view, pixels; 0: there is none (a phone, a low card). */
-  function barBottom(): number {
-    const bar = $('.top-bar');
-    return bar.offsetHeight ? bar.getBoundingClientRect().bottom - host.getBoundingClientRect().top : 0;
+  /** How much of the 3D's bottom the bar covers, its margin with it, pixels; 0: there is none (a phone, a low card). */
+  function barHeight(): number {
+    const bar = $('.view-bar');
+    return bar.offsetHeight ? host.getBoundingClientRect().bottom - bar.getBoundingClientRect().top : 0;
   }
-  let lastBarBottom = 0;
+  let lastBarHeight = 0;
   // A floor where a light is on in Home Assistant (an example's lamps live in its plan: those of a floor not shown are read
   // from there): its floor button carries a dot, what goes on upstairs is seen from downstairs.
   function lampLit(light: PlanLight): boolean {
@@ -3322,7 +3309,7 @@ export function createLook(ed: LookEditor, host0: HTMLElement): LookPanel {
     // a switch of the whole home and each floor, the one shown on it (the owner, 2026-12-11: in Preview he did not find how
     // to go to the second floor; the floor buttons in the view's corner were missed among its icons).
     $('.overview-h h2').textContent = wholeName();
-    // The same switch is in the bar over the 3D wherever the view is wide, with the view's own buttons and the rooms (the
+    // The same switch is in the bar at the bottom of the 3D wherever the view is wide, with the view's own buttons and the rooms (the
     // owner, 2026-12-27: floating at three edges they took the 3D's room). On a phone, where the panel sits right under a
     // small 3D, the panel's alone (CSS, the container query on .floor-float).
     const several = hasStoreys(ed.plan);
@@ -3335,10 +3322,9 @@ export function createLook(ed: LookEditor, host0: HTMLElement): LookPanel {
       row.classList.toggle('whole-on', whole);
       row.innerHTML = switchShown ? floorRow() : '';
     }
-    placeTopBar();
-    const bottom = barBottom();
-    if (bottom !== lastBarBottom) {
-      lastBarBottom = bottom;
+    const height = barHeight();
+    if (height !== lastBarHeight) {
+      lastBarHeight = height;
       ed.insets3d?.();
     }
     $('.panel-path').textContent = lay
@@ -3666,7 +3652,7 @@ export function createLook(ed: LookEditor, host0: HTMLElement): LookPanel {
   }
   // over the 3D itself, not over the panel or a button on it
   const overModel = (x: number, y: number): boolean =>
-    !(root.elementFromPoint(x, y) as Element | null)?.closest('.sidebar,.top-bar');
+    !(root.elementFromPoint(x, y) as Element | null)?.closest('.sidebar,.view-bar');
   function placeDraggedMan(spot: ScreenSpot | null): void {
     const dragged = $('.man-dragged');
     dragged.hidden = !spot;
@@ -4169,17 +4155,16 @@ export function createLook(ed: LookEditor, host0: HTMLElement): LookPanel {
     card.style.transform = `translate(${(place[0] - box.left).toFixed(1)}px,${(place[1] - box.top).toFixed(1)}px)`;
     thingFrame = requestAnimationFrame(placeThing);
   }
-  // The part of the page where the 3D is seen: beside the panel, under the bar.
+  // The part of the page where the 3D is seen: beside the panel, over the bar.
   function freeView(): Box {
     const map = $('.map-card').getBoundingClientRect();
     const beside = getComputedStyle($('.sidebar')).position === 'absolute';
     const right = beside ? $('.sidebar').offsetWidth : 0;
-    const top = Math.max(VIEW_TOP_PX, barBottom() + host.getBoundingClientRect().top - map.top);
     return {
       left: map.left,
-      top: map.top + top,
+      top: map.top + VIEW_TOP_PX,
       width: map.width - right,
-      height: map.height - top,
+      height: map.height - VIEW_TOP_PX - barHeight(),
     };
   }
   // The lamp of the room within a finger's reach of a spot, unless what was hit stands before it.
@@ -4962,13 +4947,13 @@ export function createLook(ed: LookEditor, host0: HTMLElement): LookPanel {
     },
     // what covers the 3D: the glass panel on the right (landscape screen) or the panel below the model (narrow, portrait)
     insets() {
-      if (!on) return {right: 0, bottom: 0, top: 0};
+      if (!on) return {right: 0, bottom: 0};
       const map = $('.map-card');
       const hr = host.getBoundingClientRect();
       const right = coveredRight();
-      if (right) return {right, bottom: 0, top: barBottom()};
+      if (right) return {right, bottom: barHeight()};
       const mr = map.getBoundingClientRect();
-      return {right: 0, bottom: Math.max(0, hr.bottom - mr.bottom), top: 0};
+      return {right: 0, bottom: Math.max(0, hr.bottom - mr.bottom)};
     },
     width() {
       return this.insets().right;

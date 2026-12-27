@@ -77,6 +77,9 @@ export function weatherNow(w: WeatherInput | null | undefined, now = Date.now())
   };
 }
 
+/** A forecast's hour as its narrow cell has room for: "1 AM", not "1:00 AM"; a 24-hour clock keeps its minutes. */
+const hourLabel = (at: number): string => clock(at).replace(/:00(?=\s[AP]M$)/, '');
+
 /**
  * Forecast strip: “now”, then every step hours, and between them sunrise or sunset if it falls within that
  * interval. count cells in total; no hourly forecast — no strip.
@@ -117,7 +120,7 @@ export function forecastSlots(
     ...hours.map((h): ForecastSlot & {at: number} => ({
       kind: 'hour',
       at: h.at,
-      label: clock(h.at),
+      label: hourLabel(h.at),
       temperature: degrees(h.temperature),
       icon: weatherCondition(h.condition, isDay(h.at, w)).icon,
     })),

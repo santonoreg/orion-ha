@@ -918,7 +918,7 @@ export interface LookPanel {
   /** Esc on a dashboard: a step back inside the home, or the 3D picture's menu closed; true: there was one. */
   escOnCard(): boolean;
   /** What the panel covers of the 3D, px. */
-  insets(): {right: number; bottom: number; top: number};
+  insets(): {right: number; bottom: number};
   width(): number;
   /** Where the buttons at the top right of the 3D begin, from the screen's left edge, px; hidden — null. */
   topRight(): number | null;

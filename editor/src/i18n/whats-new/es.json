@@ -1,4 +1,7 @@
 {
+ "1.4.1": [
+  "La barra con los botones de la vista, las plantas y las habitaciones está ahora abajo en el 3D y ya no tapa la luna ni el sol. En el panel, la cámara y la conectividad ocupan todo el ancho."
+ ],
  "1.4.0": [
   "En pantallas anchas, los botones de la vista, las plantas y las habitaciones están en una sola barra sobre el 3D. El panel es más estrecho y ya no repite las habitaciones: la casa tiene más espacio.",
   "La planta elegida se lee también con temas que dan un degradado a las tarjetas."

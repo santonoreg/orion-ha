@@ -1,4 +1,7 @@
 {
+ "1.4.1": [
+  "La barre des boutons de la vue, des étages et des pièces est maintenant en bas de la 3D et ne cache plus la lune ni le soleil. Dans le panneau, la caméra et la connectivité prennent toute la largeur."
+ ],
  "1.4.0": [
   "Sur un écran large, les boutons de la vue, les étages et les pièces sont réunis dans une barre au-dessus de la 3D. Le panneau est plus étroit et ne répète plus les pièces : la maison a plus de place.",
   "L’étage choisi reste lisible avec les thèmes qui donnent un dégradé aux cartes."
