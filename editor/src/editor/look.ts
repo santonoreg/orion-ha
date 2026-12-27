@@ -392,7 +392,7 @@ const DARK: Record<string, string> = {
 // the scenes' “Save / Cancel” sit right at the edge, with no line below them
 const OWN = `:host{position:absolute;inset:0;z-index:5;display:block;pointer-events:none}
 .shell{background:transparent!important}.map-card{background:transparent!important;border-color:transparent!important}.canvas-wrap,.room-strip{pointer-events:none}
-.sidebar,.room-strip>*,.view-controls{pointer-events:auto}
+.sidebar,.room-strip>*,.view-controls,.floor-row{pointer-events:auto}
 @container twin (aspect-ratio<=1/1) or (width<540px){
 .shell.island-view .main:not(.model-expanded){--island-map:clamp(265px,min(105cqw,52cqh),620px);background:linear-gradient(transparent calc(var(--island-map) - 18px),var(--paper) calc(var(--island-map) + 26px))}
 .shell.island-view .main:not(.model-expanded) .map-card{height:var(--island-map)}
@@ -416,14 +416,8 @@ const OWN = `:host{position:absolute;inset:0;z-index:5;display:block;pointer-eve
 .floor-row{display:flex;gap:6px;align-items:stretch;margin:12px 0 2px}.floor-row[hidden]{display:none!important}
 .view-wait{position:absolute;inset:0 var(--panel-w,0px) 0 0;z-index:8;display:grid;place-items:center;pointer-events:auto;cursor:progress;background:rgba(10,16,27,.22)}.view-wait[hidden]{display:none}
 .view-wait>span{display:flex;align-items:center;gap:12px;max-width:90%;padding:14px 18px;border-radius:16px;color:var(--ink);background:var(--card);box-shadow:0 8px 28px rgba(0,0,0,.25)}.view-wait b{font-size:14px;font-weight:600;overflow-wrap:anywhere}.view-wait .loader{flex:none;width:26px;height:26px;border-width:3px;border-color:color-mix(in srgb,var(--ink) 16%,transparent);border-top-color:var(--ink);will-change:transform}
-.floor-float{position:absolute;z-index:6;margin:0;right:calc(var(--panel-w,0px) + 14px);top:max(86px,calc(50% - 110px));flex-direction:column;align-items:stretch;padding:5px;gap:5px;border-radius:16px;border:1px solid var(--line);background:color-mix(in srgb,var(--card) 82%,transparent);backdrop-filter:blur(18px) saturate(1.2);-webkit-backdrop-filter:blur(18px) saturate(1.2);box-shadow:0 8px 28px rgba(0,0,0,.3);pointer-events:auto}
-.floor-float .floor-switch{flex-direction:column;gap:3px;background:transparent;padding:0;overflow:visible}
-.floor-float .floor-tab{display:flex;align-items:center;gap:7px;text-align:left;padding:9px 13px;border-radius:11px;font-size:13.5px}
-.floor-float .floor-tab.on{background:var(--ink);color:var(--card);box-shadow:0 2px 8px rgba(0,0,0,.3)}
-.floor-float .whole-layout{justify-content:center;gap:4px;padding:5px 0 0;border-top:1px solid var(--line);border-radius:0;background:transparent}
-.floor-float .layout-tab{display:flex;align-items:center;justify-content:center;height:32px;width:auto;flex:1;gap:7px;padding:0 12px;font-size:13px;font-weight:500}.floor-float .layout-tab.on{background:var(--ink);color:var(--card);box-shadow:0 2px 8px rgba(0,0,0,.3)}
-.layout-tab span{display:none}.floor-float .layout-tab span{display:inline}
-.floor-tab .floor-glyph{display:none;flex:none}.floor-float .floor-tab .floor-glyph{display:block;opacity:.9}.floor-tab span{flex:1}.floor-float .floor-lit{margin-left:2px}.floor-row:not(.floor-float) .floor-tab{position:relative}.floor-row:not(.floor-float) .floor-lit{position:absolute;top:4px;right:4px;width:5px;height:5px;box-shadow:none}
+.layout-tab span{display:none}
+.floor-tab{position:relative}.floor-tab span{flex:1}.floor-tab .floor-lit{position:absolute;top:4px;right:4px;width:5px;height:5px;box-shadow:none}
 @container twin (height<600px) or (aspect-ratio<=1/1) or (width<540px){.floor-float{display:none!important}}
 @container twin (height>=600px) and (aspect-ratio>1/1) and (width>=540px){.sidebar .floor-row{display:none!important}}
 .floor-switch{flex:1;min-width:0;display:flex;gap:2px;padding:3px;border-radius:11px;background:var(--fill);overflow-x:auto;scrollbar-width:none}.floor-switch::-webkit-scrollbar{display:none}
@@ -559,7 +553,7 @@ export function createLook(ed: LookEditor, host0: HTMLElement): LookPanel {
   root.innerHTML = `<style>${CARD_CSS}\n${OWN}</style>
     <div class="shell night" data-level="overview" style="${NOTE_EASE_STYLE}"><main class="main"><div class="workspace">
       <section class="map-card" aria-label="${escape(t('Interactive 3D model of the home'))}"><div class="canvas-wrap"><div class="pins"></div><div class="lamp-tip" aria-hidden="true" hidden></div><div class="reading-tip" aria-hidden="true" hidden><b></b><small></small></div><div class="man-dragged" aria-hidden="true" hidden>${icon('man')}</div>${NOTES_MARKUP()}</div>
-        <div class="view-controls"></div><div class="inside-bar" hidden><p class="inside-hint" hidden></p><button class="inside-btn" data-action="inside"></button></div><div class="view-wait" role="status" hidden><span><i class="loader"></i><b></b></span></div><div class="floor-row floor-float" hidden></div><div class="round-bar" role="group" aria-label="${escape(t('A round of the home'))}" hidden></div><section class="home-map" hidden><div class="map-plan" role="img" aria-label="${escape(t('Plan of the floor'))}" title="${escape(t('Tap the plan to walk there'))}"><div class="map-floor"></div><i class="map-mark" hidden></i><div class="map-man">${MAP_MAN}</div></div><button class="map-fold" data-action="map-fold"></button></section><div class="thing-card" role="group" hidden></div><section class="pic-settings" aria-label="${escape(t('3D picture'))}" hidden></section><nav class="room-strip" aria-label="${escape(t('Rooms|spaces'))}"></nav><p class="room-order-said" role="status" aria-live="polite"></p>
+        <div class="top-bar"><div class="view-controls"></div><div class="floor-row floor-float" hidden></div><nav class="room-strip" aria-label="${escape(t('Rooms|spaces'))}"></nav></div><div class="inside-bar" hidden><p class="inside-hint" hidden></p><button class="inside-btn" data-action="inside"></button></div><div class="view-wait" role="status" hidden><span><i class="loader"></i><b></b></span></div><div class="round-bar" role="group" aria-label="${escape(t('A round of the home'))}" hidden></div><section class="home-map" hidden><div class="map-plan" role="img" aria-label="${escape(t('Plan of the floor'))}" title="${escape(t('Tap the plan to walk there'))}"><div class="map-floor"></div><i class="map-mark" hidden></i><div class="map-man">${MAP_MAN}</div></div><button class="map-fold" data-action="map-fold"></button></section><div class="thing-card" role="group" hidden></div><section class="pic-settings" aria-label="${escape(t('3D picture'))}" hidden></section><p class="room-order-said" role="status" aria-live="polite"></p>
         <aside class="layout-tray" aria-label="${escape(t('Add to panel'))}" hidden></aside></section>
       <div class="panel-glass" aria-hidden="true"></div>
       <aside class="sidebar" aria-label="${escape(t('Home controls'))}">
@@ -1981,13 +1975,26 @@ export function createLook(ed: LookEditor, host0: HTMLElement): LookPanel {
   }
   // in the editor the mode panel hangs above the model — the shade starts below it (the HA card has none)
   function trayTop(): void {
+    const over = belowModes();
+    $('.layout-tray').style.setProperty('--tray-top', over ? over + 'px' : '');
+  }
+  /** Where the 3D is free of the editor's mode panel, pixels from its top; 0: the panel is not over it, as on the card. */
+  function belowModes(): number {
     const m = document.getElementById('modes');
     const c = $('.map-card').getBoundingClientRect();
     const b = m?.getBoundingClientRect();
-    const over = b && b.bottom > c.top && b.left < c.right && b.right > c.left ? b.bottom - c.top + 10 : 0;
-    $('.layout-tray').style.setProperty('--tray-top', over ? Math.round(over) + 'px' : '');
+    const isOver = b && b.bottom > c.top && b.left < c.right && b.right > c.left;
+    return isOver ? Math.round(b.bottom - c.top + 10) : 0;
+  }
+  /** The bar over the 3D: at its top on the dashboard, under the mode panel in the editor's Preview. */
+  function placeTopBar(): void {
+    const over = belowModes();
+    const shell = $('.shell');
+    shell.classList.toggle('below-modes', over > 0);
+    shell.style.setProperty('--bar-top', `${over}px`);
   }
   addEventListener('resize', () => {
+    if (on) placeTopBar();
     if (lay) trayTop();
   });
   function closeLayout(): void {
@@ -3077,6 +3084,20 @@ export function createLook(ed: LookEditor, host0: HTMLElement): LookPanel {
       aria-label="${escape(t('Show: {0}', r.name))}"${reorderable ? ' aria-keyshortcuts="Alt+ArrowLeft Alt+ArrowRight"' : ''}>${reorderable ? reorderGrip('x') : ''}${icon(ROOM_IC[r.kind] || 'home')}<span>${escape(r.short)}</span></button>`,
       )
       .join('');
+    showChip(strip);
+  }
+  // The room opened has its button in sight, where the rooms do not all fit in the bar over the 3D.
+  let chipShown: string | null = null;
+  function showChip(strip: HTMLElement): void {
+    const room = cur() ?? null;
+    if (room === chipShown) return;
+    chipShown = room;
+    const chip = strip.querySelector<HTMLElement>('.room-chip.selected');
+    if (!chip) return;
+    const seen = strip.getBoundingClientRect();
+    const {left, right} = chip.getBoundingClientRect();
+    if (left < seen.left || right > seen.right)
+      strip.scrollLeft += (left + right) / 2 - (seen.left + seen.right) / 2;
   }
   // The handle a room shows on hover where it can be dragged (a finger lifts it by a long press); its tip has the keys.
   function reorderGrip(axis: 'x' | 'y'): string {
@@ -3177,12 +3198,12 @@ export function createLook(ed: LookEditor, host0: HTMLElement): LookPanel {
   }
   // The whole home and each floor, the one shown on; beside it, how the whole home stands: stacked as built, or its floors
   // side by side (a tap shows the whole home so).
-  // What the floating floor switch covers at the view's right edge, with its margin: none where it is hidden.
-  let lastFloatInset = 0;
-  function floatInset(): number {
-    const float = root.querySelector<HTMLElement>('.floor-float');
-    return float && !float.hidden && float.offsetWidth ? float.offsetWidth + 14 : 0;
+  /** How far down the bar over the 3D reaches from the top of the view, pixels; 0: there is none (a phone, a low card). */
+  function barBottom(): number {
+    const bar = $('.top-bar');
+    return bar.offsetHeight ? bar.getBoundingClientRect().bottom - host.getBoundingClientRect().top : 0;
   }
+  let lastBarBottom = 0;
   // A floor where a light is on in Home Assistant (an example's lamps live in its plan: those of a floor not shown are read
   // from there): its floor button carries a dot, what goes on upstairs is seen from downstairs.
   function lampLit(light: PlanLight): boolean {
@@ -3242,42 +3263,36 @@ export function createLook(ed: LookEditor, host0: HTMLElement): LookPanel {
       (!!ed.plan.roof || !!ed.plan.yard || !!ed.plan.facadeLights?.length || !!ed.island?.enabled)
     );
   }
-  function floorRow(column: boolean): string {
+  function floorRow(): string {
     const outside = !!ed.outsideLook?.();
     // the home from outside stands whole too (app.ts): its tab is the one on, not side by side's
     const whole = !outside && !!ed.wholeHome?.();
     const shown = outside ? 'outside' : whole ? 'whole' : shownStorey(ed.plan).id;
     const several = hasStoreys(ed.plan);
-    const storeys = storeysOf(ed.plan);
-    const belowGround = storeys.filter(floor => floor.level < 0).length;
-    const tabs = [
-      // the floating column lists the floors as they stand, the top one first; the panel's row reads from the ground up
-      ...(column ? storeys : [...storeys].reverse()).map(storey => ({
-        id: storey.id,
-        // a home of one floor: that floor is "Inside", beside "Outside"
-        name: several ? storey.name : t('Inside'),
-        at: storeys.indexOf(storey),
-      })),
-    ];
+    // the row reads from the ground up; a home of one floor: that floor is "Inside", beside "Outside"
+    const tabs = [...storeysOf(ed.plan)].reverse().map(storey => ({
+      id: storey.id,
+      name: several ? storey.name : t('Inside'),
+    }));
     // a floor where a light is on carries a dot, as the card's floor buttons do
     const floors = tabs
       .map(floor => {
         const lit = floorLit(floor.id);
         const title = lit ? ` title="${escape(`${floor.name} · ${t('Lights on')}`)}"` : '';
-        return `<button class="floor-tab${floor.id === shown ? ' on' : ''}" role="tab" aria-selected="${floor.id === shown}" data-action="floor" data-floor="${escape(floor.id)}"${title}>${floorGlyph(storeys.length, floor.at, belowGround, 18)}<span>${escape(floor.name)}</span>${lit ? '<i class="floor-lit" aria-hidden="true"></i>' : ''}</button>`;
+        return `<button class="floor-tab${floor.id === shown ? ' on' : ''}" role="tab" aria-selected="${floor.id === shown}" data-action="floor" data-floor="${escape(floor.id)}"${title}><span>${escape(floor.name)}</span>${lit ? '<i class="floor-lit" aria-hidden="true"></i>' : ''}</button>`;
       })
       .join('');
-    // the home from outside, as the roof is over the top floor: first in the column, last in the row
+    // the home from outside, as the roof is over the top floor: last in the row
     const outsideTab = outsideOffered()
-      ? `<button class="floor-tab${outside ? ' on' : ''}" role="tab" aria-selected="${outside}" data-action="outside">${floorGlyph(storeys.length, 'outside', belowGround, 18)}<span>${escape(t('Outside'))}</span></button>`
+      ? `<button class="floor-tab${outside ? ' on' : ''}" role="tab" aria-selected="${outside}" data-action="outside"><span>${escape(t('Outside'))}</span></button>`
       : '';
-    // every floor at once, as built: over the floors in the column, after them in the row
+    // every floor at once, as built: after the floors
     const all = whole && ed.wholeLayout?.() === 'stacked';
     const allTab =
       ed.setWholeLayout && several
-        ? `<button class="floor-tab${all ? ' on' : ''}" role="tab" aria-selected="${all}" data-action="all-floors" title="${escape(t('Whole home'))}">${floorGlyph(storeys.length, 'all', belowGround, 18)}<span>${escape(t('All'))}</span></button>`
+        ? `<button class="floor-tab${all ? ' on' : ''}" role="tab" aria-selected="${all}" data-action="all-floors" title="${escape(t('Whole home'))}"><span>${escape(t('All'))}</span></button>`
         : '';
-    const switchTabs = column ? outsideTab + allTab + floors : floors + allTab + outsideTab;
+    const switchTabs = floors + allTab + outsideTab;
     // the whole home's floors side by side, on and off: off, the floor shown before it again
     const apart = whole && !all;
     const sideBySide = escape(t('All floors side by side'));
@@ -3307,24 +3322,23 @@ export function createLook(ed: LookEditor, host0: HTMLElement): LookPanel {
     // a switch of the whole home and each floor, the one shown on it (the owner, 2026-12-11: in Preview he did not find how
     // to go to the second floor; the floor buttons in the view's corner were missed among its icons).
     $('.overview-h h2').textContent = wholeName();
-    // The same switch floats over the 3D too wherever the view is wide (the owner, 2026-12-11, again: "I still don't see the
-    // floors in Preview" — the panel's switch is gone on a room's page and below the fold): a column at the view's right edge
-    // beside the panel, the top floor on top, as maps and 3D tours show a building's floors (Google and Apple Maps, Matterport,
-    // NavVis); the two layouts under it while the whole home is shown. The model fits beside it (insets). On a phone, where the
-    // panel sits right under a small 3D, the panel's alone (CSS, the container query on .floor-float).
+    // The same switch is in the bar over the 3D wherever the view is wide, with the view's own buttons and the rooms (the
+    // owner, 2026-12-27: floating at three edges they took the 3D's room). On a phone, where the panel sits right under a
+    // small 3D, the panel's alone (CSS, the container query on .floor-float).
     const several = hasStoreys(ed.plan);
     const whole = !!ed.wholeHome?.() && !ed.outsideLook?.();
     // a home of one floor with a roof has the switch too: "Outside" and "Inside"
     const switchShown = several || outsideOffered();
     for (const row of root.querySelectorAll<HTMLElement>('.floor-row')) {
-      const column = row.classList.contains('floor-float');
-      row.hidden = !switchShown || (column && !ed.setWholeHome);
+      const isInBar = row.classList.contains('floor-float');
+      row.hidden = !switchShown || (isInBar && !ed.setWholeHome);
       row.classList.toggle('whole-on', whole);
-      row.innerHTML = switchShown ? floorRow(column) : '';
+      row.innerHTML = switchShown ? floorRow() : '';
     }
-    const floatWidth = floatInset();
-    if (floatWidth !== lastFloatInset) {
-      lastFloatInset = floatWidth;
+    placeTopBar();
+    const bottom = barBottom();
+    if (bottom !== lastBarBottom) {
+      lastBarBottom = bottom;
       ed.insets3d?.();
     }
     $('.panel-path').textContent = lay
@@ -3652,9 +3666,7 @@ export function createLook(ed: LookEditor, host0: HTMLElement): LookPanel {
   }
   // over the 3D itself, not over the panel or a button on it
   const overModel = (x: number, y: number): boolean =>
-    !(root.elementFromPoint(x, y) as Element | null)?.closest(
-      '.sidebar,.room-strip,.floor-float,.view-controls',
-    );
+    !(root.elementFromPoint(x, y) as Element | null)?.closest('.sidebar,.top-bar');
   function placeDraggedMan(spot: ScreenSpot | null): void {
     const dragged = $('.man-dragged');
     dragged.hidden = !spot;
@@ -4157,20 +4169,17 @@ export function createLook(ed: LookEditor, host0: HTMLElement): LookPanel {
     card.style.transform = `translate(${(place[0] - box.left).toFixed(1)}px,${(place[1] - box.top).toFixed(1)}px)`;
     thingFrame = requestAnimationFrame(placeThing);
   }
-  // The part of the page where the 3D is seen: beside the panel, over the room buttons.
+  // The part of the page where the 3D is seen: beside the panel, under the bar.
   function freeView(): Box {
     const map = $('.map-card').getBoundingClientRect();
     const beside = getComputedStyle($('.sidebar')).position === 'absolute';
-    const right = beside ? $('.sidebar').offsetWidth + floatInset() : 0;
-    const strip = $('.room-strip');
-    // over its buttons only: above them it is a shade over the 3D
-    const shade = parseFloat(getComputedStyle(strip).paddingTop);
-    const bottom = beside && strip.offsetHeight ? strip.offsetHeight - shade : 0;
+    const right = beside ? $('.sidebar').offsetWidth : 0;
+    const top = Math.max(VIEW_TOP_PX, barBottom() + host.getBoundingClientRect().top - map.top);
     return {
       left: map.left,
-      top: map.top + VIEW_TOP_PX,
+      top: map.top + top,
       width: map.width - right,
-      height: map.height - VIEW_TOP_PX - bottom,
+      height: map.height - top,
     };
   }
   // The lamp of the room within a finger's reach of a spot, unless what was hit stands before it.
@@ -4207,7 +4216,7 @@ export function createLook(ed: LookEditor, host0: HTMLElement): LookPanel {
   function coveredRight(): number {
     const sidebar = $('.sidebar');
     const isFloating = getComputedStyle(sidebar).position === 'absolute';
-    return isFloating ? sidebar.offsetWidth + floatInset() : 0;
+    return isFloating ? sidebar.offsetWidth : 0;
   }
   /** Whether the 3D tells of what is under the mouse or tapped: not in the whole home of several floors, on a compact card, or while the panel is being changed. */
   function takesTips(): boolean {
@@ -4953,13 +4962,13 @@ export function createLook(ed: LookEditor, host0: HTMLElement): LookPanel {
     },
     // what covers the 3D: the glass panel on the right (landscape screen) or the panel below the model (narrow, portrait)
     insets() {
-      if (!on) return {right: 0, bottom: 0};
+      if (!on) return {right: 0, bottom: 0, top: 0};
       const map = $('.map-card');
       const hr = host.getBoundingClientRect();
       const right = coveredRight();
-      if (right) return {right, bottom: 0};
+      if (right) return {right, bottom: 0, top: barBottom()};
       const mr = map.getBoundingClientRect();
-      return {right: 0, bottom: Math.max(0, hr.bottom - mr.bottom)};
+      return {right: 0, bottom: Math.max(0, hr.bottom - mr.bottom), top: 0};
     },
     width() {
       return this.insets().right;

@@ -161,7 +161,7 @@ and railings. A staircase rises through an opening in the floor over it.
 As you turn the home, the exterior walls on your side turn see-through, and are solid again once they are behind the rooms.
 In **Preview** and on the dashboard (the Orion Home 3D panel and the card), the floor switch has:
 
-- a tab for each floor, with the home drawn small and its floor filled in. It shows that floor by itself, nothing under
+- a tab for each floor. It shows that floor by itself, nothing under
   it (**Step inside** still leads down the stairs; on a sky island the floors under it stay). A floor where a light is on carries a dot
   (its tooltip ends in **Lights on**);
 - **All**: every floor stacked as built, with its rooms and furniture, the walls on your side see-through on each;
@@ -170,9 +170,9 @@ In **Preview** and on the dashboard (the Orion Home 3D panel and the card), the 
 - **Outside** shows the home with its [roof](roof.md) or on its [sky island](dashboard.md).
 
 The overview's heading is the floor's name, or **Whole home** in **All** and **Side by side**; its rooms are that
-floor's, or every floor's. A room opened from there opens on its own floor. On a wide screen the switch is a
-column at the right edge of the 3D, the top floor on top; on a phone or a small card, a row in the panel under the
-heading, from the ground floor up.
+floor's, or every floor's. A room opened from there opens on its own floor. On a wide screen the switch is in
+[the bar over the 3D](dashboard.md); on a phone or a small card, a row in the panel under the heading. The floors go from
+the lowest up.
 
 [Inside a room](dashboard.md#see-a-room-from-inside) (**Step inside**) you can walk to another floor: tap the staircase to
 go up it, or the opening it comes through to go down.
@@ -190,7 +190,7 @@ saved with **Save view**. If there is no saved view, it opens on the ground floo
 A floor picked in the switch stays while the card is open. See
 [The dashboard and the card](dashboard.md).
 
-<!-- picture: Preview of a two-storey house with Side by side on, the floor column at the right -->
+<!-- picture: Preview of a two-storey house with Side by side on, the floors in the bar over the 3D -->
 
 ## With Home Assistant
 

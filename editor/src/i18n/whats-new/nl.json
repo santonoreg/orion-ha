@@ -1,4 +1,8 @@
 {
+ "1.4.0": [
+  "Op een breed scherm staan de knoppen van de weergave, de verdiepingen en de kamers in één balk boven de 3D. Het paneel is smaller en herhaalt de kamers niet meer: meer ruimte voor het huis.",
+  "De gekozen verdieping is ook leesbaar bij thema’s met een kleurverloop op de kaarten."
+ ],
  "1.3.0": [
   "De verdiepingskiezer toont elke verdieping apart, met niets eronder. Het nieuwe ‘Alle’ toont alle verdiepingen gestapeld zoals gebouwd, en ‘Naast elkaar’ zet ze naast elkaar."
  ],

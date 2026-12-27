@@ -1,4 +1,8 @@
 {
+ "1.4.0": [
+  "Sugli schermi larghi i pulsanti della vista, i piani e le stanze sono in un’unica barra sopra il 3D. Il pannello è più stretto e non ripete più le stanze: la casa ha più spazio.",
+  "Il piano scelto si legge anche con i temi che danno una sfumatura alle schede."
+ ],
  "1.3.0": [
   "Il selettore dei piani mostra ogni piano da solo, senza nulla sotto. Il nuovo «Tutti» mostra tutti i piani sovrapposti come sono costruiti, e «Affiancati» li mette uno accanto all’altro."
  ],

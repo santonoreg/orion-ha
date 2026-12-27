@@ -1,4 +1,8 @@
 {
+ "1.4.0": [
+  "Na szerokim ekranie przyciski widoku, piętra i pokoje są na jednym pasku nad widokiem 3D. Panel jest węższy i nie powtarza już pokoi: dom ma więcej miejsca.",
+  "Wybrane piętro jest czytelne także w motywach z gradientem na kartach."
+ ],
  "1.3.0": [
   "Przełącznik pięter pokazuje każde piętro osobno, bez niczego pod spodem. Nowe „Wszystkie” pokazuje wszystkie piętra jedno nad drugim, jak w budynku, a „Obok siebie” ustawia je obok siebie."
  ],

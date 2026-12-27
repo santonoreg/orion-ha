@@ -1,4 +1,8 @@
 {
+ "1.4.0": [
+  "Em ecrãs largos, os botões da vista, os pisos e as divisões estão numa só barra sobre o 3D. O painel é mais estreito e já não repete as divisões: a casa tem mais espaço.",
+  "O piso escolhido lê-se também com temas que dão um gradiente aos cartões."
+ ],
  "1.3.0": [
   "O seletor de pisos mostra cada piso sozinho, sem nada por baixo. O novo «Todos» mostra todos os pisos sobrepostos como estão construídos, e «Lado a lado» coloca-os um ao lado do outro."
  ],

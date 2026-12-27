@@ -1,4 +1,8 @@
 {
+ "1.4.0": [
+  "Sur un écran large, les boutons de la vue, les étages et les pièces sont réunis dans une barre au-dessus de la 3D. Le panneau est plus étroit et ne répète plus les pièces : la maison a plus de place.",
+  "L’étage choisi reste lisible avec les thèmes qui donnent un dégradé aux cartes."
+ ],
  "1.3.0": [
   "Le sélecteur d’étages montre chaque étage seul, sans rien dessous. Le nouveau « Tout » montre tous les étages superposés comme ils sont construits, et « Côte à côte » les place l’un à côté de l’autre."
  ],

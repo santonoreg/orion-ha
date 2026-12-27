@@ -1,4 +1,8 @@
 {
+ "1.4.0": [
+  "Auf breiten Bildschirmen stehen die Ansichtsknöpfe, die Etagen und die Räume in einer Leiste über dem 3D-Bild. Das Panel ist schmaler und wiederholt die Räume nicht mehr: mehr Platz für das Zuhause.",
+  "Die gewählte Etage ist auch bei Designs mit Farbverlauf auf den Karten lesbar."
+ ],
  "1.3.0": [
   "Die Etagenauswahl zeigt jede Etage für sich, ohne die darunter. Neu: „Alle“ zeigt alle Etagen übereinander wie gebaut, „Nebeneinander“ legt sie nebeneinander."
  ],

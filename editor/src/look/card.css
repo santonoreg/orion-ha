@@ -247,14 +247,14 @@ p {
   }
 }
 /* The plan beside the view from inside (look.ts homeMap): the floor one is on, and the little man on it with an arrow the way
-   one looks. At the right over the room buttons, the floors' switch over it. */
+   one looks. At the bottom right of the 3D. */
 .map-card {
   --map-size: clamp(150px, 24cqh, 230px);
 }
 .home-map {
   position: absolute;
   right: calc(var(--panel-w, 0px) + 14px);
-  bottom: 108px;
+  bottom: 18px;
   z-index: 5;
   width: var(--map-size);
   height: var(--map-size);
@@ -288,11 +288,6 @@ p {
 }
 .home-map.folded .map-plan {
   display: none;
-}
-/* important: the switch's own place is set later (look.ts OWN) */
-.inside-home .floor-float {
-  top: auto !important;
-  bottom: calc(108px + var(--map-size) + 12px);
 }
 .map-plan,
 .map-floor {
@@ -463,17 +458,17 @@ p {
 /* A round of the home (look.ts roundBar): the room one is in, what is left on or open in it, and the way on. */
 .round-bar {
   position: absolute;
-  /* in the middle between the view's own buttons and the plan of the floor */
-  left: 78px;
+  /* in the middle between the view's left edge and the plan of the floor */
+  left: 14px;
   right: calc(var(--panel-w, 0px) + var(--map-size) + 28px);
-  bottom: 108px;
+  bottom: 18px;
   z-index: 6;
   margin: 0 auto;
   display: flex;
   align-items: center;
   gap: 12px;
   width: max-content;
-  max-width: min(560px, calc(100% - var(--panel-w, 0px) - var(--map-size) - 106px));
+  max-width: min(560px, calc(100% - var(--panel-w, 0px) - var(--map-size) - 42px));
   padding: 14px 8px 12px 14px;
   border: 1px solid color-mix(in srgb, var(--ink) 16%, transparent);
   border-radius: 24px;
@@ -668,13 +663,13 @@ p {
 .man-dragged.off {
   opacity: 0.45;
 }
-/* Into the room opened, and back above it (look.ts insideBar): over the room buttons, in the middle of what the panel leaves
+/* Into the room opened, and back above it (look.ts insideBar): at the bottom, in the middle of what the panel leaves
    of the 3D; on a phone at the right, across from the view's own buttons. */
 .inside-bar {
   position: absolute;
   left: 0;
   right: var(--panel-w, 0px);
-  bottom: 108px;
+  bottom: 18px;
   z-index: 5;
   display: flex;
   flex-direction: column;
@@ -3581,7 +3576,7 @@ div.tile:not(.wide) {
 @container twin (aspect-ratio>1/1) and (width>=540px) {
   .main {
     --glass-panel: 1;
-    --panel-w: 380px;
+    --panel-w: 290px;
   }
   .workspace {
     position: relative;
@@ -3642,17 +3637,17 @@ div.tile:not(.wide) {
 }
 @container twin (aspect-ratio>1/1) and (width>=1600px) {
   .main {
-    --panel-w: 420px;
+    --panel-w: 340px;
   }
 }
 @container twin (aspect-ratio>1/1) and (width<1100px) {
   .main {
-    --panel-w: 300px;
+    --panel-w: 270px;
   }
 }
 @container twin (aspect-ratio>1/1) and (width<760px) {
   .main {
-    --panel-w: 270px;
+    --panel-w: 250px;
   }
 }
 
@@ -5145,9 +5140,9 @@ button.mini-tile:hover:not(:disabled) {
   }
 }
 
-/* Narrow panel (300 and 270 px): there is no room for the curves and the climate tile icons,
+/* Narrow panel (under 340 px): there is no room for the curves and the climate tile icons,
    nor for the icons of the two tiles next to the camera — without them the summary fits. */
-@container twin (aspect-ratio>1/1) and (width<1100px) {
+@container twin (aspect-ratio>1/1) and (width<1600px) {
   .room-row > svg.room-spark,
   .ctile-chip,
   .watch-grid.stacked .mini-chip {
@@ -6631,7 +6626,7 @@ button.mini-tile:hover:not(:disabled) {
   padding: 8px;
   border-radius: 20px;
   color: var(--ink);
-  background: color-mix(in srgb, var(--card) 96%, transparent);
+  background: var(--card);
   border: 1px solid var(--line);
   box-shadow:
     0 30px 70px -20px color-mix(in srgb, #000 45%, transparent),
@@ -6833,12 +6828,12 @@ button.mini-tile:hover:not(:disabled) {
   border-color: var(--glass-edge);
   box-shadow: 0 4px 14px #0b153510;
 }
-.island-view :is(.note-gear, .view-controls, .floor-float, .room-chip) {
+.island-view :is(.note-gear, .view-controls, .top-bar) {
   --card: color-mix(in srgb, var(--paper) 82%, transparent);
   -webkit-backdrop-filter: blur(16px);
   backdrop-filter: blur(16px);
 }
-.island-view .floor-float :is(.floor-tab, .layout-tab).on {
+.island-view .top-bar :is(.floor-tab, .layout-tab).on {
   background: var(--floor-selection);
   color: #f0f6ff;
   box-shadow: inset 0 0 0 1px #d4e4ff36;
@@ -6878,7 +6873,7 @@ button.mini-tile:hover:not(:disabled) {
   --card: #ffdece;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .island-view :is(.forecast, .scene-choices button, .room-list, .floor-float, .view-controls, .note-gear) {
+  .island-view :is(.forecast, .scene-choices button, .room-list, .top-bar, .view-controls, .note-gear) {
     transition:
       background-color 0.45s ease,
       border-color 0.45s ease,
@@ -7142,4 +7137,185 @@ button.mini-tile:hover:not(:disabled) {
   background: transparent;
   padding: 0;
   height: 32px;
+}
+
+/* ── The bar over the 3D ─────────────────────────────────────────────────
+   On a wide card the view's own buttons, the floors and the rooms are one bar along the top of the 3D, so that nothing
+   stands over the home itself. On a phone, a low card and a compact one there is no bar: each has its own place there. Where
+   the rooms are in the bar, the panel does not list them a second time; a card too narrow for them there keeps the list. */
+.top-bar {
+  display: contents;
+}
+@container twin (aspect-ratio>1/1) and (width>=540px) and (height>=600px) {
+  :host(.embedded) .main {
+    padding-top: 12px;
+  }
+  .panel-glass {
+    top: -12px;
+  }
+  :host(:not(.compact)) .top-bar {
+    --bar-h: 48px;
+    position: absolute;
+    top: var(--bar-top, 0);
+    left: 14px;
+    /* the notifications' dots and gear end the bar's line */
+    right: calc(var(--panel-w) + 116px);
+    z-index: 6;
+    display: flex;
+    align-items: center;
+    height: var(--bar-h);
+    padding: 0 5px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: var(--card);
+    color: var(--ink);
+    box-shadow: 0 6px 18px rgb(0 0 0 / 18%);
+    pointer-events: auto;
+  }
+  :host(:not(.compact)) .below-modes .top-bar {
+    right: calc(var(--panel-w) + 14px);
+  }
+  :host(:not(.compact)) .top-bar > * {
+    position: static;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .top-bar .view-controls {
+    flex: none;
+    flex-direction: row;
+    align-items: center;
+    gap: 2px;
+    padding: 0;
+  }
+  .top-bar .view-controls .divider {
+    display: none;
+  }
+  .top-bar .icon-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+  }
+  .top-bar .icon-btn.dn-auto::after {
+    right: 5px;
+    bottom: 5px;
+  }
+  .top-bar .man-btn[aria-pressed='true'] {
+    background: color-mix(in srgb, var(--ink) 17%, transparent);
+    color: var(--ink);
+  }
+  .top-bar .floor-row:not([hidden]) {
+    flex: 0 1 auto;
+    min-width: 0;
+    gap: 2px;
+    align-items: center;
+  }
+  .top-bar .floor-row:not([hidden]),
+  :host(:not(.compact)) .top-bar .room-strip:not(:empty) {
+    margin-left: 7px;
+    padding-left: 7px;
+    border-left: 1px solid var(--line);
+  }
+  .top-bar :is(.floor-switch, .whole-layout) {
+    gap: 2px;
+    padding: 0;
+    background: none;
+  }
+  .top-bar .floor-tab {
+    display: flex;
+    align-items: center;
+    height: 38px;
+    padding: 0 11px;
+    border-radius: 11px;
+  }
+  .top-bar .layout-tab {
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+  }
+  /* A tint of the text colour: a theme may give the cards a gradient, which is no colour to write on a filled button with. */
+  .top-bar :is(.floor-tab, .layout-tab).on,
+  .top-bar .room-chip.selected {
+    background: color-mix(in srgb, var(--ink) 17%, transparent);
+    color: var(--ink);
+    box-shadow: none;
+  }
+  :host(:not(.compact)) .top-bar .room-strip {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    justify-content: flex-start;
+    gap: 2px;
+    padding: 0 12px 0 0;
+    overflow-x: auto;
+    -webkit-mask-image: linear-gradient(to left, transparent, #000 14px);
+    mask-image: linear-gradient(to left, transparent, #000 14px);
+  }
+  :host(:not(.compact)) .top-bar .room-chip {
+    flex: none;
+    flex-direction: row;
+    gap: 7px;
+    height: 38px;
+    padding: 0 12px 0 10px;
+    border-color: transparent;
+    border-radius: 11px;
+    font-size: 13px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  :host(:not(.compact)) .top-bar .room-chip:not(.selected, .room-lifted) {
+    background: none;
+  }
+  :host(:not(.compact)) .top-bar .room-chip:hover {
+    color: var(--ink);
+  }
+  .top-bar .room-chip svg {
+    width: 17px;
+    height: 17px;
+  }
+  .top-bar .room-chip .room-grip {
+    top: 0;
+    height: 11px;
+  }
+  .top-bar .room-chip .room-grip svg {
+    width: 11px;
+    height: 11px;
+  }
+  .shell:not(.below-modes) .note-gear {
+    top: 0;
+    right: calc(var(--panel-w) + 14px);
+    justify-content: center;
+    width: 94px;
+    height: 48px;
+    border-radius: 16px;
+  }
+  .notifications {
+    top: 58px;
+  }
+  .below-modes .notifications {
+    top: calc(var(--bar-top) + 58px);
+  }
+  .pic-settings {
+    top: calc(var(--bar-top, 0px) + 56px);
+    bottom: auto;
+    left: 14px;
+    max-height: calc(100% - var(--bar-top, 0px) - 74px);
+  }
+}
+@container twin (aspect-ratio>1/1) and (width>=1000px) and (height>=600px) {
+  .sidebar > .rooms-overview {
+    display: none !important;
+  }
+}
+@container twin (aspect-ratio>1/1) and (540px<=width<1000px) and (height>=600px) {
+  :host(:not(.compact)) .top-bar .room-strip {
+    display: none;
+  }
+  :host(:not(.compact)) .top-bar {
+    right: auto;
+    max-width: calc(100% - var(--panel-w) - 130px);
+  }
 }

@@ -1,4 +1,8 @@
 {
+ "1.4.0": [
+  "En pantallas anchas, los botones de la vista, las plantas y las habitaciones están en una sola barra sobre el 3D. El panel es más estrecho y ya no repite las habitaciones: la casa tiene más espacio.",
+  "La planta elegida se lee también con temas que dan un degradado a las tarjetas."
+ ],
  "1.3.0": [
   "El selector de plantas muestra cada planta sola, sin nada debajo. La nueva opción «Todos» muestra todas apiladas como están construidas, y «Uno al lado del otro» las pone una junto a otra."
  ],
