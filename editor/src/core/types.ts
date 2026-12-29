@@ -808,6 +808,8 @@ export interface Plan {
   dwelling?: Dwelling;
   /** The home's roof (core/roof-shape.ts): one for the whole home, over every floor's part open to the sky. None: no roof. */
   roof?: RoofPlan;
+  /** The exterior walls' colours. None: the usual light finish. */
+  facade?: FacadePlan;
   /** Exterior lights anchored to the outer face of a room wall on any floor. */
   facadeLights?: FacadeLight[];
   /** One lot in the same metre coordinates as every floor. */
@@ -1106,6 +1108,14 @@ export type FacadeSideId = 'S' | 'E' | 'N' | 'W';
 /** A band of wall between two heights; `last` is the top band (its top face shows). */
 export interface WallBand extends Prism {
   last: boolean;
+}
+
+/** The exterior walls' colours, '#rrggbb'. */
+export interface FacadePlan {
+  /** Of every side. None: the usual light finish. */
+  color?: string;
+  /** Of the sides with a colour of their own: S the plan's bottom, E its right, N its top, W its left. */
+  sides?: Partial<Record<FacadeSideId, string>>;
 }
 
 /** The exterior walls on one side of the building: their shape on the plan and their bands up the height. */

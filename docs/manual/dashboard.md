@@ -104,12 +104,12 @@ dashboard: rename or hide it in Home Assistant's settings.
 The integration loads the card itself: there is no resource to add. In the card's code you can add four options, for
 example `floor: Upstairs` or `height: 70vh`:
 
-| Option      | What it does                                                                                                                                                                           |
-| ----------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `dashboard` | The ID after `orion-home-3d-3d-` in a published dashboard’s address. Omit it for the main dashboard. An ID that matches no dashboard takes the main dashboard's view, without a message.   |
-| `floor`     | Floor name, Home Assistant floor or ID, in any letter case. By default, **Sky island** opens **Outside** and **Standard view** opens on the saved floor or the nearest entrance floor. |
-| `height`    | A number is pixels. Without it: 600 px, a compact card 360 px. In a panel view and in a sections view the card fills the space Home Assistant gives it instead.                        |
-| `compact`   | `false` keeps the card whole on any dashboard.                                                                                                                                         |
+| Option      | What it does                                                                                                                                                                             |
+| ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `dashboard` | The ID after `orion-home-3d-3d-` in a published dashboard’s address. Omit it for the main dashboard. An ID that matches no dashboard takes the main dashboard's view, without a message. |
+| `floor`     | Floor name, Home Assistant floor or ID, in any letter case. By default the card opens on the whole home.                                                                                 |
+| `height`    | A number is pixels. Without it: 600 px, a compact card 360 px. In a panel view and in a sections view the card fills the space Home Assistant gives it instead.                          |
+| `compact`   | `false` keeps the card whole on any dashboard.                                                                                                                                           |
 
 **The compact card.** Once the Orion Home 3D dashboard exists, the card on any other dashboard (not in a panel view) is
 compact: the 3D as a live picture that does not turn (the page scrolls over it), **Now** over its top and the room chips
@@ -143,6 +143,16 @@ something:
 - **Cleaning**: robot vacuums, with a start button and **Return to dock** (see [Devices](devices.md)).
 - **Statistics**: what Home Assistant records, by **Climate**, **Energy** and **Connectivity**, over a **Week**,
   **Month** or **Year**.
+
+**The whole home first.** In **Standard view** the card opens on the whole home as it stands, solid and under its
+[roof](roof.md). The slider in the bar sets how see-through the walls and the roof are, for the whole home and for one
+floor alike: all the way left they are solid, all the way right the rooms are open to view. Turning the home does not change
+it. The slider starts at solid each time the card opens.
+
+**2D and 3D.** With one floor shown, **2D** (**Show the floor as a plan**) draws it straight from above, as a floor plan: each
+room with its name, temperature and humidity, and a dot for each lamp. Tap a lamp's dot to switch it, a room's name to
+open the room. Drag to move the plan, pinch or use the wheel to zoom. **3D** brings the floor back. A home on a
+sky island has no plan view.
 
 **The bar at the bottom of the 3D.** On a card at least 600 px high and wider than it is high, the view's buttons, the floors and the
 rooms are in one bar along the bottom of the 3D. From 1000 px wide it has the rooms; those that do not fit scroll sideways.

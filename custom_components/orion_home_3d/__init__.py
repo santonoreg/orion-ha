@@ -100,6 +100,7 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
     for command in (
         ws_plan_get,
         ws_plan_save,
+        ws_plan_change,
         ws_plan_subscribe,
         ws_photo_get,
         ws_photo_place,
@@ -301,20 +302,15 @@ def ws_plan_get(hass: HomeAssistant, connection: websocket_api.ActiveConnection,
         connection.send_result(msg["id"], {"plan": d["data"]["plan"], "rev": d["data"]["rev"]})
 
 
-@websocket_api.require_admin
-@websocket_api.websocket_command(
-    {vol.Required("type"): "orion_home_3d/plan/save", vol.Required("plan"): dict, vol.Optional("rev"): int}
-)
-@callback
-def ws_plan_save(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
-    """Save the plan. rev — the revision it was edited from: if it differs, the plan was already changed in another window (conflict), not written."""
-    if (d := _loaded(hass, connection, msg)) is None:
-        return
+def _store_plan(
+    hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any], d: dict[str, Any], plan: dict[str, Any]
+) -> None:
+    """Keep a plan that came with msg in place of the stored one, or say why not."""
     data = d["data"]
     if "rev" in msg and msg["rev"] != data["rev"]:
         connection.send_error(msg["id"], "conflict", f"plan changed elsewhere (rev {data['rev']})")
         return
-    if len(json.dumps(msg["plan"], separators=(",", ":"))) > PLAN_MAX_BYTES:
+    if len(json.dumps(plan, separators=(",", ":"))) > PLAN_MAX_BYTES:
         connection.send_error(msg["id"], "too_large", "plan is too large")
         return
     # the formats (D-121): an older editor does not write over a newer plan, even with “Keep mine” (no rev); a newer one first
@@ -322,16 +318,93 @@ def ws_plan_save(hass: HomeAssistant, connection: websocket_api.ActiveConnection
     stored = data["plan"]
     if isinstance(stored, dict):
         before = _format_of(stored)
-        after = _format_of(msg["plan"])
+        after = _format_of(plan)
         if after < before:
             connection.send_error(msg["id"], "newer_plan", f"the plan is format {before}; this editor writes format {after}")
             return
         if after > before:
             _keep_before_format(hass, stored, data["rev"])
-    data["plan"], data["rev"] = msg["plan"], data["rev"] + 1
+    data["plan"], data["rev"] = plan, data["rev"] + 1
     _save(d)
     connection.send_result(msg["id"], {"rev": data["rev"]})
     async_dispatcher_send(hass, SIGNAL_PLAN)
+
+
+@websocket_api.require_admin
+@websocket_api.websocket_command(
+    {vol.Required("type"): "orion_home_3d/plan/save", vol.Required("plan"): dict, vol.Optional("rev"): int}
+)
+@callback
+def ws_plan_save(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
+    """Save the plan. rev — the revision it was edited from: if it differs, the plan was already changed in another window (conflict), not written."""
+    if (d := _loaded(hass, connection, msg)) is not None:
+        _store_plan(hass, connection, msg, d, msg["plan"])
+
+
+def _changed_plan(plan: dict[str, Any], changes: list[dict[str, Any]]) -> dict[str, Any]:
+    """A copy of the plan with the changes made in turn; ValueError: one of them does not fit it.
+
+    A change is {"path": [keys and list places], "value": what stands there from now on}, with no value: what is there goes. A
+    list's items may be named by their id in place of their place; one place past the last adds an item.
+    """
+    changed = copy.deepcopy(plan)
+    for change in changes:
+        *way, last = change["path"]
+        try:
+            holder: Any = changed
+            for step in way:
+                holder = holder[_place(holder, step)]
+            place = _place(holder, last)
+            if "value" not in change:
+                del holder[place]
+            elif isinstance(holder, list) and place == len(holder):
+                holder.append(change["value"])
+            else:
+                holder[place] = change["value"]
+        except (KeyError, IndexError, TypeError) as error:
+            raise ValueError(f"no such place in the plan: {change['path']}") from error
+    return changed
+
+
+def _place(holder: Any, step: str | int) -> str | int:
+    """Where a step of a change's path leads in a list or an object: an item's id is its place in the list."""
+    if not isinstance(holder, list):
+        return step
+    if isinstance(step, str):
+        return next((i for i, item in enumerate(holder) if isinstance(item, dict) and item.get("id") == step), -len(holder) - 1)
+    if step < 0:
+        raise IndexError(step)
+    return step
+
+
+@websocket_api.require_admin
+@websocket_api.websocket_command(
+    {
+        vol.Required("type"): "orion_home_3d/plan/change",
+        vol.Required("rev"): int,
+        vol.Required("changes"): [
+            {
+                vol.Required("path"): vol.All([vol.Any(str, int)], vol.Length(min=1)),
+                vol.Optional("value"): object,
+            }
+        ],
+    }
+)
+@callback
+def ws_plan_change(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
+    """Change parts of the plan without sending it whole (_changed_plan); all of the changes or, if one does not fit, none."""
+    if (d := _loaded(hass, connection, msg)) is None:
+        return
+    plan = d["data"]["plan"]
+    if not isinstance(plan, dict):
+        connection.send_error(msg["id"], "no_plan", "there is no plan yet")
+        return
+    try:
+        changed = _changed_plan(plan, msg["changes"])
+    except ValueError as error:
+        connection.send_error(msg["id"], "bad_change", str(error))
+        return
+    _store_plan(hass, connection, msg, d, changed)
 
 
 @websocket_api.websocket_command(

@@ -1,4 +1,9 @@
 {
+ "1.5.0": [
+  "Het dashboard opent met het hele huis, massief en onder zijn dak. Een schuif regelt hoe doorzichtig muren en dak zijn; draaien verandert dat niet meer.",
+  "Bij één verdieping toont 2D die als plattegrond van boven, met temperatuur en vochtigheid per kamer en lampen om aan te tikken.",
+  "De gevelkleur kies je in Omgeving."
+ ],
  "1.4.1": [
   "De balk met weergaveknoppen, verdiepingen en kamers staat nu onder in de 3D en bedekt de maan en de zon niet meer. In het paneel gebruiken de camera en Connectiviteit de volle breedte."
  ],

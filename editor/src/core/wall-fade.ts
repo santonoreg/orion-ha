@@ -1,5 +1,6 @@
 // An exterior wall on the camera's side fades away to show the rooms and comes back as the home is turned, instead of vanishing
-// and appearing at once. What is left of it, a see-through wall, is ghost-wall.ts.
+// and appearing at once. What is left of it, a see-through wall, is ghost-wall.ts. A wall may also stay part of the way there: as
+// see-through as the dashboard's slider has it.
 //
 // Only a frame's drawing knows of it. While something fades its materials are changed for see-through copies (dress), and put
 // back once the frame is drawn, so the rest of the view (the rooms' light mask, the occlusion, a tap) never meets a copy, and a
@@ -30,8 +31,8 @@ interface FadingPart {
   object: THREE.Object3D;
   /** How much of it is there, 0 to 1. */
   share: number;
-  /** Whether it is to be shown. */
-  shown: boolean;
+  /** How much of it there is to be, 0 to 1. */
+  wanted: number;
   /** The last sync it was asked for in: one missing since then starts anew, with no fade. */
   sync: number;
   hanging: () => THREE.Object3D[];
@@ -129,11 +130,17 @@ export interface ShowOptions {
 /** What three.js gives a scene's hook besides the view: nothing of it is used (room-light-mask.ts). */
 const NONE = null as never;
 
+/** Less of a thing than this casts no shadow and lets a tap through to what is behind it. */
+const SOLID_SHARE = 0.5;
+const isSolid = (share: number): boolean => share >= SOLID_SHARE;
+
 const NOTHING_HANGS = (): THREE.Object3D[] => [];
 
 export class WallFades {
   private readonly parts = new WeakMap<THREE.Object3D, FadingPart>();
   private readonly moving = new Set<FadingPart>();
+  /** What stands still part of the way there. */
+  private readonly held = new Set<FadingPart>();
   /** The parts of the last sync: those the shaders are made ready for (prepare). */
   private current: FadingPart[] = [];
   private toPrepare: FadingPart[] = [];
@@ -165,8 +172,9 @@ export class WallFades {
     this.current = [];
   }
 
-  /** Shows a thing or hides it. → how much of it is shown now, 0 to 1. */
-  show(object: THREE.Object3D, shown: boolean, options: ShowOptions = {}): number {
+  /** Shows a thing, hides it, or shows a share of it, 0 to 1. → how much of it is shown now, 0 to 1. */
+  show(object: THREE.Object3D, shown: boolean | number, options: ShowOptions = {}): number {
+    const wanted = Number(shown);
     const known = this.parts.get(object);
     const isNew = !known || known.sync < this.sync - 1;
     const part: FadingPart =
@@ -174,7 +182,7 @@ export class WallFades {
       ({
         object,
         share: 0,
-        shown,
+        wanted,
         sync: 0,
         hanging: NOTHING_HANGS,
       } satisfies FadingPart);
@@ -182,31 +190,39 @@ export class WallFades {
     this.current.push(part);
     part.sync = this.sync;
     part.hanging = options.hanging ?? NOTHING_HANGS;
-    const turned = part.shown !== shown;
-    part.shown = shown;
+    const turned = part.wanted !== wanted;
+    const wasSolid = isSolid(part.wanted);
+    part.wanted = wanted;
     if (isNew || options.instant || (turned && !this.busy && !this.isReady())) {
-      part.share = shown ? 1 : 0;
+      part.share = wanted;
       this.moving.delete(part);
-      if (object.visible !== shown) this.host.shadowsChanged();
+      if (object.visible !== wanted > 0 || wasSolid !== isSolid(wanted)) this.host.shadowsChanged();
     } else if (turned) {
       this.moving.add(part);
       this.host.shadowsChanged();
     }
+    this.hold(part);
     object.visible = part.share > 0 || this.moving.has(part);
     return part.share;
   }
 
-  /** Whether a thing is fading away: it takes no tap any more. */
+  /** A thing that is where it goes, part of the way there, is drawn see-through in every frame. */
+  private hold(part: FadingPart): void {
+    if (!this.moving.has(part) && part.share > 0 && part.share < 1) this.held.add(part);
+    else this.held.delete(part);
+  }
+
+  /** Whether a thing is fading away or mostly see-through: it takes no tap. */
   isLeaving(object: THREE.Object3D): boolean {
     const part = this.parts.get(object);
-    return !!part && !part.shown && this.moving.has(part);
+    return !!part && !isSolid(part.wanted) && (this.moving.has(part) || this.held.has(part));
   }
 
   /** The things on their way go on. → whether there were any (the frame is drawn). */
   step(seconds: number): boolean {
     if (!this.moving.size) return false;
     for (const part of this.moving) {
-      const wanted = part.shown ? 1 : 0;
+      const {wanted} = part;
       part.share = fadeStep(part.share, wanted, seconds);
       // gone from the home meanwhile (the walls were built again)
       const isGone = part.sync !== this.sync;
@@ -222,9 +238,10 @@ export class WallFades {
   }
 
   private end(part: FadingPart): void {
-    part.share = part.shown ? 1 : 0;
-    part.object.visible = part.shown;
+    part.share = part.wanted;
+    part.object.visible = part.wanted > 0;
     this.moving.delete(part);
+    this.hold(part);
   }
 
   /** A thing's own material (the first of several), in a frame it is dressed for too. */
@@ -232,12 +249,14 @@ export class WallFades {
     return [this.own.get(thing) ?? thing.material].flat()[0];
   }
 
-  /** The things on their way made ready for one frame. → puts them back as they were. */
+  /** The things on their way or part of the way there made ready for one frame. → puts them back as they were. */
   dress(): () => void {
-    if (!this.moving.size) return () => {};
+    // gone from the home meanwhile (the walls were built again)
+    for (const part of this.held) if (part.sync !== this.sync) this.held.delete(part);
+    if (!this.moving.size && !this.held.size) return () => {};
     const undo: Array<() => void> = [];
     this.copies.free();
-    for (const part of this.moving) this.dressPart(part, undo);
+    for (const part of [...this.moving, ...this.held]) this.dressPart(part, undo);
     return () => {
       for (const back of undo) back();
     };
@@ -264,7 +283,7 @@ export class WallFades {
         });
         thing.material = Array.isArray(material) ? material.map(fadedOf) : fadedOf(material);
         // its shadow is there as it starts to come, and gone as it starts to go: the shadow map is drawn once for a fade
-        thing.castShadow = castShadow && part.shown;
+        thing.castShadow = castShadow && isSolid(part.wanted);
       });
     }
   }

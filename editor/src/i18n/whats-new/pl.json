@@ -1,4 +1,9 @@
 {
+ "1.5.0": [
+  "Pulpit otwiera się na całym domu, pełnym i pod dachem. Suwak ustawia przezroczystość ścian i dachu; obracanie domu już jej nie zmienia.",
+  "Przy jednym piętrze 2D pokazuje je jako rzut z góry, z temperaturą i wilgotnością pokoi oraz lampami do dotknięcia.",
+  "Kolor elewacji wybiera się w Otoczeniu."
+ ],
  "1.4.1": [
   "Pasek z przyciskami widoku, piętrami i pokojami jest teraz na dole widoku 3D i nie zasłania księżyca ani słońca. W panelu kamera i łączność zajmują całą szerokość."
  ],

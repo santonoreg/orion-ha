@@ -13,7 +13,7 @@ import type {SwitchPower} from './switches.ts';
 import type {RunGeo} from './runs.ts';
 import type {PlacedSensor, RoomView} from './sensors.ts';
 import {outline as itemOutline, stepsOverThings} from './layout.ts';
-import {isStairs} from './catalog.ts';
+import {isStairs, zOf} from './catalog.ts';
 import {stairSlices} from './stairs.ts';
 import {doorLook} from './door-look.ts';
 import type {ShownDoorLook} from './door-look.ts';
@@ -215,6 +215,7 @@ export function lowerStoreys(plan: Plan, whole: WholeHomeLayout | null = null): 
     const stairs = storey.furniture.filter(isStairs).map(item => withRoomUnder(storey, item));
     const filler = apart ? [] : overhang(over, walls.g.footprint);
     const wing = whole ? [] : notUnder(walls.g.footprint, over);
+    const cover = whole === 'stacked' ? notUnder(roofedFootprint(walls.g, rooms), over) : [];
     if (!apart) over = joined(roofedFootprint(walls.g, rooms), filler);
     const open = whole ? [] : rooms.filter(openToSky);
     list.push({
@@ -225,6 +226,7 @@ export function lowerStoreys(plan: Plan, whole: WholeHomeLayout | null = null): 
       under: facts.level === shown.level - 1,
       ...(filler.length ? {filler} : {}),
       ...(wing.length ? {wing} : {}),
+      ...(cover.length ? {cover} : {}),
       ...(open.length
         ? {
             outdoor: {
@@ -254,6 +256,13 @@ export function lowerStoreys(plan: Plan, whole: WholeHomeLayout | null = null): 
           }
         : {}),
     });
+  }
+  // what goes down through a floor's slab (its stairs' opening, steps to the floor below) would hang under a floor standing
+  // on the ground
+  const isUnderground = (item: SceneItem): boolean => zOf(item) + item.h <= 0;
+  for (const storey of apart ? list : list.slice(-1)) {
+    storey.stairs = storey.stairs.filter(item => !isUnderground(item));
+    if (storey.whole) storey.whole.items = storey.whole.items.filter(item => !isUnderground(item));
   }
   return list;
 }

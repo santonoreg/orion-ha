@@ -480,6 +480,10 @@ const OWN = `:host{position:absolute;inset:0;z-index:5;display:block;pointer-eve
 const SIDE_BY_SIDE_SVG =
   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="7" width="8" height="10" rx="1.5"/><rect x="13.5" y="7" width="8" height="10" rx="1.5"/></svg>';
 
+/** Two walls, one over the other: the one in front see-through. */
+const SEE_THROUGH_SVG =
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="12" height="12" rx="2" fill="currentColor" fill-opacity=".45"/><rect x="8.5" y="8.5" width="12" height="12" rx="2" stroke-dasharray="2.5 2"/></svg>';
+
 const OVERVIEW = [
   '.overview-heading',
   '.now-panel',
@@ -553,7 +557,7 @@ export function createLook(ed: LookEditor, host0: HTMLElement): LookPanel {
   root.innerHTML = `<style>${CARD_CSS}\n${OWN}</style>
     <div class="shell night" data-level="overview" style="${NOTE_EASE_STYLE}"><main class="main"><div class="workspace">
       <section class="map-card" aria-label="${escape(t('Interactive 3D model of the home'))}"><div class="canvas-wrap"><div class="pins"></div><div class="lamp-tip" aria-hidden="true" hidden></div><div class="reading-tip" aria-hidden="true" hidden><b></b><small></small></div><div class="man-dragged" aria-hidden="true" hidden>${icon('man')}</div>${NOTES_MARKUP()}</div>
-        <div class="view-bar"><div class="view-controls"></div><div class="floor-row floor-float" hidden></div><nav class="room-strip" aria-label="${escape(t('Rooms|spaces'))}"></nav></div><div class="inside-bar" hidden><p class="inside-hint" hidden></p><button class="inside-btn" data-action="inside"></button></div><div class="view-wait" role="status" hidden><span><i class="loader"></i><b></b></span></div><div class="round-bar" role="group" aria-label="${escape(t('A round of the home'))}" hidden></div><section class="home-map" hidden><div class="map-plan" role="img" aria-label="${escape(t('Plan of the floor'))}" title="${escape(t('Tap the plan to walk there'))}"><div class="map-floor"></div><i class="map-mark" hidden></i><div class="map-man">${MAP_MAN}</div></div><button class="map-fold" data-action="map-fold"></button></section><div class="thing-card" role="group" hidden></div><section class="pic-settings" aria-label="${escape(t('3D picture'))}" hidden></section><p class="room-order-said" role="status" aria-live="polite"></p>
+        <div class="view-bar"><div class="view-controls"></div><div class="floor-row floor-float" hidden></div><label class="see-through" title="${escape(t('How see-through the walls and the roof are'))}" hidden>${SEE_THROUGH_SVG}<input type="range" min="0" max="100" value="0" aria-label="${escape(t('How see-through the walls and the roof are'))}"></label><nav class="room-strip" aria-label="${escape(t('Rooms|spaces'))}"></nav></div><div class="inside-bar" hidden><p class="inside-hint" hidden></p><button class="inside-btn" data-action="inside"></button></div><div class="view-wait" role="status" hidden><span><i class="loader"></i><b></b></span></div><div class="round-bar" role="group" aria-label="${escape(t('A round of the home'))}" hidden></div><section class="home-map" hidden><div class="map-plan" role="img" aria-label="${escape(t('Plan of the floor'))}" title="${escape(t('Tap the plan to walk there'))}"><div class="map-floor"></div><i class="map-mark" hidden></i><div class="map-man">${MAP_MAN}</div></div><button class="map-fold" data-action="map-fold"></button></section><div class="thing-card" role="group" hidden></div><section class="pic-settings" aria-label="${escape(t('3D picture'))}" hidden></section><p class="room-order-said" role="status" aria-live="polite"></p>
         <aside class="layout-tray" aria-label="${escape(t('Add to panel'))}" hidden></aside></section>
       <div class="panel-glass" aria-hidden="true"></div>
       <aside class="sidebar" aria-label="${escape(t('Home controls'))}">
@@ -1748,10 +1752,38 @@ export function createLook(ed: LookEditor, host0: HTMLElement): LookPanel {
       );
     }
   }
+  // The floor drawn as a plan: each room's name with its temperature and humidity, and its lamps, a tap switching them.
+  function planPins(M: LookModel): string {
+    const rooms = ed.plan.rooms.filter(room => !room.solid);
+    const names = rooms.map(room => {
+      const known = M.rooms.find(each => each.id === room.id);
+      const {temperature = null, humidity = null} = known ? (M.climate[room.id] ?? {}) : {};
+      const name = known?.name || (room.area && ed.areaName(room.area)) || room.name || '';
+      const readings = [
+        temperature === null ? '' : `<b>${escape(num(temperature))}°</b>`,
+        humidity === null ? '' : `<i>${escape(num(humidity))}%</i>`,
+      ].join('');
+      const inside = `<span>${escape(name)}</span>${readings ? `<small>${readings}</small>` : ''}`;
+      return known
+        ? `<button class="plan-pin${cur() === room.id ? ' selected' : ''}" data-action="room" data-room="${escape(room.id)}">${inside}</button>`
+        : `<span class="plan-pin" data-room="${escape(room.id)}">${inside}</span>`;
+    });
+    const lamps = M.rooms.flatMap(room =>
+      room.lamps.flatMap(lamp => {
+        const points = ed.plan.lights.find(light => light.id === lamp.id)?.points ?? [];
+        const label = `${lamp.name} · ${lamp.on ? t('On') : t('Off')}`;
+        return points.map(
+          ([x, y]) =>
+            `<button class="plan-lamp${lamp.on ? ' on' : ''}" data-action="plan-lamp" data-id="${escape(lamp.id)}" data-at="${x},${y}" title="${escape(label)}" aria-label="${escape(label)}"></button>`,
+        );
+      }),
+    );
+    return [...lamps, ...names].join('');
+  }
   // on the model — the section number above each room's floor (stat-pin, as in 3d_floor), at the room label point; moves with the view
   function pins(M: LookModel): void {
     const map = nav.current.level === 'stats' && !editing && st.shown ? sectionMap(st.section, st.shown) : {};
-    const html = Object.entries(map)
+    const sections = Object.entries(map)
       .map(([id, v]) => {
         const r = M.rooms.find(x => x.id === id);
         return r
@@ -1759,11 +1791,24 @@ export function createLook(ed: LookEditor, host0: HTMLElement): LookPanel {
           : '';
       })
       .join('');
+    const html = nav.current.level !== 'stats' && !editing && isFlat() ? planPins(M) : sections;
     if (html !== st.pinHtml) {
       st.pinHtml = html;
       $('.pins').innerHTML = html;
     }
     if (html && !st.raf) st.raf = requestAnimationFrame(placePins);
+  }
+  /** Where on the plan a pin stands: a place of its own, or its room's label point. */
+  function pinPlace(pin: HTMLElement): Point | null {
+    if (pin.dataset.at) return pin.dataset.at.split(',').map(Number) as Point;
+    const r = ed.plan.rooms.find(x => x.id === pin.dataset.room);
+    if (!r) return null;
+    let p = st.pins.get(r.id);
+    if (p?.poly !== r.polygon) {
+      p = {poly: r.polygon, at: labelPoint(r.polygon)};
+      st.pins.set(r.id, p);
+    }
+    return p.at;
   }
   function placePins(): void {
     st.raf = 0;
@@ -1775,14 +1820,9 @@ export function createLook(ed: LookEditor, host0: HTMLElement): LookPanel {
       const b = box.getBoundingClientRect();
       const c = cv.getBoundingClientRect();
       for (const pin of box.children as HTMLCollectionOf<HTMLElement>) {
-        const r = ed.plan.rooms.find(x => x.id === pin.dataset.room);
-        if (!r) continue;
-        let p = st.pins.get(r.id);
-        if (p?.poly !== r.polygon) {
-          p = {poly: r.polygon, at: labelPoint(r.polygon)};
-          st.pins.set(r.id, p);
-        }
-        const v = cam.position.clone().set(p.at[0], 0.06, -p.at[1]).project(cam);
+        const at = pinPlace(pin);
+        if (!at) continue;
+        const v = cam.position.clone().set(at[0], 0.06, -at[1]).project(cam);
         pin.style.transform = `translate(${(c.left + ((v.x + 1) / 2) * c.width - b.left).toFixed(1)}px,${(c.top + ((1 - v.y) / 2) * c.height - b.top).toFixed(1)}px) translate(-50%,-50%)`;
         pin.style.visibility = v.z < 1 ? 'visible' : 'hidden';
       }
@@ -3143,7 +3183,7 @@ export function createLook(ed: LookEditor, host0: HTMLElement): LookPanel {
         : '';
     $('.view-controls').innerHTML =
       `${floors}<button class="icon-btn" data-action="home" title="${escape(t('Whole home'))}" aria-label="${escape(t('Whole home'))}">${icon('home')}</button>
-      ${manButton()}${mode === null ? '' : `<div class="divider"></div><button class="icon-btn${auto ? ' dn-auto' : ''}" data-action="night"${tipWanted() ? '' : ` title="${escape(dn)}"`} aria-label="${escape(dn)}">${icon(n ? 'moon' : 'sun')}</button>`}${pictureButton()}`;
+      ${manButton()}${flatButton()}${mode === null ? '' : `<div class="divider"></div><button class="icon-btn${auto ? ' dn-auto' : ''}" data-action="night"${tipWanted() ? '' : ` title="${escape(dn)}"`} aria-label="${escape(dn)}">${icon(n ? 'moon' : 'sun')}</button>`}${pictureButton()}`;
     if (mode === null) return;
     const nb = $('.view-controls [data-action=night]');
     dayNightTip(nb, nb.closest('.canvas-wrap') || nb.closest('.map-card'), 'right', () => mode ?? 'auto');
@@ -3157,6 +3197,25 @@ export function createLook(ed: LookEditor, host0: HTMLElement): LookPanel {
     const title = insideShown ? name : t('Step inside: tap, or drag onto the floor');
     const off = editing || lay ? ' disabled' : '';
     return `<div class="divider"></div><button class="icon-btn man-btn" data-action="man" title="${escape(title)}" aria-label="${escape(name)}" aria-pressed="${insideShown}"${off}>${icon(insideShown ? 'cube' : 'man')}</button>`;
+  }
+  // ---------- a floor as a plan, and how see-through the home is ----------
+  let isFlatWanted = false;
+  /** One floor is seen from above, on no island: it can be drawn as a plan. */
+  const canBeFlat = (): boolean =>
+    !insideShown && !ed.wholeHome?.() && !ed.outsideLook?.() && !ed.island?.active;
+  const isFlat = (): boolean => isFlatWanted && canBeFlat();
+  function flatButton(): string {
+    if (!ed.plan.rooms.length || !canBeFlat()) return '';
+    const title = isFlatWanted ? t('Show the floor in 3D') : t('Show the floor as a plan');
+    return `<div class="divider"></div><button class="icon-btn flat-btn" data-action="flat" title="${escape(title)}" aria-label="${escape(title)}">${isFlatWanted ? '3D' : '2D'}</button>`;
+  }
+  let seeThrough = 0;
+  function showSeeThrough(): void {
+    ed.view.setFlat(isFlat());
+    ed.view.setSeeThrough(seeThrough);
+    const slider = $('.see-through');
+    slider.hidden = isFlat() || insideShown || !ed.plan.rooms.length;
+    find<HTMLInputElement>(slider, 'input').value = String(Math.round(seeThrough * 100));
   }
   // the 3D picture's button, under day / night: only where the picture can be set (the editor's Preview, the card)
   function pictureButton(): string {
@@ -3236,6 +3295,11 @@ export function createLook(ed: LookEditor, host0: HTMLElement): LookPanel {
     ed.setWholeLayout?.(layout);
     ed.setWholeHome?.(true);
   }
+  /** The whole home as it stands: from outside under its roof, where it has one. */
+  function showWholeHome() {
+    if (outsideOffered() && !ed.island?.enabled) showOutside();
+    else showAllFloors('stacked');
+  }
   function showOutside() {
     if (hasStoreys(ed.plan)) {
       if (!ed.island?.enabled) ed.setWholeLayout?.('stacked');
@@ -3270,11 +3334,12 @@ export function createLook(ed: LookEditor, host0: HTMLElement): LookPanel {
       })
       .join('');
     // the home from outside, as the roof is over the top floor: last in the row
-    const outsideTab = outsideOffered()
-      ? `<button class="floor-tab${outside ? ' on' : ''}" role="tab" aria-selected="${outside}" data-action="outside"><span>${escape(t('Outside'))}</span></button>`
-      : '';
+    const outsideTab =
+      outsideOffered() && (!several || ed.island?.enabled)
+        ? `<button class="floor-tab${outside ? ' on' : ''}" role="tab" aria-selected="${outside}" data-action="outside"><span>${escape(t('Outside'))}</span></button>`
+        : '';
     // every floor at once, as built: after the floors
-    const all = whole && ed.wholeLayout?.() === 'stacked';
+    const all = outside ? !ed.island?.enabled : whole && ed.wholeLayout?.() === 'stacked';
     const allTab =
       ed.setWholeLayout && several
         ? `<button class="floor-tab${all ? ' on' : ''}" role="tab" aria-selected="${all}" data-action="all-floors" title="${escape(t('Whole home'))}"><span>${escape(t('All'))}</span></button>`
@@ -3322,6 +3387,7 @@ export function createLook(ed: LookEditor, host0: HTMLElement): LookPanel {
       row.classList.toggle('whole-on', whole);
       row.innerHTML = switchShown ? floorRow() : '';
     }
+    showSeeThrough();
     const height = barHeight();
     if (height !== lastBarHeight) {
       lastBarHeight = height;
@@ -4453,8 +4519,13 @@ export function createLook(ed: LookEditor, host0: HTMLElement): LookPanel {
         else showAllFloors('apart');
       });
     } else if (a === 'all-floors') {
-      const isShown = ed.wholeHome?.() && !ed.outsideLook?.() && ed.wholeLayout?.() === 'stacked';
-      if (!isShown) switchView(b, () => showAllFloors('stacked'));
+      if (!b.classList.contains('on')) switchView(b, showWholeHome);
+    } else if (a === 'flat') {
+      isFlatWanted = !isFlatWanted;
+      render();
+    } else if (a === 'plan-lamp') {
+      const box = b.getBoundingClientRect();
+      switchTappedLamp(id, [box.left + box.width / 2, box.top]);
     } else if (a === 'outside') {
       if (!ed.outsideLook?.()) switchView(b, showOutside);
     } else if (a === 'night') {
@@ -4603,6 +4674,11 @@ export function createLook(ed: LookEditor, host0: HTMLElement): LookPanel {
     // “Favorites”: the title goes into the draft right away, search hides non-matching rows
     // input comes from the fields of “Customize panel” and the curtain sliders
     const field = e.target as HTMLInputElement;
+    if (field.matches?.('.see-through input')) {
+      seeThrough = field.valueAsNumber / 100;
+      ed.view.setSeeThrough(seeThrough);
+      return;
+    }
     if (field.matches?.('input[data-ac],input[data-garden][type=range]')) {
       const output = field.parentElement?.querySelector('output');
       if (output) output.textContent = num(field.valueAsNumber) + field.dataset.unit;
@@ -4894,6 +4970,9 @@ export function createLook(ed: LookEditor, host0: HTMLElement): LookPanel {
       drafts = {};
       nav.home();
       ed.view.inside.leave(false);
+      // the editor's steps look into the home as it is turned
+      ed.view.setFlat(false);
+      ed.view.setSeeThrough(null);
       ed.view.setOutline?.(null);
       ed.view.setGlow?.([]);
       cancelAnimationFrame(st.raf);
@@ -4952,8 +5031,10 @@ export function createLook(ed: LookEditor, host0: HTMLElement): LookPanel {
       const hr = host.getBoundingClientRect();
       const right = coveredRight();
       if (right) return {right, bottom: barHeight()};
-      const mr = map.getBoundingClientRect();
-      return {right: 0, bottom: Math.max(0, hr.bottom - mr.bottom)};
+      // the view's buttons and the slider lie along the bottom of the 3D: the home stands over them
+      const buttons = $('.view-controls').getBoundingClientRect();
+      const shownBottom = buttons.height ? buttons.top : map.getBoundingClientRect().bottom;
+      return {right: 0, bottom: Math.max(0, hr.bottom - shownBottom)};
     },
     width() {
       return this.insets().right;

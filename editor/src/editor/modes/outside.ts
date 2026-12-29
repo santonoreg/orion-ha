@@ -327,6 +327,25 @@ export function outsideMode(ed: Editor): OutsideMode {
     change({color: snapped === colours[0][1] ? undefined : snapped});
   }
 
+  /** The exterior walls' colour: any one, or the usual light finish again. */
+  function facadeRow(): HTMLElement {
+    const colour = ed.plan.facade?.color;
+    const paint = (picked: string | undefined): void => {
+      if (picked === colour) return;
+      if (picked) ed.plan.facade = {...ed.plan.facade, color: picked};
+      else delete ed.plan.facade;
+      ed.commit();
+      m.refresh();
+    };
+    const usual = t('Usual light finish');
+    const row = el(
+      `<div class="roof-panel"><div class="roof-row"><span class="roof-label">${esc(t('Facade color'))}</span><span class="roof-colour-name">${esc(colour ? t('Custom color') : usual)}</span></div><div class="roof-colours"><button class="sw ${colour ? '' : 'on'}" title="${esc(usual)}" aria-label="${esc(usual)}" aria-pressed="${!colour}" style="background:#ece8e0"></button><label class="sw own ${colour ? 'on' : ''}" title="${esc(t('Custom color'))}"${colour ? ` style="background:${esc(colour)}"` : ''}><input type="color" value="${esc(colour?.toLowerCase() ?? '#e3b48a')}"></label></div></div>`,
+    );
+    find(row, 'button').onclick = () => paint(undefined);
+    find<HTMLInputElement>(row, 'input').onchange = event => paint((event.target as HTMLInputElement).value);
+    return row;
+  }
+
   /** A flat roof's deck picked. */
   function pickDeck(deck: RoofDeck): void {
     const plan = roof();
@@ -978,7 +997,7 @@ export function outsideMode(ed: Editor): OutsideMode {
       find(roofSection, 'summary'),
       t('The roof is shared by all dashboards. Select a floor to see inside.'),
     );
-    side.append(yardButton(ed), lighting.section, roofSection);
+    side.append(yardButton(ed), facadeRow(), lighting.section, roofSection);
     lighting.refresh();
     box.append(el(`<small class="roof-shared">${esc(t('The roof is shared by all dashboards.'))}</small>`));
     // the form, each with its picture; with no roof yet, picking one puts it on

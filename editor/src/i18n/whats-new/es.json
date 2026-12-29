@@ -1,4 +1,9 @@
 {
+ "1.5.0": [
+  "El panel se abre con toda la casa, opaca y bajo su tejado. Un control ajusta la transparencia de paredes y tejado; girar la casa ya no la cambia.",
+  "Con una sola planta, 2D la muestra como plano desde arriba, con temperatura y humedad por habitación y las lámparas para tocar.",
+  "El color de la fachada se elige en Entorno."
+ ],
  "1.4.1": [
   "La barra con los botones de la vista, las plantas y las habitaciones está ahora abajo en el 3D y ya no tapa la luna ni el sol. En el panel, la cámara y la conectividad ocupan todo el ancho."
  ],

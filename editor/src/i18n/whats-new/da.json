@@ -1,4 +1,9 @@
 {
+ "1.5.0": [
+  "Dashboardet åbner med hele huset, massivt og under sit tag. En skyder bestemmer, hvor gennemsigtige vægge og tag er; at dreje huset ændrer det ikke længere.",
+  "Når én etage vises, tegner 2D den som plan ovenfra med temperatur og fugt i hvert rum og lamper, du kan trykke på.",
+  "Facadens farve vælges i Omgivelser."
+ ],
  "1.4.1": [
   "Bjælken med visningens knapper, etager og rum er nu nederst i 3D-billedet og dækker ikke længere månen og solen. I panelet fylder kameraet og forbindelsen hele bredden."
  ],

@@ -1066,6 +1066,7 @@ export function createApp({haLights, ha, photos, picture}: AppOptions): Editor {
           ed.view.setHome?.(plan.view);
           requestAnimationFrame(() => ed.update());
         }
+        ed.view.setFacade(plan.facade);
       }
       // devices from HA (D-048): curtains — how far open, air conditioners — the airflow, open windows and doors glow
       const live = liveScene(plan, ha);
@@ -1860,8 +1861,6 @@ export function createApp({haLights, ha, photos, picture}: AppOptions): Editor {
     ed.view.setOutsideView(
       on && (!ed.island?.active || !!ed.plan.roof || !!ed.plan.yard || !!ed.plan.facadeLights?.length),
     );
-    // zoomed in, its roof lifts off: a closer look is a look inside
-    ed.view.setRoofLid(on);
     ed.view.reframe();
     ed.update();
     // fitted once the roof is built (the update draws on the next frame): the home with its roof, or the floor again
@@ -3385,7 +3384,6 @@ export function createApp({haLights, ha, photos, picture}: AppOptions): Editor {
       ed.view.setOutsideView(false);
     } else {
       outsideLook = false;
-      ed.view.setRoofLid(false);
       ed.view.setOutsideView(outsideViewBeforeLook);
     }
     look = v;

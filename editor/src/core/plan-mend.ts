@@ -39,6 +39,11 @@ const isPoints = (x: unknown, least: number): boolean =>
 // An item's colour as the file check takes it: a catalog colour's name or '#rrggbb'.
 const isColourKey = (x: unknown): boolean => typeof x === 'string' && (isHex(x) || /^[a-z]+$/.test(x));
 
+/** Colours by the side of the home (types.ts FacadePlan). */
+export const areSideColours = (value: unknown): boolean =>
+  isObject(value) &&
+  Object.entries(value).every(([side, colour]) => ['S', 'E', 'N', 'W'].includes(side) && isHex(colour));
+
 export const isButtonOrder = (value: unknown): boolean =>
   typeof value === 'number' && Number.isSafeInteger(value) && value >= 0;
 
@@ -155,6 +160,11 @@ export class PlanMender {
     this.mendDevices(plan);
     this.mendSwitches(plan);
     this.mendRoof(plan);
+    this.dropField(plan, 'plan', 'facade', isObject);
+    if (isObject(plan.facade)) {
+      this.dropField(plan.facade, 'facade', 'color', isHex);
+      this.dropField(plan.facade, 'facade', 'sides', areSideColours);
+    }
     this.dropField(plan, 'plan', 'facadeLights', validFacadeLights);
     this.dropField(plan, 'plan', 'yard', validYard);
     this.mendPlanFields(plan);

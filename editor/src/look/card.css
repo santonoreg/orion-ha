@@ -7327,3 +7327,127 @@ button.mini-tile:hover:not(:disabled) {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* ── How see-through the home is, and a floor as a plan ───────────────────
+   The slider is in the bar on a wide card; on a phone and a low card at the bottom right of the 3D, beside the view's
+   buttons. */
+.see-through {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-sizing: border-box;
+  height: 42px;
+  padding: 0 12px 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--card);
+  color: var(--ink);
+  pointer-events: auto;
+}
+.see-through[hidden],
+:host(.compact) .see-through {
+  display: none;
+}
+.see-through svg {
+  flex: none;
+  width: 19px;
+  height: 19px;
+}
+.see-through input {
+  width: 88px;
+  height: 32px;
+  margin: 0;
+  accent-color: var(--primary-color, var(--ink));
+  cursor: pointer;
+  touch-action: none;
+}
+.flat-btn {
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+@container twin (aspect-ratio>1/1) and (height<600px) {
+  .see-through {
+    right: calc(var(--panel-w) + 12px);
+  }
+}
+@container twin (aspect-ratio>1/1) and (width>=540px) and (height>=600px) {
+  :host(:not(.compact)) .view-bar .see-through:not([hidden]) {
+    flex: none;
+    height: 34px;
+    margin-left: 7px;
+    padding: 0 4px 0 12px;
+    border-left: 1px solid var(--line);
+  }
+}
+.plan-pin,
+.plan-lamp {
+  position: absolute;
+  left: 0;
+  top: 0;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  font: inherit;
+}
+.plan-pin {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 6px 11px;
+  border-radius: 11px;
+  background: var(--card);
+  box-shadow: 0 2px 10px rgb(0 0 0 / 22%);
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+button.plan-pin,
+.plan-lamp {
+  pointer-events: auto;
+  cursor: pointer;
+}
+.plan-pin.selected {
+  border-color: var(--primary-color, var(--ink));
+  box-shadow: 0 0 0 1px var(--primary-color, var(--ink));
+}
+.plan-pin small {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+}
+.plan-pin b {
+  font-size: 15px;
+}
+.plan-pin i {
+  color: var(--muted);
+  font-style: normal;
+  font-weight: 500;
+}
+.plan-lamp {
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.plan-lamp::before {
+  content: '';
+  position: absolute;
+  inset: 7px;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background: #2b3038;
+  box-shadow: 0 1px 5px rgb(0 0 0 / 45%);
+}
+.plan-lamp.on::before {
+  background: #f2a33c;
+  box-shadow: 0 0 14px 5px rgb(242 163 60 / 65%);
+}

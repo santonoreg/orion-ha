@@ -1,4 +1,9 @@
 {
+ "1.5.0": [
+  "The dashboard opens on the whole home as it stands, solid and under its roof. A slider sets how see-through the walls and the roof are; turning the home no longer changes them.",
+  "With one floor shown, 2D draws it as a plan from above, with each room’s temperature and humidity and its lamps to tap.",
+  "Environment has the facade’s color."
+ ],
  "1.4.1": [
   "The bar with the view's buttons, floors and rooms is now at the bottom of the 3D, clear of the moon and the sun. In the panel, the camera and Connectivity take the full width."
  ],

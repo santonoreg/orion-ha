@@ -28,8 +28,10 @@ const POST_SIDE = 0.12;
 const BEAM_WIDTH = 0.1;
 const BEAM_HEIGHT = 0.16;
 
-/** The walls' outer finish (scene.ts facadeMat's colour), the boards' and the gutters'. */
+/** The walls' usual outer finish (scene.ts paintFacade), the boards' and the gutters'. */
 const WALL_COLOUR = 0xece8e0;
+/** The name of the roof's part that is wall: gables and parapets, in the facade's colour (scene.ts paintFacade). */
+export const GABLE_WALLS = 'gable walls';
 const TRIM_COLOUR = 0xf1efea;
 const GUTTER_COLOUR = 0x9a9fa3;
 
@@ -627,7 +629,7 @@ function addShapes(group: THREE.Group, shapes: RoofShape[], roof: RoofPlan): voi
     meshOf(decks, deckMaterial(deckOf(roof)), 'deck'),
     meshOf(undersides, trim(), 'underside'),
     meshOf(boards, trim(), 'boards'),
-    meshOf(upright, walls(), 'gable walls'),
+    meshOf(upright, walls(), GABLE_WALLS),
     meshOf(copings, trim(), 'copings'),
     meshOf(bars, gutters(), 'gutters'),
     meshOf(caps, capMaterial(covering, colour), 'ridge caps'),

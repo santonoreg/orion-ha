@@ -16,12 +16,14 @@ import {validPrint} from './wall-art.ts';
 import {checkItem} from './parts.ts';
 import {isHex} from './color.ts';
 import {CEILING_RANGE} from './geometry.ts';
-import {isButtonOrder, isPanelLayout} from './plan-mend.ts';
+import {areSideColours, isButtonOrder, isPanelLayout} from './plan-mend.ts';
 import type {Plan, PlanInput, Point} from './types.ts';
 
 // A JSON object: its fields are unknown until checked.
 type JsonObject = Record<string, unknown>;
 
+const isFacade = (x: unknown): boolean =>
+  obj(x) && (x.color === undefined || isHex(x.color)) && (x.sides === undefined || areSideColours(x.sides));
 const obj = (x: unknown): x is JsonObject => x !== null && typeof x === 'object' && !Array.isArray(x);
 const str = (x: unknown): x is string => typeof x === 'string' && x.length > 0;
 const isList = (x: unknown): x is unknown[] => Array.isArray(x);
@@ -56,6 +58,7 @@ export function readPlan(text: string): Plan {
   optional(p, 'version', x => typeof x === 'number' && Number.isInteger(x) && x >= 0);
   // a file of a newer format: not opened, so it is not spoilt by an editor that does not know it; the user is told to update
   if (typeof p.version === 'number' && p.version > PLAN_VERSION) throw new NewerPlanError(p.version);
+  optional(p, 'facade', isFacade);
   optional(p, 'facadeLights', validFacadeLights);
   optional(p, 'yard', validYard);
   optional(p, 'units', x => x === 'm');

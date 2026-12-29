@@ -5,6 +5,8 @@ import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 import {STOREY_SLAB, WALL, openingOut, pointIn, underStairs} from './geometry.ts';
 import {sideToward} from './overhang.ts';
+import {GABLE_WALLS} from './roof3d.ts';
+import {facesApart, hasFacadeWalls, OUTSIDE_FACES} from './wall-faces.ts';
 import {closed, cutWells, openedTo, prism, toShapes} from './plan-shapes.ts';
 import {InsideView} from './inside-view.ts';
 import type {InsideControl} from './inside-view.ts';
@@ -117,6 +119,7 @@ import {
 import type {LightDevice} from './card/lighting.ts';
 import type {Item3d} from './furniture3d.ts';
 import type {
+  FacadePlan,
   FacadeSideId,
   FurnitureItem,
   GlassRail,
@@ -424,11 +427,14 @@ export interface SceneView {
   setRoof(roof: THREE.Object3D | null): void;
   setYard(yard: Yard | undefined, level: number, positions: (number | null)[]): void;
   /**
-   * Whether zooming into the home seen from outside lifts its roof off like a dollhouse's lid (and zooming out puts it back):
-   * Preview's and the card's "Outside", where a closer look is a look inside. The "Outside" step keeps the roof on: its
-   * covering is looked at up close there.
+   * How see-through the exterior walls and the roof are, 0 (as built) to 1 (only a trace left), whichever way the home is turned;
+   * null, as in the editor's steps: a wall on the camera's side is see-through by itself.
    */
-  setRoofLid(on: boolean): void;
+  setSeeThrough(share: number | null): void;
+  /** The floor shown drawn as a plan: seen from straight above, moved and zoomed but not turned. */
+  setFlat(on: boolean): void;
+  /** The exterior walls' own colours; none: the usual light finish. */
+  setFacade(facade: FacadePlan | undefined): void;
   /** The solar panels on that roof (core/solar-panels3d.ts), given again after each setRoof; they come and go with it. */
   setSolar(panels: THREE.Object3D | null): void;
   /** What the panels make and how warm the collectors' water is, on the signs over them; null: not known, no sign. */
@@ -460,6 +466,8 @@ export interface LowerStorey {
   filler?: MultiPolygon;
   /** Its part with no floor over it (overhang.ts notUnder), a garage's: its ceiling thins under a roof that is shown. */
   wing?: MultiPolygon;
+  /** Its part with no floor over it, the whole home stacked: a flat lid lies on it while the home is seen from outside. */
+  cover?: MultiPolygon;
   /**
    * Drawn as a block: its rooms open to the sky (a terrace, an open balcony) and the furniture on them, drawn with their
    * floors and railings, with no ceiling over them.
@@ -1293,7 +1301,7 @@ export function createView(host: HTMLElement, options: ViewOptions = {}): SceneV
       movedByHand();
       tween = null;
       const off = camera.position.clone().sub(controls.target);
-      if (e.shiftKey) {
+      if (e.shiftKey || flat) {
         const k = 1 / (camera.zoom * 60);
         const right = new THREE.Vector3().setFromMatrixColumn(camera.matrix, 0);
         const up = new THREE.Vector3().setFromMatrixColumn(camera.matrix, 1);
@@ -1504,11 +1512,21 @@ export function createView(host: HTMLElement, options: ViewOptions = {}): SceneV
   );
   // Skirting boards and door and window trim (D-080).
   const trimMat = new THREE.MeshStandardMaterial({color: buildingColors.trim, roughness: 0.5});
-  const facadeMat = withAO(
-    new THREE.MeshStandardMaterial({color: buildingColors.facade, roughness: 0.95}),
-    AOU,
-    true,
-  );
+  // The walls' outer faces, a material for each side of the home: a side can have a colour of its own. A room's finish is only
+  // on the faces inside: the map of finishes is of the floor shown, and lies under the outer walls of the floors below too.
+  const outsideShading = {...AOU, htFinBox: {value: new THREE.Vector4(0, 0, 0, 0)}};
+  const facadeMaterial = (): THREE.MeshStandardMaterial =>
+    withAO(
+      new THREE.MeshStandardMaterial({color: buildingColors.facade, roughness: 0.95}),
+      outsideShading,
+      true,
+    );
+  const facadeMats: Record<FacadeSideId, THREE.MeshStandardMaterial> = {
+    S: facadeMaterial(),
+    E: facadeMaterial(),
+    N: facadeMaterial(),
+    W: facadeMaterial(),
+  };
   const capMat = new THREE.MeshStandardMaterial({color: buildingColors.cap, roughness: 0.8});
   const slabMat = new THREE.MeshStandardMaterial({color: buildingColors.slab, roughness: 0.9});
   // The floors under the one shown (D-145): plain outer walls a shade quieter than the floor shown, windows as dark panes.
@@ -1527,14 +1545,39 @@ export function createView(host: HTMLElement, options: ViewOptions = {}): SceneV
     undoRoofFinish?.();
     undoRoofFinish = homeRoof ? landscape?.finishes?.dressRoof(homeRoof) : undefined;
   }
+  let usualFacade = buildingColors.facade;
+  const gableMat = new THREE.MeshStandardMaterial({roughness: 0.95, side: THREE.DoubleSide});
+  let facadePlan: FacadePlan = {};
+  function paintFacade(): void {
+    for (const side of OUTSIDE_FACES)
+      facadeMats[side].color.set(facadePlan.sides?.[side] ?? facadePlan.color ?? usualFacade);
+    if (facadePlan.color) gableMat.color.set(facadePlan.color);
+    homeRoof?.traverse(part => {
+      if (!(part instanceof THREE.Mesh) || part.name !== GABLE_WALLS) return;
+      part.userData.usualMaterial ??= part.material;
+      part.material = facadePlan.color && !landscape ? gableMat : part.userData.usualMaterial;
+    });
+  }
+  function setFacade(facade: FacadePlan | undefined): void {
+    facadePlan = facade ?? {};
+    paintFacade();
+    redraw();
+  }
+  /** A wall's materials, as facesApart orders its faces. */
+  const wallMaterials = (isTop: boolean): THREE.Material[] => [
+    isTop ? capMat : wallMat,
+    wallMat,
+    ...OUTSIDE_FACES.map(side => facadeMats[side]),
+  ];
   let landscapeView: HomeView | null = null;
   let landscapeInterior = false;
+  let flat = false;
   let floorsApart = false;
   function fitLandscape(box: THREE.Box3): void {
     landscapeView = landscape?.fit(box, ground.position.y, floorsApart) ?? null;
   }
   function showWeather(): void {
-    weatherSky.group.visible = weatherSky.isShown && !landscape && !inside.drawn;
+    weatherSky.group.visible = weatherSky.isShown && !landscape && !inside.drawn && !flat;
   }
   function setWeather(condition: string | null | undefined): void {
     if (!weatherSky.setWeather(skyOf(condition))) return;
@@ -1555,7 +1598,8 @@ export function createView(host: HTMLElement, options: ViewOptions = {}): SceneV
     const colors = layer?.finishes?.colors ?? buildingColors;
     wallMat.color.setHex(colors.wall);
     trimMat.color.setHex(colors.trim);
-    facadeMat.color.setHex(colors.facade);
+    usualFacade = colors.facade;
+    paintFacade();
     capMat.color.setHex(colors.cap);
     slabMat.color.setHex(colors.slab);
     belowWallMat.color.setHex(colors.belowWall);
@@ -1567,7 +1611,7 @@ export function createView(host: HTMLElement, options: ViewOptions = {}): SceneV
     tween = null;
     if (model) {
       setMoved(false);
-      if (!layer && saved && !outsideView && !wholeBelow) applyView(saved);
+      if (!layer && saved && !outsideView && !wholeBelow && !flat) applyView(saved);
       else frame(modelBox(model));
     }
     redraw();
@@ -1589,19 +1633,6 @@ export function createView(host: HTMLElement, options: ViewOptions = {}): SceneV
     (effects && !eyeLevel ? effects : scene).add(airGrp);
     if (eyeLevel) landscape?.cache?.release();
   }
-  // Zoomed into the home seen from outside, its roof lifts off like a dollhouse's lid: the top floor's rooms show over its
-  // whole facades. Zoomed back out, the roof is put back (setRoofLid: Preview's and the card's "Outside").
-  let roofLid = false;
-  let roofLifted = false;
-  // It lifts once the view is zoomed in this far past the home fitted whole (zoom 1), and is put back under the lower mark:
-  // between the two it stays as it is, so a hand resting near one mark does not make it flicker.
-  const ROOF_LIFT_ZOOM = 1.5;
-  const ROOF_BACK_ZOOM = 1.3;
-  // On a plot, zoom 1 fits the plot, and the house is a part of it: the marks go up by how many times the frame of both is larger
-  // than the house's own, so the roof lifts when the house itself is as large as it would be without a plot. Not past the zoom
-  // a hand can reach.
-  let plotSpread = 1;
-  const MOST_SPREAD = 3;
   let sunShell: THREE.Group | null = null;
   // The shading map is recomputed with the walls (~20 ms). Edits come in a stream (dragging a corner or a wall), so the map is coarse (8 cm, 4 times
   // faster) and precise 200 ms after the last edit: the shadow always matches the walls, and the frame does not stutter.
@@ -1695,7 +1726,8 @@ export function createView(host: HTMLElement, options: ViewOptions = {}): SceneV
   function bakeWalls(rooms: Room[]): void {
     const finishes = landscape?.finishes;
     const height = plan2dNow?.height ?? WALL.height;
-    const f = bakeFinish(finishes ? rooms.map(room => finishes.walls(room, height)) : rooms);
+    const indoors = rooms.filter(room => !hasFacadeWalls(room));
+    const f = bakeFinish(finishes ? indoors.map(room => finishes.walls(room, height)) : indoors);
     const old = [AOU.htFin.value, AOU.htFinTab.value, AOU.htFinStk.value];
     if (f) {
       AOU.htFin.value = f.tex;
@@ -1818,31 +1850,17 @@ export function createView(host: HTMLElement, options: ViewOptions = {}): SceneV
       // the whole home seen at once fits every floor, and so does the home seen from outside: its ground floor was cut off
       if (!wholeBelow && !outsideView) box.min.y = Math.max(box.min.y, -STOREY_SLAB - BELOW_IN_FIT);
     }
-    // the home seen from outside fits its roof too, lifted or not: its ridge went past the view's edge
+    // the home seen from outside fits its roof too, however see-through: its ridge went past the view's edge
     if (homeRoof && outsideView) box.union(new THREE.Box3().setFromObject(homeRoof));
-    plotSpread = 1;
-    if (lot && outsideView) {
-      const houseFrame = frameWidthFor(box);
-      box.union(new THREE.Box3().setFromObject(lot.group));
-      if (!landscape) plotSpread = Math.min(MOST_SPREAD, frameWidthFor(box) / houseFrame);
-    }
+    if (lot && outsideView) box.union(new THREE.Box3().setFromObject(lot.group));
     return box;
   };
-  /** Half the width of the view that fits a box from the home's usual side, metres. */
-  function frameWidthFor(box: THREE.Box3): number {
-    const seenFrom = new THREE.Object3D();
-    seenFrom.position.setFromSphericalCoords(1, home.phi, home.theta);
-    // an object looks along its z axis, a camera against it: from behind a box is as wide and as high
-    seenFrom.lookAt(0, 0, 0);
-    seenFrom.updateMatrixWorld();
-    const seen = box.clone().applyMatrix4(seenFrom.matrixWorld.clone().invert());
-    const halfWidth = (seen.max.x - seen.min.x) / 2;
-    const halfHeight = (seen.max.y - seen.min.y) / 2;
-    return halfWidthToFit([halfWidth, halfHeight], host.clientWidth || 1, host.clientHeight || 1);
-  }
   // The whole home seen at once (LowerStorey.whole): the floors under the one shown open, their facades on
   // the camera's side see-through as the floor shown's are (the loop below), and the view fitting all of them.
   let belowSides: Omit<FacadeGroup, 'id'>[] = [];
+  // the lids over what the floors under the one shown reach past those over them: seen with the roof
+  let belowCovers: THREE.Group[] = [];
+  const COVER_THICKNESS = 0.08;
   /** The ceilings over one-storey wings of the floors drawn as blocks, each with its underside's height. */
   let wingCeilings: {mesh: THREE.Mesh; bottom: number}[] = [];
   let belowItems: THREE.Object3D[] = [];
@@ -1984,6 +2002,7 @@ export function createView(host: HTMLElement, options: ViewOptions = {}): SceneV
     stairsBelow = null;
     floorVersion++;
     belowSides = [];
+    belowCovers = [];
     wingCeilings = [];
     belowItems = [];
     belowFloors.clear();
@@ -2048,7 +2067,7 @@ export function createView(host: HTMLElement, options: ViewOptions = {}): SceneV
           floor.position.y = 0.002;
           floor.userData.own = true;
         }
-        for (const band of walls.rails || []) add(prism(band.mp, band.bottom, band.top), [capMat, facadeMat]);
+        for (const band of walls.rails || []) add(prism(band.mp, band.bottom, band.top), [capMat, trimMat]);
         for (const rail of walls.glassRails || []) glassRail(rail, group);
         for (const item of outdoor.items) group.add(placedBelow(item));
         for (const band of outdoor.bands) add(prism(band.mp, band.bottom, band.top), belowWallMat);
@@ -2192,18 +2211,25 @@ export function createView(host: HTMLElement, options: ViewOptions = {}): SceneV
     }
     add(prism(walls.footprint, -STOREY_SLAB, 0), slabMat);
     for (const b of underStairs(walls.interior, walls.stairs ?? []))
-      add(prism(b.mp, b.bottom, b.top), [b.last ? capMat : wallMat, wallMat]);
-    for (const b of walls.rails || []) add(prism(b.mp, b.bottom, b.top), [capMat, facadeMat]);
+      add(facesApart(prism(b.mp, b.bottom, b.top), whole.rooms, storey.openings), wallMaterials(!!b.last));
+    for (const b of walls.rails || []) add(prism(b.mp, b.bottom, b.top), [capMat, trimMat]);
     for (const rail of walls.glassRails || []) glassRail(rail, group);
+    if (storey.cover) {
+      const lid = new THREE.Group();
+      group.add(lid);
+      add(prism(storey.cover, walls.height, walls.height + COVER_THICKNESS), slabMat, lid);
+      belowCovers.push(lid);
+    }
     // the building's mass under what the floors over it reach past it (stacked)
     for (const mass of storey.filler ?? []) {
       // on the camera's side it is see-through as the wall beside it is
       const grp = new THREE.Group();
       group.add(grp);
       const geometry = prism([mass], -STOREY_SLAB, walls.height);
-      add(geometry, belowWallMat, grp);
-      const out = OUT[sideToward([mass], walls.footprint)];
-      const ghost = new GhostWall([{geometry, isTop: false}], out, belowWallMat, capMat);
+      const side = sideToward([mass], walls.footprint);
+      const out = OUT[side];
+      add(facesApart(geometry, [], []), wallMaterials(false), grp);
+      const ghost = new GhostWall([{geometry, isTop: false}], out, facadeMats[side], capMat);
       group.add(ghost.group);
       belowSides.push({grp, out, ghost});
     }
@@ -2212,9 +2238,12 @@ export function createView(host: HTMLElement, options: ViewOptions = {}): SceneV
       const grp = new THREE.Group();
       group.add(grp);
       facades.set(s.id, grp);
-      const bands = s.bands.map(b => ({geometry: prism(b.mp, b.bottom, b.top), isTop: !!b.last}));
-      for (const {geometry, isTop} of bands) add(geometry, [isTop ? capMat : facadeMat, facadeMat], grp);
-      const ghost = new GhostWall(bands, OUT[s.id], facadeMat, capMat);
+      const bands = s.bands.map(b => ({
+        geometry: facesApart(prism(b.mp, b.bottom, b.top), whole.rooms, storey.openings),
+        isTop: !!b.last,
+      }));
+      for (const {geometry, isTop} of bands) add(geometry, wallMaterials(isTop), grp);
+      const ghost = new GhostWall(bands, OUT[s.id], facadeMats[s.id], capMat);
       group.add(ghost.group);
       belowSides.push({grp, out: OUT[s.id], ghost});
     }
@@ -2371,10 +2400,11 @@ export function createView(host: HTMLElement, options: ViewOptions = {}): SceneV
     for (const lid of wellLids) lid.visible = !below.visible;
     // the walls under a staircase go up to its underside, not through its steps
     for (const b of underStairs(plan2d.interior, plan2d.stairs ?? [])) {
-      const m = add(prism(b.mp, b.bottom, b.top), [b.last ? capMat : wallMat, wallMat], model);
+      const solid = facesApart(prism(b.mp, b.bottom, b.top), roomList, openingList);
+      const m = add(solid, wallMaterials(!!b.last), model);
       if (m) occluders.push(m);
     }
-    for (const b of plan2d.rails || []) add(prism(b.mp, b.bottom, b.top), [capMat, facadeMat], model); // a balcony's or terrace's railing: low, never hidden
+    for (const b of plan2d.rails || []) add(prism(b.mp, b.bottom, b.top), [capMat, trimMat], model); // a balcony's or terrace's railing: low, never hidden
     // a glass railing: the pane on its kerb and a slim steel handrail on top (D-075)
     for (const g of plan2d.glassRails || []) {
       const l = Math.hypot(g.b[0] - g.a[0], g.b[1] - g.a[1]);
@@ -2396,9 +2426,12 @@ export function createView(host: HTMLElement, options: ViewOptions = {}): SceneV
       const grp = new THREE.Group();
       model.add(grp);
       sideGroup[s.id] = grp;
-      const bands = s.bands.map(b => ({geometry: prism(b.mp, b.bottom, b.top), isTop: !!b.last}));
-      for (const {geometry, isTop} of bands) add(geometry, [isTop ? capMat : facadeMat, facadeMat], grp);
-      const ghost = new GhostWall(bands, OUT[s.id], facadeMat, capMat);
+      const bands = s.bands.map(b => ({
+        geometry: facesApart(prism(b.mp, b.bottom, b.top), roomList, openingList),
+        isTop: !!b.last,
+      }));
+      for (const {geometry, isTop} of bands) add(geometry, wallMaterials(isTop), grp);
+      const ghost = new GhostWall(bands, OUT[s.id], facadeMats[s.id], capMat);
       model.add(ghost.group);
       sides.push({id: s.id, grp, out: OUT[s.id], ghost});
     }
@@ -2534,7 +2567,7 @@ export function createView(host: HTMLElement, options: ViewOptions = {}): SceneV
     else if (!framed || !userMoved) {
       framed = true;
       // the view saved is one floor's from inside: the whole home, or the home from outside, is fitted whole
-      if (saved && !wholeBelow && !outsideView && !landscape) applyView(saved);
+      if (saved && !wholeBelow && !outsideView && !landscape && !flat) applyView(saved);
       else frame(box);
     }
   }
@@ -2747,7 +2780,7 @@ export function createView(host: HTMLElement, options: ViewOptions = {}): SceneV
   const HOME_PLACES = new Map<THREE.Material, number>([
     [slabMat, 0],
     [belowWallMat, 0],
-    [facadeMat, 1],
+    ...OUTSIDE_FACES.map((side): [THREE.Material, number] => [facadeMats[side], 1]),
     [wallMat, 2],
     [capMat, 3],
   ]);
@@ -4478,6 +4511,33 @@ export function createView(host: HTMLElement, options: ViewOptions = {}): SceneV
   // angle (32° around, 58° tilt), whole model. Their own is {t (look-at target), theta, phi, fit (frame size)}, stored in the plan.
   const HOME0 = {theta: DEG0(32), phi: DEG0(58)};
   let home = HOME0;
+  // Straight above, but for a hair: the camera's turn stays defined.
+  const FLAT_TILT = 0.001;
+  /** Drawn as a plan the floor lies as in the editor, or a quarter turned where it fills the view better so. */
+  const FLAT_TURN_GAIN = 1.15;
+  function usualAngle(box: THREE.Box3): {theta: number; phi: number} {
+    if (!flat) return home;
+    const size = box.getSize(new THREE.Vector3());
+    const covered = coveredParts(host.clientWidth || 1, host.clientHeight || 1);
+    const width = (host.clientWidth || 1) - covered.left - covered.right;
+    const height = (host.clientHeight || 1) - covered.top - covered.bottom;
+    const scale = (across: number, deep: number): number => Math.min(width / across, height / deep);
+    const isTurned = scale(size.z, size.x) > scale(size.x, size.z) * FLAT_TURN_GAIN;
+    return {theta: isTurned ? -Math.PI / 2 : 0, phi: FLAT_TILT};
+  }
+  const turnButtons = {...controls.mouseButtons};
+  const turnTouches = {...controls.touches};
+  function setFlat(on: boolean): void {
+    if (flat === on) return;
+    flat = on;
+    controls.mouseButtons = on
+      ? {LEFT: THREE.MOUSE.PAN, MIDDLE: THREE.MOUSE.PAN, RIGHT: THREE.MOUSE.PAN}
+      : {...turnButtons};
+    controls.touches = on ? {ONE: THREE.TOUCH.PAN, TWO: THREE.TOUCH.DOLLY_PAN} : {...turnTouches};
+    showWeather();
+    if (model) goHome();
+    redraw();
+  }
   let saved: HomeView | null = null;
   const r3 = (v: number): number => +v.toFixed(3);
   function getView(): HomeView {
@@ -4515,7 +4575,7 @@ export function createView(host: HTMLElement, options: ViewOptions = {}): SceneV
     closeUp = null;
     // the whole home at once, or the home from outside with its roof, is fitted whole, not taken to the home view saved for
     // one floor
-    if (!saved || wholeBelow || outsideView || landscape) {
+    if (!saved || wholeBelow || outsideView || landscape || flat) {
       focus(null);
       return;
     }
@@ -4548,8 +4608,7 @@ export function createView(host: HTMLElement, options: ViewOptions = {}): SceneV
     }
     const c = box.getCenter(new THREE.Vector3());
     c.y = 0.8;
-    const tilt = home.phi;
-    const spin = home.theta;
+    const {phi: tilt, theta: spin} = usualAngle(box);
     controls.target.copy(c);
     camera.position
       .set(Math.sin(tilt) * Math.sin(spin), Math.cos(tilt), Math.sin(tilt) * Math.cos(spin))
@@ -4835,10 +4894,12 @@ export function createView(host: HTMLElement, options: ViewOptions = {}): SceneV
     }
     const box = poly?.length ? roomBox(poly) : whole;
     const view: ViewAngle = poly?.length
-      ? bestView(poly, readings)
+      ? flat
+        ? {...usualAngle(whole), score: 1}
+        : bestView(poly, readings)
       : landscapeInterior && landscapeView
         ? {theta: floorsApart ? 0.1 : landscapeView.theta, phi: 0.68, score: 1}
-        : {theta: home.theta, phi: home.phi, score: 1};
+        : {...usualAngle(whole), score: 1};
     startFlight(aimedAt(box, view, poly ? {pad, height: 0.6} : {height: 0.8}));
     if (poly)
       setMoved(true); // own view: rebuilding the walls will not reset it
@@ -5005,7 +5066,11 @@ export function createView(host: HTMLElement, options: ViewOptions = {}): SceneV
     const lift = Math.sin(Math.PI * e) * Math.min(0.16, Math.abs(flight.turn || 0) * 0.07);
     controls.target.lerpVectors(a.t, b.t, e);
     camera.position
-      .setFromSphericalCoords(L(a.r, b.r), Math.max(0.02, L(a.phi, b.phi) - lift), L(a.theta, b.theta))
+      .setFromSphericalCoords(
+        L(a.r, b.r),
+        Math.max(flat ? FLAT_TILT : 0.02, L(a.phi, b.phi) - lift),
+        L(a.theta, b.theta),
+      )
       .add(controls.target);
     camera.lookAt(controls.target);
     camera.userData.fit = [L(a.fit[0], b.fit[0]), L(a.fit[1], b.fit[1])];
@@ -5739,7 +5804,7 @@ export function createView(host: HTMLElement, options: ViewOptions = {}): SceneV
       left: Math.min(insetL, width * 0.5),
       right: Math.min(insetR, width * 0.5),
       top,
-      bottom: Math.min(insetB, height * (top ? 0.66 : 0.6)),
+      bottom: Math.min(insetB, height * (top ? 0.66 : 0.72)),
     };
   }
   /** Half the width of the view of a canvas of w × h pixels that fits this much, clear of the panels over it, metres. */
@@ -6013,6 +6078,12 @@ export function createView(host: HTMLElement, options: ViewOptions = {}): SceneV
   /** Whether an exterior wall is fading away. */
   const sideLeaves = (id: FacadeSideId): boolean =>
     sides.some(side => side.id === id && fades.isLeaving(side.grp));
+  let seeThrough: number | null = null;
+  function setSeeThrough(share: number | null): void {
+    if (seeThrough === share) return;
+    seeThrough = share;
+    redraw();
+  }
   // Walls fade as the view turns; seen another way (from outside, from within) the home is as it is at once.
   let wholeBefore: boolean | null = null;
   function syncVisibility() {
@@ -6020,22 +6091,23 @@ export function createView(host: HTMLElement, options: ViewOptions = {}): SceneV
     const eyeLevel = inside.drawn;
     const showAll = eyeLevel && inside.inHome;
     const whole = outsideView || showAll;
-    const instant = whole !== wholeBefore || reducedMotion();
+    // as see-through as it is set; from straight above no wall hides a room, and at eye level each does as it always did
+    const set = eyeLevel ? null : flat ? 0 : seeThrough;
+    const share = (out: THREE.Vector3): number =>
+      set === null ? Number(whole || out.dot(along) > -0.25) : 1 - set;
+    const instant = whole !== wholeBefore || set !== null || reducedMotion();
     wholeBefore = whole;
     fades.startSync();
     const along = eyeLevel ? inside.camera.getWorldDirection(eyeAlong).setY(0).normalize() : dir;
     if (outline) outline.visible = !eyeLevel;
     for (const {glow} of glows.values()) glow.group.visible = !eyeLevel;
     for (const s of sides) {
-      const share = fades.show(s.grp, whole || s.out.dot(along) > -0.25, {
-        instant,
-        hanging: () => hangingOn(s.id),
-      });
-      s.ghost.show(1 - share);
+      const shown = fades.show(s.grp, share(s.out), {instant, hanging: () => hangingOn(s.id)});
+      s.ghost.show(1 - shown);
       const decoration = landscape?.facades?.[s.id];
       if (decoration) showForView(decoration, s.grp.visible);
       // the shade a wall lays in its corners goes with it
-      AOU.htAoVis.value.setComponent(SIDE_AO[s.id], share);
+      AOU.htAoVis.value.setComponent(SIDE_AO[s.id], shown);
     }
     for (const o of labels.values())
       o.mesh.visible = !o.side || sides.find(s => s.id === o.side)?.grp.visible !== false;
@@ -6068,8 +6140,10 @@ export function createView(host: HTMLElement, options: ViewOptions = {}): SceneV
       shadows.markChanged();
       sceneVersion++;
     }
-    for (const s of belowSides)
-      s.ghost.show(1 - fades.show(s.grp, whole || s.out.dot(along) > -0.25, {instant}));
+    for (const s of belowSides) s.ghost.show(1 - fades.show(s.grp, share(s.out), {instant}));
+    const overhead = outsideView ? 1 - (set ?? 0) : 0;
+    if (homeRoof) fades.show(homeRoof, overhead, {instant});
+    for (const lid of belowCovers) fades.show(lid, overhead, {instant});
     thinWingCeilings();
     // an open door's label hides with its facade
     for (const o of opens.values())
@@ -6151,7 +6225,7 @@ export function createView(host: HTMLElement, options: ViewOptions = {}): SceneV
       roots: [...(model ? [model] : []), furn, inside.level.group],
       skip: object =>
         object === sunShell || object.userData.lampTwin === true || object.userData.ghost === true,
-      isWall: material => material === wallMat || material === facadeMat,
+      isWall: material => material === wallMat || OUTSIDE_FACES.some(side => material === facadeMats[side]),
     }),
     lights: () => [
       ...Object.values(pool)
@@ -6329,8 +6403,7 @@ export function createView(host: HTMLElement, options: ViewOptions = {}): SceneV
     onlyHighlight = unchanged && (highlighting || highlight.isOn());
     if (fast || ambient || highlighting) dirty = Math.max(dirty, 1);
     const resized = fitPixelRatio(now);
-    const roofChanged = liftRoofByZoom();
-    if (resized || roofChanged) dirty = Math.max(dirty, 1);
+    if (resized) dirty = Math.max(dirty, 1);
     lastLoopAt = now;
     drewLastLoop = dirty > 0;
     if (dirty <= 0) {
@@ -6357,12 +6430,12 @@ export function createView(host: HTMLElement, options: ViewOptions = {}): SceneV
       showWeather();
     }
     // A floating projection, and what moves by itself, leave all facade and furniture cutaways unchanged.
-    if (!unchanged || resized || roofChanged) syncVisibility();
+    if (!unchanged || resized) syncVisibility();
     renderer.shadowMap.needsUpdate = shadows.takeUpdate();
     // a robot vacuum or a door on its way moves a solid thing: the still frames' occlusion no longer fits
     if (driving || swinging) sceneVersion += 1;
     const viewMoving = fades.busy || now - lastVisibleMoveAt < OCCLUSION_SETTLE_MS;
-    const settled = unchanged && !viewMoving && !resized && !roofChanged && !renderer.shadowMap.needsUpdate;
+    const settled = unchanged && !viewMoving && !resized && !renderer.shadowMap.needsUpdate;
     const undress = fades.dress();
     sendTablesOnce(renderer);
     noteProgramsNow();
@@ -6511,7 +6584,9 @@ export function createView(host: HTMLElement, options: ViewOptions = {}): SceneV
     if (renderer.getPixelRatio() !== fullPixelRatio) setPixelRatio(fullPixelRatio);
     settleFades();
     renderer.shadowMap.needsUpdate = shadows.takeUpdate();
+    const undress = fades.dress();
     drawScene(viewCamera());
+    undress();
     return renderer.domElement;
   }
   // The home from an eye inside it (EyeView), drawn once and handed over at once as snapshot is: every facade and tall thing
@@ -6575,7 +6650,6 @@ export function createView(host: HTMLElement, options: ViewOptions = {}): SceneV
     const changed = on !== outsideView;
     if (on) inside.leave(false);
     outsideView = on;
-    roofLifted = false;
     if (lot) lot.group.visible = on;
     if (homeRoof) homeRoof.visible = on;
     redraw();
@@ -6584,20 +6658,7 @@ export function createView(host: HTMLElement, options: ViewOptions = {}): SceneV
     shadows.markChanged();
     for (const listener of outsideViewListeners) listener(on);
   }
-  /** The roof lifted or put back for the zoom now (setRoofLid); true: it changed, the frame is drawn again. */
-  function liftRoofByZoom(): boolean {
-    const mark = roofLifted ? ROOF_BACK_ZOOM : ROOF_LIFT_ZOOM;
-    const lifted = roofLid && outsideView && camera.zoom > mark * plotSpread;
-    if (lifted === roofLifted) return false;
-    roofLifted = lifted;
-    if (homeRoof) showForView(homeRoof, outsideView && !lifted);
-    return true;
-  }
-  function setRoofLid(on: boolean): void {
-    roofLid = on;
-    if (liftRoofByZoom()) redraw();
-  }
-  // The solar panels are the roof's: on its group, so they lift, hide and go with it. What they make, and how warm the water the
+  // The solar panels are the roof's: on its group, so they fade, hide and go with it. What they make, and how warm the water the
   // collectors heat is, is lit under their own glass (solar-display3d.ts).
   function solarUseOf(object: THREE.Object3D): SolarUse | null {
     if (!homeSolar?.getObjectById(object.id)) return null;
@@ -6654,9 +6715,10 @@ export function createView(host: HTMLElement, options: ViewOptions = {}): SceneV
       });
     }
     homeRoof = roof;
+    paintFacade();
     finishRoof();
     if (roof) {
-      roof.visible = outsideView && !roofLifted;
+      roof.visible = outsideView;
       scene.add(roof);
     }
     // As the walls do: until the camera is moved by hand, the view fits the home, now with its roof (it may come after the
@@ -6681,7 +6743,9 @@ export function createView(host: HTMLElement, options: ViewOptions = {}): SceneV
     },
     setYard,
     setRoof,
-    setRoofLid,
+    setSeeThrough,
+    setFlat,
+    setFacade,
     setSolar,
     setSolarReadings,
     renderer,

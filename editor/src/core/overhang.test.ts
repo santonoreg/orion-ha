@@ -130,6 +130,7 @@ test('a one-storey wing beside the upper floor is told apart, so its ceiling can
   const wing = area(lowerStoreys(upper)[0].wing ?? []);
   assert.ok(wing > 3.8 * 8 && wing < 4.5 * 9, `area ${wing}`);
   assert.equal(lowerStoreys(upper, 'stacked')[0].wing, undefined, 'the whole home has no ceilings');
+  assert.ok(area(lowerStoreys(upper, 'stacked')[0].cover ?? []) > 0.5, 'but a lid over what no floor covers');
   upper.rooms = [room('up', 0, 0, 10, 8)];
   assert.ok(area(lowerStoreys(upper)[0].wing ?? []) < 0.5, 'a floor over all of it');
 });

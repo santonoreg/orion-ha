@@ -5,7 +5,7 @@ A home is one JSON plan (D-005): its rooms, openings, furniture, lights, sensors
 
 | Where                                               | Written by                 | Read by                         |
 | --------------------------------------------------- | -------------------------- | ------------------------------- |
-| Home Assistant, `.storage/orion_home_3d.plan`           | the editor in the HA panel | the panel, the dashboard card   |
+| Home Assistant, `.storage/orion_home_3d.plan`       | the editor in the HA panel | the panel, the dashboard card   |
 | The browser (the plan, undo steps, version history) | the editor                 | the editor                      |
 | A plan file the user downloaded                     | the editor                 | any later editor                |
 | The AI build service (`home.json` of a build)       | the service                | the editor in HA or on the site |
@@ -139,6 +139,10 @@ Additions within version 1, no step needed (an older plan reads as it did):
   temperature sensor of the collectors). An editor that does not know
   `solar` shows the roof without panels. The roof's shape is not kept: it is built from the walls each time. Without it the home has no
   roof, as before.
+- **The facade's colour (2026-12-29).** `facade` is how the exterior walls look from outside: `color`, `#rrggbb`, and
+  optionally `sides`: a colour of their own for the walls on one side, `S` (the plan's bottom), `E` (right), `N` (top) or `W`
+  (left). Without it
+  they have the usual light finish, as before.
 - **A flat or a house (2026-12-17).** `dwelling` is `flat` (a flat in a building) or `house` (a house of its own, which
   has the "Outside" step and a roof). It is asked with the floors when a home is started and changed in the settings.
   Without it, or with a value the editor does not know, a home with a `roof` or more than one floor is a house and any

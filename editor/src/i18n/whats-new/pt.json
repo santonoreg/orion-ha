@@ -1,4 +1,9 @@
 {
+ "1.5.0": [
+  "O painel abre com a casa inteira, opaca e sob o seu telhado. Um cursor regula a transparência das paredes e do telhado; rodar a casa já não a altera.",
+  "Com um só piso, 2D mostra-o em planta vista de cima, com temperatura e humidade por divisão e as lâmpadas para tocar.",
+  "A cor da fachada escolhe-se em Ambiente."
+ ],
  "1.4.1": [
   "A barra com os botões da vista, os pisos e as divisões está agora em baixo no 3D e já não tapa a lua nem o sol. No painel, a câmara e a conectividade ocupam toda a largura."
  ],

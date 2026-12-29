@@ -158,16 +158,19 @@ In the editor's 3D window, the floor shown is open from above, and the floors un
 with their windows (in **Environment**, whole, with their rooms); terraces and open balconies on them keep their floors
 and railings. A staircase rises through an opening in the floor over it.
 
-As you turn the home, the exterior walls on your side turn see-through, and are solid again once they are behind the rooms.
+In the editor's steps, the exterior walls on your side turn see-through as you turn the home, and are solid again once
+they are behind the rooms. In **Preview** and on the dashboard a slider sets how see-through the walls are
+([The dashboard and the card](dashboard.md)).
+
 In **Preview** and on the dashboard (the Orion Home 3D panel and the card), the floor switch has:
 
 - a tab for each floor. It shows that floor by itself, nothing under
   it (**Step inside** still leads down the stairs; on a sky island the floors under it stay). A floor where a light is on carries a dot
   (its tooltip ends in **Lights on**);
-- **All**: every floor stacked as built, with its rooms and furniture, the walls on your side see-through on each;
+- **All**: every floor stacked as built, with its rooms and furniture, under its [roof](roof.md) if it has one;
 - **Side by side** (**All floors side by side**): every floor on the ground, 2.5 m apart, each open from above with its
   name on the ground in front of it. Tap it again to go back to one floor;
-- **Outside** shows the home with its [roof](roof.md) or on its [sky island](dashboard.md).
+- **Outside**, on a [sky island](dashboard.md): the home on its island.
 
 The overview's heading is the floor's name, or **Whole home** in **All** and **Side by side**; its rooms are that
 floor's, or every floor's. A room opened from there opens on its own floor. On a wide screen the switch is in
@@ -185,8 +188,9 @@ type: custom:orion-home-3d-card
 floor: Upstairs
 ```
 
-Without `floor`, **Sky island** opens **Outside**. In **Standard view**, the card opens on the floor whose view was
-saved with **Save view**. If there is no saved view, it opens on the ground floor or the nearest floor with rooms.
+Without `floor`, **Sky island** opens **Outside**. In **Standard view**, the card opens on **All**. A small card
+(`compact`) opens on the floor whose view was saved with **Save view**, or else on the ground floor or the nearest floor
+with rooms.
 A floor picked in the switch stays while the card is open. See
 [The dashboard and the card](dashboard.md).
 

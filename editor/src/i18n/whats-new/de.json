@@ -1,4 +1,9 @@
 {
+ "1.5.0": [
+  "Das Dashboard öffnet mit dem ganzen Haus, massiv und unter seinem Dach. Ein Regler stellt ein, wie durchsichtig Wände und Dach sind; Drehen ändert daran nichts mehr.",
+  "Bei einer einzelnen Etage zeigt 2D sie als Grundriss von oben, mit Temperatur und Feuchte je Raum und antippbaren Lampen.",
+  "Unter Umgebung lässt sich die Fassadenfarbe wählen."
+ ],
  "1.4.1": [
   "Die Leiste mit Ansichtsknöpfen, Etagen und Räumen steht jetzt unten im 3D-Bild und verdeckt Mond und Sonne nicht mehr. Kamera und Konnektivität nutzen im Panel die volle Breite."
  ],

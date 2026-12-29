@@ -2963,5 +2963,10 @@
  "Your first model for the garden is free": "Pierwszy model do ogrodu jest darmowy",
  "Your first model for the rooms is free": "Pierwszy model do pokoi jest darmowy",
  "{0}: from {1} to {2}.": "{0}: od {1} do {2}.",
- "Apply keeps your changes, Cancel drops them.": "Zastosuj zachowuje zmiany, Anuluj je odrzuca."
+ "Apply keeps your changes, Cancel drops them.": "Zastosuj zachowuje zmiany, Anuluj je odrzuca.",
+ "How see-through the walls and the roof are": "Przezroczystość ścian i dachu",
+ "Show the floor in 3D": "Pokaż piętro w 3D",
+ "Show the floor as a plan": "Pokaż piętro jako rzut",
+ "Facade color": "Kolor elewacji",
+ "Usual light finish": "Zwykłe jasne wykończenie"
 }

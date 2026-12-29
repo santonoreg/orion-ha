@@ -1,4 +1,9 @@
 {
+ "1.5.0": [
+  "La dashboard si apre su tutta la casa, opaca e sotto il suo tetto. Un cursore regola la trasparenza di pareti e tetto; ruotare la casa non la cambia più.",
+  "Con un solo piano, 2D lo mostra in pianta dall’alto, con temperatura e umidità per stanza e le lampade da toccare.",
+  "Il colore della facciata si sceglie in Ambiente."
+ ],
  "1.4.1": [
   "La barra con i pulsanti della vista, i piani e le stanze ora è in basso nel 3D e non copre più la luna e il sole. Nel pannello la telecamera e la connettività occupano tutta la larghezza."
  ],

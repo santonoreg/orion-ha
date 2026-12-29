@@ -292,7 +292,7 @@ them there. The energy sensor may count from zero each day or for its whole life
   device has just one. For several inverters, the power is shown only when it is known for each of them.
 - The energy is read every five minutes, as Home Assistant records it.
 
-The panels and their numbers are part of the roof: they are seen where the roof is, and lift off with it when you zoom in. On the
+The panels and their numbers are part of the roof: they are seen where the roof is, and turn see-through with it. On the
 [dashboard](dashboard.md), a tap on them opens their sensor in Home Assistant, and **Now** has a chip with the power while
 they make any.
 
@@ -363,25 +363,31 @@ removing it also keep a copy of the plan in the version history, named **Before 
 
 A flat roof's deck: **Bitumen** (the default), **Membrane**, **Gravel** or **Green roof**.
 
+## Pick the facade's colour
+
+In **Environment**, **Facade color** sets the colour of the exterior walls on the outside: the first swatch is the
+**Usual light finish**, the second (**Custom color**) any colour. Gables and a parapet take it too; the rooms keep their own
+wall colours. In the plan file it is `facade`,
+which can also give one side of the home a colour of its own (see [the plan format](../plan-format.md)). A balcony's or a
+terrace's walls take the facade's colour unless you give them a finish.
+
 ## In 3D and on the dashboard
 
 - **In Environment** the 3D turns to the whole house seen from outside: every facade and the roof. The roof stays on
   when you zoom in, so you can look at the covering up close. Leaving the step puts the 3D back as it was.
 - **In the other steps** the 3D shows the home open from above, without the roof.
-- **Preview** opens inside in **Standard view**. **Sky island** opens on the island. A house with a roof has an
-  **Outside** tab in the floor switch: beside **Inside** for a one-floor house, beside the floor names for a house of
-  several floors. Outside shows the house from outside, its floors stacked as built, under its roof.
-- **Zoom in** (mouse wheel, or pinch) to 1.5 times the view that fits the whole house, and the roof lifts off like a
-  dollhouse lid to show the top floor's rooms. Zoom back out below 1.3 times and it comes back. With a plot around the
-  house it is still the house that counts: come close to it, not to the plot.
+- **Preview** opens inside in **Standard view**. **Sky island** opens on the island. A house with a roof shows it on the
+  **Outside** tab, beside **Inside**, for a one-floor house, and in **All**, beside the floor names, for a house of
+  several floors: its floors stacked as built, under the roof.
+- **The slider** beside the floors makes the roof see-through together with the walls, to show the rooms under it. The roof
+  stays on however close you zoom.
 - Opening a room from the panel leaves the outside view and flies to the room.
-- **The dashboard card** does the same as Preview: the same **Outside** tab and the same lifting roof (see
-  [Dashboard](dashboard.md)).
+- **The dashboard card** does the same as Preview, and opens on the whole house (see [Dashboard](dashboard.md)).
 
 In 3D the roof has its covering's pattern in the chosen colour, a board under every edge, a gutter under each eave and
-caps on the ridges and hips. Gable walls and a flat roof's parapet are in the walls' light outside finish.
+caps on the ridges and hips. Gable walls and a flat roof's parapet are in the facade's colour.
 
-<!-- picture: Preview's Outside tab on a one-floor house, the roof on; then zoomed in with the roof lifted off -->
+<!-- picture: Preview's Outside tab on a one-floor house, the roof on; then see-through with the slider -->
 
 ## Good to know
 
@@ -400,13 +406,13 @@ caps on the ridges and hips. Gable walls and a flat roof's parapet are in the wa
   cannot be loaded (for example offline), the roof's panel says **Could not load the roof: check the connection and try
   again**, with **Try again**, which asks for the file again at once.
 - An AI build does not make the roof. Later rounds of the same build keep your roof.
-- Not there yet: chimneys, dormers and roof windows (solar panels do not go round them), solar panels on the ground, and a
-  choice of facade colour.
+- Not there yet: chimneys, dormers and roof windows (solar panels do not go round them), and solar panels on the ground.
 - In the plan file the roof is `roof` (see [the plan format](../plan-format.md)).
 
 ## Questions
 
-**My house has no Outside tab in Preview.** In **Standard view**, the house needs a roof for **Outside** to appear.
+**My house has no Outside tab in Preview.** In **Standard view**, the house needs a roof for **Outside** to appear. In a
+home of several floors, **All** shows it from outside instead.
 Open **Environment** and pick a roof form. **Sky island** also offers **Outside** for homes without a roof.
 
 **I moved a wall. Do I have to redo the roof?** No. The roof is built from the walls each time and follows them.
@@ -419,8 +425,8 @@ garage gets its own piece at its own height, and you can change its ends on the 
 
 **My roof's ridge runs the wrong way.** Tap **Rotate 90°** under the forms, or click the wall where the gable should be.
 
-**How do I see the rooms upstairs from outside?** Zoom in past 1.5 times: the roof lifts off. Or tap a room, or a floor
-in the floor switch, to go inside.
+**How do I see the rooms upstairs from outside?** Move the slider beside the floors to the right: the roof and the walls turn
+see-through. Or tap a room, or a floor in the floor switch, to go inside.
 
 **My panels show no numbers.** Add your solar panels to Home Assistant's Energy dashboard, or pick their sensors under
 **Solar panels**, at the end of **Roof** in **Environment**.

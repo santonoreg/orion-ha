@@ -449,13 +449,12 @@ export async function createCard(card: CardHost, hass0: Hass, config0: CardConfi
     view.setOutsideView(
       on && (!ed.island?.active || !!ed.plan.roof || !!ed.plan.yard || !!ed.plan.facadeLights?.length),
     );
-    // zoomed in, its roof lifts off: a closer look is a look inside
-    view.setRoofLid(on);
     refreshView();
     // fitted once the roof is built (the plan draws on the next frame): the home with its roof, or the floor again
     if (!ed.island?.active) requestAnimationFrame(() => requestAnimationFrame(() => view.home()));
   };
   let islandEnabled = false;
+  let hasOpened = false;
   function setPlan(p: PlanInput | null): void {
     const read = migrate(p || {});
     // the viewer's pick, else the floor the card is set to, else the entrance floor (or the nearest one with rooms): never the
@@ -489,6 +488,16 @@ export async function createCard(card: CardHost, hass0: Hass, config0: CardConfi
         }
       }
     }
+    // the card opens on the whole home, as it stands (the owner, 2026-12-29); a card set to a floor, on that floor
+    if (!hasOpened && read.rooms.length) {
+      hasOpened = true;
+      if (!compact && !enabled && !config.floor && hasStoreys(ed.plan))
+        return ed.batchView?.(() => {
+          ed.setWholeLayout?.('stacked');
+          ed.setWholeHome?.(true);
+          if (ed.plan.roof || ed.plan.yard || ed.plan.facadeLights?.length) ed.setOutsideLook?.(true);
+        });
+    }
     const showRoof = outsideLook && (!!ed.plan.roof || !!ed.plan.yard || !!ed.plan.facadeLights?.length);
     if (ed.island?.active && view.outsideViewOn() !== showRoof) {
       view.setOutsideView(showRoof);
@@ -514,6 +523,7 @@ export async function createCard(card: CardHost, hass0: Hass, config0: CardConfi
       keys.view = vk;
       view.setHome?.(plan.view);
     }
+    view.setFacade(plan.facade);
     const mounted = visibleFacades();
     live(mounted);
     const placed = plan.lights.filter(l => l.placed);

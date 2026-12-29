@@ -1,4 +1,9 @@
 {
+ "1.5.0": [
+  "Le tableau de bord s’ouvre sur toute la maison, opaque et sous son toit. Un curseur règle la transparence des murs et du toit ; tourner la maison ne la change plus.",
+  "Avec un seul étage affiché, 2D le montre en plan vu de dessus, avec température et humidité par pièce et les lampes à toucher.",
+  "La couleur de la façade se choisit dans Environnement."
+ ],
  "1.4.1": [
   "La barre des boutons de la vue, des étages et des pièces est maintenant en bas de la 3D et ne cache plus la lune ni le soleil. Dans le panneau, la caméra et la connectivité prennent toute la largeur."
  ],
