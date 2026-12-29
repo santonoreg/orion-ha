@@ -1,4 +1,9 @@
 {
+ "1.5.1": [
+  "Auf einem Tablet startet das 3D im leichten Bild: Ein iPad konnte ein Haus mit mehreren Etagen halb gezeichnet lassen. Realistisch bleibt wählbar.",
+  "Die Etagennamen in der Leiste werden nicht mehr abgeschnitten.",
+  "Mit Keller zeigt das ganze Haus die Höhe des Bodens ringsum."
+ ],
  "1.5.0": [
   "Das Dashboard öffnet mit dem ganzen Haus, massiv und unter seinem Dach. Ein Regler stellt ein, wie durchsichtig Wände und Dach sind; Drehen ändert daran nichts mehr.",
   "Bei einer einzelnen Etage zeigt 2D sie als Grundriss von oben, mit Temperatur und Feuchte je Raum und antippbaren Lampen.",

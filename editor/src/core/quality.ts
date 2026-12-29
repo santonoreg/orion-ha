@@ -98,9 +98,31 @@ export function savePictureSettings(settings: PictureSettings): void {
   }
 }
 
-/** The level Auto draws with: economy without a graphics card, otherwise where slow frames have brought it. */
-export function autoLevelOf(settings: PictureSettings, softwareRendering: boolean): QualityLevel {
+/** A touch screen whose shorter side is this many CSS pixels or more is a tablet's. */
+const TABLET_SHORT_SIDE = 700;
+
+/**
+ * Whether this is a tablet: a large picture on a phone's graphics chip. An iPad stopped drawing a whole home of three floors
+ * partway through a realistic frame, with no word of it to the page (2026-12-29), so Auto cannot wait for it to be slow.
+ */
+export function isTablet(): boolean {
+  if (typeof matchMedia !== 'function' || typeof screen === 'undefined') return false;
+  return (
+    matchMedia('(pointer: coarse)').matches && Math.min(screen.width, screen.height) >= TABLET_SHORT_SIDE
+  );
+}
+
+/**
+ * The level Auto draws with: economy without a graphics card, otherwise where slow frames have brought it; on a tablet light at
+ * most.
+ */
+export function autoLevelOf(
+  settings: PictureSettings,
+  softwareRendering: boolean,
+  tablet = isTablet(),
+): QualityLevel {
   if (softwareRendering) return 'economy';
+  if (tablet && settings.autoLevel === 'realistic') return 'light';
   return settings.autoLevel;
 }
 

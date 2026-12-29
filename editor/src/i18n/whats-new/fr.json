@@ -1,4 +1,9 @@
 {
+ "1.5.1": [
+  "Sur une tablette, la 3D démarre avec l’image légère : un iPad pouvait laisser une maison à étages à moitié dessinée. Réaliste reste au choix.",
+  "Les noms des étages dans la barre ne sont plus coupés.",
+  "Avec un sous-sol, la maison entière montre le niveau du sol autour d’elle."
+ ],
  "1.5.0": [
   "Le tableau de bord s’ouvre sur toute la maison, opaque et sous son toit. Un curseur règle la transparence des murs et du toit ; tourner la maison ne la change plus.",
   "Avec un seul étage affiché, 2D le montre en plan vu de dessus, avec température et humidité par pièce et les lampes à toucher.",

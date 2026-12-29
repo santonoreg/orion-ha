@@ -108,7 +108,8 @@ The 3D picture can be rich or light. A slow tablet draws faster with a lighter o
 
 Changing a detail by hand makes the choice **Custom**.
 
-**Auto**, the default, starts at Realistic and makes the picture lighter by itself on a slow device:
+**Auto**, the default, starts at Realistic (on a tablet at Light: its large screen is a lot for a phone's graphics chip)
+and makes the picture lighter by itself on a slow device:
 
 - While you turn the view, when half the frames or more come slower than 20 a second (judged over 90 frames or 4
   seconds), it steps down one level: Realistic, then Light, then Economy. A note says **The 3D was slow here: the

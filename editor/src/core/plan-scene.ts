@@ -227,6 +227,7 @@ export function lowerStoreys(plan: Plan, whole: WholeHomeLayout | null = null): 
       ...(filler.length ? {filler} : {}),
       ...(wing.length ? {wing} : {}),
       ...(cover.length ? {cover} : {}),
+      ...(facts.level < 0 ? {underground: true} : {}),
       ...(open.length
         ? {
             outdoor: {

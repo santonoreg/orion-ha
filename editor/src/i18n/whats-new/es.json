@@ -1,4 +1,9 @@
 {
+ "1.5.1": [
+  "En una tableta, el 3D empieza con la imagen ligera: un iPad podía dejar a medio dibujar una casa de varias plantas. Realista sigue disponible.",
+  "Los nombres de las plantas en la barra ya no se cortan.",
+  "Con sótano, la casa entera muestra el nivel del suelo a su alrededor."
+ ],
  "1.5.0": [
   "El panel se abre con toda la casa, opaca y bajo su tejado. Un control ajusta la transparencia de paredes y tejado; girar la casa ya no la cambia.",
   "Con una sola planta, 2D la muestra como plano desde arriba, con temperatura y humedad por habitación y las lámparas para tocar.",

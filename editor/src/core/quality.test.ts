@@ -3,6 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   LEVEL_DETAILS,
+  autoLevelOf,
   detailsOf,
   levelOf,
   levelWithDetails,
@@ -67,4 +68,13 @@ test('picture levels: one lighter at a time down to economy; details name their 
     key => LEVEL_DETAILS.light[key] !== LEVEL_DETAILS.realistic[key],
   );
   assert.deepEqual(differs, ['materials']);
+});
+
+test('picture levels: Auto draws light at most on a tablet; a level picked by hand is kept', () => {
+  const auto = parsePictureSettings(null, null);
+  assert.equal(autoLevelOf(auto, false, false), 'realistic');
+  assert.equal(autoLevelOf(auto, false, true), 'light');
+  assert.equal(autoLevelOf({...auto, autoLevel: 'economy'}, false, true), 'economy');
+  assert.equal(autoLevelOf(auto, true, true), 'economy');
+  assert.equal(levelOf({...auto, choice: 'realistic'}, false), 'realistic');
 });

@@ -1,4 +1,9 @@
 {
+ "1.5.1": [
+  "Op een tablet start de 3D met het lichte beeld: een iPad kon een huis met meerdere verdiepingen half getekend laten. Realistisch blijft te kiezen.",
+  "De namen van de verdiepingen in de balk worden niet meer afgekapt.",
+  "Met een kelder toont het hele huis de hoogte van de grond eromheen."
+ ],
  "1.5.0": [
   "Het dashboard opent met het hele huis, massief en onder zijn dak. Een schuif regelt hoe doorzichtig muren en dak zijn; draaien verandert dat niet meer.",
   "Bij één verdieping toont 2D die als plattegrond van boven, met temperatuur en vochtigheid per kamer en lampen om aan te tikken.",

@@ -1,4 +1,9 @@
 {
+ "1.5.1": [
+  "Na tablecie 3D zaczyna od lekkiego obrazu: iPad mógł zostawić dom z kilkoma piętrami narysowany do połowy. Realistyczny nadal można wybrać.",
+  "Nazwy pięter na pasku nie są już ucinane.",
+  "Gdy jest piwnica, cały dom pokazuje poziom gruntu wokół."
+ ],
  "1.5.0": [
   "Pulpit otwiera się na całym domu, pełnym i pod dachem. Suwak ustawia przezroczystość ścian i dachu; obracanie domu już jej nie zmienia.",
   "Przy jednym piętrze 2D pokazuje je jako rzut z góry, z temperaturą i wilgotnością pokoi oraz lampami do dotknięcia.",

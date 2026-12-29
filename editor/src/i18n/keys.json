@@ -1634,7 +1634,7 @@
  "Only this light is elsewhere": "src/editor/modes/lights.ts:1335",
  "Opacity: drag or scroll": "src/editor/modes/rooms.ts:2373",
  "Opal dome": "src/core/fixtures.ts:153",
- "Open": "src/core/scene.ts:5392 src/editor/look.ts:2916 src/editor/modes/devices.ts:450",
+ "Open": "src/core/scene.ts:5413 src/editor/look.ts:2916 src/editor/modes/devices.ts:450",
  "Open any home and look around before you try.": "src/editor/ai-showcase.ts:56",
  "Open any home to look around. You edit your own copy.": "src/shell.html",
  "Open areas in Home Assistant": "src/editor/modes/rooms.ts:2980",

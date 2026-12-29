@@ -3,6 +3,7 @@
 // (boot.ts, app.ts) and the card (card-main.ts).
 import {setRealMaterials} from './materials.ts';
 import {
+  autoLevelOf,
   detailsOf,
   levelOf,
   lighterLevel,
@@ -99,7 +100,7 @@ export function controlPicture(
   // Auto steps down one level for each window of slow frames, down to economy
   view.onSlowFrames(() => {
     if (settings.choice !== 'auto') return;
-    const from = settings.autoLevel;
+    const from = autoLevelOf(settings, false);
     const to = lighterLevel(from);
     if (!to || start.softwareRendering) return;
     apply({...settings, autoLevel: to});

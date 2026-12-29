@@ -1,4 +1,9 @@
 {
+ "1.5.1": [
+  "Su un tablet il 3D parte con l’immagine leggera: un iPad poteva lasciare disegnata a metà una casa a più piani. Realistica resta selezionabile.",
+  "I nomi dei piani nella barra non sono più tagliati.",
+  "Con un seminterrato, la casa intera mostra il livello del terreno intorno."
+ ],
  "1.5.0": [
   "La dashboard si apre su tutta la casa, opaca e sotto il suo tetto. Un cursore regola la trasparenza di pareti e tetto; ruotare la casa non la cambia più.",
   "Con un solo piano, 2D lo mostra in pianta dall’alto, con temperatura e umidità per stanza e le lampade da toccare.",

@@ -7220,6 +7220,17 @@ button.mini-tile:hover:not(:disabled) {
     padding: 0;
     background: none;
   }
+  .view-bar .floor-row {
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .view-bar .floor-row::-webkit-scrollbar {
+    display: none;
+  }
+  .view-bar :is(.floor-switch, .whole-layout, .floor-tab, .layout-tab) {
+    flex: none;
+    white-space: nowrap;
+  }
   .view-bar .floor-tab {
     display: flex;
     align-items: center;
@@ -7328,6 +7339,16 @@ button.mini-tile:hover:not(:disabled) {
   }
 }
 
+/* A tablet's bar beside Home Assistant's sidebar: every floor and the slider in it. */
+@container twin (aspect-ratio>1/1) and (width>=540px) and (width<1000px) and (height>=600px) {
+  :host(:not(.compact)) .view-bar .floor-tab {
+    padding: 0 8px;
+  }
+  :host(:not(.compact)) .view-bar :is(.icon-btn, .layout-tab) {
+    width: 34px;
+  }
+}
+
 /* ── How see-through the home is, and a floor as a plan ───────────────────
    The slider is in the bar on a wide card; on a phone and a low card at the bottom right of the 3D, beside the view's
    buttons. */
@@ -7383,6 +7404,10 @@ button.mini-tile:hover:not(:disabled) {
     margin-left: 7px;
     padding: 0 4px 0 12px;
     border-left: 1px solid var(--line);
+  }
+  .view-bar .see-through input {
+    min-width: 0;
+    width: clamp(40px, 5cqw, 88px);
   }
 }
 .plan-pin,

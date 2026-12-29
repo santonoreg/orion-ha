@@ -5,6 +5,7 @@ import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 import {STOREY_SLAB, WALL, openingOut, pointIn, underStairs} from './geometry.ts';
 import {sideToward} from './overhang.ts';
+import {disposeEarth, earthPlane} from './earth.ts';
 import {GABLE_WALLS} from './roof3d.ts';
 import {facesApart, hasFacadeWalls, OUTSIDE_FACES} from './wall-faces.ts';
 import {closed, cutWells, openedTo, prism, toShapes} from './plan-shapes.ts';
@@ -466,6 +467,8 @@ export interface LowerStorey {
   filler?: MultiPolygon;
   /** Its part with no floor over it (overhang.ts notUnder), a garage's: its ceiling thins under a roof that is shown. */
   wing?: MultiPolygon;
+  /** It is under the ground: its level is below 0. */
+  underground?: boolean;
   /** Its part with no floor over it, the whole home stacked: a flat lid lies on it while the home is seen from outside. */
   cover?: MultiPolygon;
   /**
@@ -1860,7 +1863,11 @@ export function createView(host: HTMLElement, options: ViewOptions = {}): SceneV
   let belowSides: Omit<FacadeGroup, 'id'>[] = [];
   // the lids over what the floors under the one shown reach past those over them: seen with the roof
   let belowCovers: THREE.Group[] = [];
+  // the level of the ground round a home with a basement (earth.ts)
+  let earth: THREE.Mesh | null = null;
   const COVER_THICKNESS = 0.08;
+  /** The ground lies over a basement's lid, not in it, metres. */
+  const EARTH_OVER_COVER = 0.02;
   /** The ceilings over one-storey wings of the floors drawn as blocks, each with its underside's height. */
   let wingCeilings: {mesh: THREE.Mesh; bottom: number}[] = [];
   let belowItems: THREE.Object3D[] = [];
@@ -2003,6 +2010,11 @@ export function createView(host: HTMLElement, options: ViewOptions = {}): SceneV
     floorVersion++;
     belowSides = [];
     belowCovers = [];
+    if (earth) {
+      scene.remove(earth);
+      disposeEarth(earth);
+      earth = null;
+    }
     wingCeilings = [];
     belowItems = [];
     belowFloors.clear();
@@ -2026,6 +2038,12 @@ export function createView(host: HTMLElement, options: ViewOptions = {}): SceneV
         if (storey.under) wellsUp = storey.stairs.map(item => itemOutline(item).pts);
         if (storey.under && !apart) stairsBelow = {stairs: storey.stairs, y: storey.y};
         below.add(group);
+        // the nearest floor under the ground: over its ceiling lies the slab of the ground floor
+        if (storey.underground && !apart && !earth) {
+          const top = storey.y + storey.walls.height;
+          earth = earthPlane(new THREE.Box3().setFromObject(group), top + COVER_THICKNESS + EARTH_OVER_COVER);
+          scene.add(earth);
+        }
         lowest = Math.min(lowest, storey.y);
         continue;
       }
@@ -2290,7 +2308,10 @@ export function createView(host: HTMLElement, options: ViewOptions = {}): SceneV
     for (const item of standing) {
       const object = placedBelow(item);
       object.traverse(o => {
-        if (isMesh(o)) o.castShadow = o.receiveShadow = true;
+        if (!isMesh(o)) return;
+        o.receiveShadow = true;
+        // stacked, what stands in a floor under another shades nothing seen: half the frame's triangles were its shadows
+        o.castShadow = !!whole.apart;
       });
       group.add(object);
       belowItems.push(object);
@@ -6144,6 +6165,8 @@ export function createView(host: HTMLElement, options: ViewOptions = {}): SceneV
     const overhead = outsideView ? 1 - (set ?? 0) : 0;
     if (homeRoof) fades.show(homeRoof, overhead, {instant});
     for (const lid of belowCovers) fades.show(lid, overhead, {instant});
+    // a plot or an island has a ground of its own
+    if (earth) showForView(earth, wholeBelow && !eyeLevel && !landscape && !lot);
     thinWingCeilings();
     // an open door's label hides with its facade
     for (const o of opens.values())

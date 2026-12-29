@@ -1,4 +1,9 @@
 {
+ "1.5.1": [
+  "På en tablet starter 3D med det lette billede: en iPad kunne efterlade et hus med flere etager halvt tegnet. Realistisk kan stadig vælges.",
+  "Etagernes navne i bjælken bliver ikke længere skåret af.",
+  "Med kælder viser hele huset jordens niveau rundt om."
+ ],
  "1.5.0": [
   "Dashboardet åbner med hele huset, massivt og under sit tag. En skyder bestemmer, hvor gennemsigtige vægge og tag er; at dreje huset ændrer det ikke længere.",
   "Når én etage vises, tegner 2D den som plan ovenfra med temperatur og fugt i hvert rum og lamper, du kan trykke på.",

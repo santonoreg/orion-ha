@@ -1,4 +1,9 @@
 {
+ "1.5.1": [
+  "On a tablet the 3D starts in the Light picture: an iPad could leave a home of several floors half drawn. Realistic stays a choice.",
+  "The floor names in the bar are no longer cut off.",
+  "With a basement, the whole home shows the level of the ground round it."
+ ],
  "1.5.0": [
   "The dashboard opens on the whole home as it stands, solid and under its roof. A slider sets how see-through the walls and the roof are; turning the home no longer changes them.",
   "With one floor shown, 2D draws it as a plan from above, with each room’s temperature and humidity and its lamps to tap.",

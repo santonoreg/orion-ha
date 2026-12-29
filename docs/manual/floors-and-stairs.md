@@ -167,7 +167,8 @@ In **Preview** and on the dashboard (the Orion Home 3D panel and the card), the 
 - a tab for each floor. It shows that floor by itself, nothing under
   it (**Step inside** still leads down the stairs; on a sky island the floors under it stay). A floor where a light is on carries a dot
   (its tooltip ends in **Lights on**);
-- **All**: every floor stacked as built, with its rooms and furniture, under its [roof](roof.md) if it has one;
+- **All**: every floor stacked as built, with its rooms and furniture, under its [roof](roof.md) if it has one. A home
+  with a basement stands in the ground: a see-through plane shows the ground's level;
 - **Side by side** (**All floors side by side**): every floor on the ground, 2.5 m apart, each open from above with its
   name on the ground in front of it. Tap it again to go back to one floor;
 - **Outside**, on a [sky island](dashboard.md): the home on its island.
