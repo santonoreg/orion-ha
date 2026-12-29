@@ -91,13 +91,21 @@ function plainCopy(source: THREE.Object3D, materials: PlainMaterials): THREE.Obj
   return copy;
 }
 
-/** The home's parts as a scene of plain meshes: what the file is written from. */
-export function plainHome(parts: ExportPart[], materials = new PlainMaterials()): THREE.Scene {
+/**
+ * The home's parts as a scene of plain meshes: what the file is written from. `groundFloorY`: how high the ground floor's floor
+ * is in the view, where the top floor's is 0; in the file the ground floor's is.
+ */
+export function plainHome(
+  parts: ExportPart[],
+  groundFloorY = 0,
+  materials = new PlainMaterials(),
+): THREE.Scene {
   const home = new THREE.Scene();
   home.name = 'Home';
   for (const {name, objects} of parts) {
     const part = new THREE.Group();
     part.name = name;
+    part.position.y = -groundFloorY;
     for (const object of objects) {
       const copy = plainCopy(object, materials);
       if (copy) part.add(copy);
@@ -108,10 +116,12 @@ export function plainHome(parts: ExportPart[], materials = new PlainMaterials())
 }
 
 /** The home's parts as the bytes of a .glb file. */
-export async function homeGlb(parts: ExportPart[]): Promise<ArrayBuffer> {
+export async function homeGlb(parts: ExportPart[], groundFloorY: number): Promise<ArrayBuffer> {
   const materials = new PlainMaterials();
   try {
-    const written = await new GLTFExporter().parseAsync(plainHome(parts, materials), {binary: true});
+    const written = await new GLTFExporter().parseAsync(plainHome(parts, groundFloorY, materials), {
+      binary: true,
+    });
     if (!(written instanceof ArrayBuffer)) throw new Error('glTF: no binary file');
     return written;
   } finally {

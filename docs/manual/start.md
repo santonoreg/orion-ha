@@ -169,7 +169,7 @@ All of these are in the menu behind the house button:
 - **Open from file…** opens a plan file (`.json`). One that is not a plan gives **This isn't a plan file.**
 - **Save to file** downloads the plan as `plan.json`. The plan photo is not in it.
 - **Save as 3D model…** shows the whole home in **Preview** and downloads it as `home.glb`, for Blender and other 3D
-  programs: every floor in its place with its walls, furniture and lamps, and the roof. Sizes are in metres; each floor and
+  programs: every floor in its place with its walls, furniture and lamps, and the roof. Sizes are in metres, and height 0 is the ground floor's floor; each floor and
   each thing has its name. The lamps' light, the plot and a sky island are not in it. It cannot be opened here again: keep
   the plan with **Save to file**.
 - **Restore previous plan** swaps the plan open now with the one kept before.

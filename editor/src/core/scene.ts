@@ -446,8 +446,13 @@ export interface SceneView {
    * filmed), drawn once and handed over at once: every wall and tall thing shown, as inside a room.
    */
   eyeShot(eye: EyeView): HTMLCanvasElement;
-  /** The home as shown now as a .glb file, a node for each floor by its name; `shownFloor`: the id of the one shown. */
-  exportHome(floorNames: ReadonlyMap<string, string>, shownFloor: string): Promise<ArrayBuffer>;
+  /** The home as shown now as a .glb file, a node for each floor by its name; `shownFloor`: the id of the one
+   * shown, `groundFloor`: of the one whose floor is at height 0 in the file. */
+  exportHome(
+    floorNames: ReadonlyMap<string, string>,
+    shownFloor: string,
+    groundFloor?: string,
+  ): Promise<ArrayBuffer>;
   /** Whether the home's roof is built (setRoof): its shape is worked out aside. */
   hasRoof(): boolean;
   /** The home from inside it, at eye level: coming down into a room and walking through the home (inside-view.ts). */
@@ -6627,6 +6632,7 @@ export function createView(host: HTMLElement, options: ViewOptions = {}): SceneV
   async function exportHome(
     floorNames: ReadonlyMap<string, string>,
     shownFloor: string,
+    groundFloor?: string,
   ): Promise<ArrayBuffer> {
     settleFades();
     for (const side of [...sides, ...belowSides]) {
@@ -6648,7 +6654,7 @@ export function createView(host: HTMLElement, options: ViewOptions = {}): SceneV
       objects: [...(model ? [model] : []), furn, fixtures],
     };
     const roof = {name: 'Roof', objects: homeRoof && outsideView ? [homeRoof] : []};
-    const file = homeGlb([shown, ...floors, roof]);
+    const file = homeGlb([shown, ...floors, roof], wholeFloors.get(groundFloor ?? '')?.group.position.y ?? 0);
     dirty = Math.max(dirty, 2);
     return file;
   }

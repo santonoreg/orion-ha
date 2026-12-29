@@ -48,3 +48,8 @@ test('3D model file: only the detail drawn is in it, each face with its own mate
   mesh.geometry.setDrawRange(0, 36);
   assert.equal(part.geometry.drawRange.count, 12, "the view's next change of detail does not reach the file");
 });
+
+test("3D model file: the ground floor's floor is at height 0", () => {
+  const upstairs = {name: 'Upstairs', objects: [box(new THREE.MeshStandardMaterial())]};
+  assert.equal(plainHome([upstairs], -2.9).children[0].position.y, 2.9);
+});

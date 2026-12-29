@@ -2238,8 +2238,10 @@ export function createFlows(
     do await new Promise(done => setTimeout(done, HOME_BUILD_WAIT_MS));
     while (ed.plan.roof && !ed.view.hasRoof() && performance.now() < latest);
     try {
-      const names = new Map(storeysOf(ed.plan).map(floor => [floor.id, floor.name]));
-      const file = await ed.view.exportHome(names, shownStorey(ed.plan).id);
+      const floors = storeysOf(ed.plan);
+      const names = new Map(floors.map(floor => [floor.id, floor.name]));
+      const ground = floors.find(floor => floor.level === 0)?.id;
+      const file = await ed.view.exportHome(names, shownStorey(ed.plan).id, ground);
       saveFile('home.glb', new Blob([file], {type: 'model/gltf-binary'}));
     } catch (error) {
       console.error(error);
