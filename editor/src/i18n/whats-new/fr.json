@@ -1,4 +1,7 @@
 {
+ "1.5.2": [
+  "Le curseur n’agit plus que sur les murs de votre côté : ils deviennent transparents quand vous tournez la maison, autant qu’il l’indique. Tout à gauche, aucun mur ne change. Le toit reste opaque."
+ ],
  "1.5.1": [
   "Sur une tablette, la 3D démarre avec l’image légère : un iPad pouvait laisser une maison à étages à moitié dessinée. Réaliste reste au choix.",
   "Les noms des étages dans la barre ne sont plus coupés.",

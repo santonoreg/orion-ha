@@ -1,4 +1,7 @@
 {
+ "1.5.2": [
+  "Suwak działa teraz tylko na ściany po twojej stronie: przy obracaniu domu stają się tak przezroczyste, jak wskazuje. Na lewym końcu żadna się nie zmienia. Dach pozostaje pełny."
+ ],
  "1.5.1": [
   "Na tablecie 3D zaczyna od lekkiego obrazu: iPad mógł zostawić dom z kilkoma piętrami narysowany do połowy. Realistyczny nadal można wybrać.",
   "Nazwy pięter na pasku nie są już ucinane.",

@@ -2964,7 +2964,7 @@
  "Your first model for the rooms is free": "你的第一个房间模型免费",
  "{0}: from {1} to {2}.": "{0}：{1} 到 {2}。",
  "Apply keeps your changes, Cancel drops them.": "“应用”会保留更改，“取消”会放弃更改。",
- "How see-through the walls and the roof are": "墙壁和屋顶的透明度",
+ "How see-through the walls on your side get": "靠近您一侧墙壁的透明度",
  "Show the floor in 3D": "以 3D 显示楼层",
  "Show the floor as a plan": "以平面图显示楼层",
  "Facade color": "外墙颜色",

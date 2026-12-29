@@ -1,4 +1,7 @@
 {
+ "1.5.2": [
+  "Der Regler wirkt jetzt nur auf die Wände auf deiner Seite: Beim Drehen werden sie so durchsichtig, wie er es vorgibt. Ganz links ändert sich keine Wand. Das Dach bleibt massiv."
+ ],
  "1.5.1": [
   "Auf einem Tablet startet das 3D im leichten Bild: Ein iPad konnte ein Haus mit mehreren Etagen halb gezeichnet lassen. Realistisch bleibt wählbar.",
   "Die Etagennamen in der Leiste werden nicht mehr abgeschnitten.",

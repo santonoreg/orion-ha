@@ -428,8 +428,8 @@ export interface SceneView {
   setRoof(roof: THREE.Object3D | null): void;
   setYard(yard: Yard | undefined, level: number, positions: (number | null)[]): void;
   /**
-   * How see-through the exterior walls and the roof are, 0 (as built) to 1 (only a trace left), whichever way the home is turned;
-   * null, as in the editor's steps: a wall on the camera's side is see-through by itself.
+   * How see-through an exterior wall gets while it is on the camera's side, 0 (it stays as built) to 1 (only a trace left); the
+   * walls behind the rooms and the roof stay solid. null, as in the editor's steps: a trace, and none seen from outside.
    */
   setSeeThrough(share: number | null): void;
   /** The floor shown drawn as a plan: seen from straight above, moved and zoomed but not turned. */
@@ -6107,17 +6107,22 @@ export function createView(host: HTMLElement, options: ViewOptions = {}): SceneV
   }
   // Walls fade as the view turns; seen another way (from outside, from within) the home is as it is at once.
   let wholeBefore: boolean | null = null;
+  let seeThroughBefore: number | null = null;
   function syncVisibility() {
     // from above, a wall with its back to the camera is see-through to show the rooms; from inside the home none is
     const eyeLevel = inside.drawn;
     const showAll = eyeLevel && inside.inHome;
     const whole = outsideView || showAll;
-    // as see-through as it is set; from straight above no wall hides a room, and at eye level each does as it always did
+    // how see-through such a wall gets, the others stay solid; from straight above no wall hides a room
     const set = eyeLevel ? null : flat ? 0 : seeThrough;
-    const share = (out: THREE.Vector3): number =>
-      set === null ? Number(whole || out.dot(along) > -0.25) : 1 - set;
-    const instant = whole !== wholeBefore || set !== null || reducedMotion();
+    const share = (out: THREE.Vector3): number => {
+      if (out.dot(along) > -0.25) return 1;
+      return set === null ? Number(whole) : 1 - set;
+    };
+    // the slider's own move shows at once; a wall that comes to the camera's side, or leaves it, fades
+    const instant = whole !== wholeBefore || set !== seeThroughBefore || reducedMotion();
     wholeBefore = whole;
+    seeThroughBefore = set;
     fades.startSync();
     const along = eyeLevel ? inside.camera.getWorldDirection(eyeAlong).setY(0).normalize() : dir;
     if (outline) outline.visible = !eyeLevel;
@@ -6162,7 +6167,7 @@ export function createView(host: HTMLElement, options: ViewOptions = {}): SceneV
       sceneVersion++;
     }
     for (const s of belowSides) s.ghost.show(1 - fades.show(s.grp, share(s.out), {instant}));
-    const overhead = outsideView ? 1 - (set ?? 0) : 0;
+    const overhead = Number(outsideView);
     if (homeRoof) fades.show(homeRoof, overhead, {instant});
     for (const lid of belowCovers) fades.show(lid, overhead, {instant});
     // a plot or an island has a ground of its own

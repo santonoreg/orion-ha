@@ -145,9 +145,9 @@ something:
   **Month** or **Year**.
 
 **The whole home first.** In **Standard view** the card opens on the whole home as it stands, solid and under its
-[roof](roof.md). The slider in the bar sets how see-through the walls and the roof are, for the whole home and for one
-floor alike: all the way left they are solid, all the way right the rooms are open to view. Turning the home does not change
-it. The slider starts at solid each time the card opens.
+[roof](roof.md). As you turn the home, the walls that come to your side turn see-through as far as the slider in the bar
+says, for the whole home and for one floor alike; the walls behind the rooms and the roof stay solid. All the way left, no
+wall changes; all the way right, only a trace of them is left. The slider starts at solid each time the card opens.
 
 **2D and 3D.** With one floor shown, **2D** (**Show the floor as a plan**) draws it straight from above, as a floor plan: each
 room with its name, temperature and humidity, and a dot for each lamp. Tap a lamp's dot to switch it, a room's name to

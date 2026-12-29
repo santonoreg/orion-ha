@@ -1161,7 +1161,7 @@
  "Houses": "src/shell.html",
  "How do you start {0}?": "src/editor/storeys-ui.ts:274 src/editor/storeys-ui.ts:309",
  "How many floors?": "src/editor/flows.ts:1333",
- "How see-through the walls and the roof are": "src/editor/look.ts:560",
+ "How see-through the walls on your side get": "src/editor/look.ts:560",
  "How the floors stand": "src/editor/look.ts:3358",
  "How to film": "src/editor/ai-build.ts:3007",
  "How to take the photos": "src/editor/ai-build.ts:3012",

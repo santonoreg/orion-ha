@@ -1,4 +1,7 @@
 {
+ "1.5.2": [
+  "Il cursore ora agisce solo sulle pareti dal tuo lato: diventano trasparenti girando la casa, quanto indica. Tutto a sinistra non cambia nessuna parete. Il tetto resta opaco."
+ ],
  "1.5.1": [
   "Su un tablet il 3D parte con l’immagine leggera: un iPad poteva lasciare disegnata a metà una casa a più piani. Realistica resta selezionabile.",
   "I nomi dei piani nella barra non sono più tagliati.",

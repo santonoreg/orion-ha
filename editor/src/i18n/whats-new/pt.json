@@ -1,4 +1,7 @@
 {
+ "1.5.2": [
+  "O cursor atua agora só nas paredes do seu lado: ficam transparentes ao rodar a casa, tanto quanto ele indica. Todo à esquerda, nenhuma muda. O telhado fica opaco."
+ ],
  "1.5.1": [
   "Num tablet, o 3D começa com a imagem leve: um iPad podia deixar uma casa de vários pisos meio desenhada. Realista continua disponível.",
   "Os nomes dos pisos na barra já não ficam cortados.",

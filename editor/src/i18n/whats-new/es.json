@@ -1,4 +1,7 @@
 {
+ "1.5.2": [
+  "El control actúa ahora solo sobre las paredes de tu lado: se vuelven transparentes al girar la casa, tanto como indique. Del todo a la izquierda no cambia ninguna. El tejado sigue opaco."
+ ],
  "1.5.1": [
   "En una tableta, el 3D empieza con la imagen ligera: un iPad podía dejar a medio dibujar una casa de varias plantas. Realista sigue disponible.",
   "Los nombres de las plantas en la barra ya no se cortan.",

@@ -159,7 +159,7 @@ with their windows (in **Environment**, whole, with their rooms); terraces and o
 and railings. A staircase rises through an opening in the floor over it.
 
 In the editor's steps, the exterior walls on your side turn see-through as you turn the home, and are solid again once
-they are behind the rooms. In **Preview** and on the dashboard a slider sets how see-through the walls are
+they are behind the rooms. In **Preview** and on the dashboard a slider sets how see-through they get
 ([The dashboard and the card](dashboard.md)).
 
 In **Preview** and on the dashboard (the Orion Home 3D panel and the card), the floor switch has:

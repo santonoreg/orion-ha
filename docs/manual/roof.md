@@ -292,7 +292,7 @@ them there. The energy sensor may count from zero each day or for its whole life
   device has just one. For several inverters, the power is shown only when it is known for each of them.
 - The energy is read every five minutes, as Home Assistant records it.
 
-The panels and their numbers are part of the roof: they are seen where the roof is, and turn see-through with it. On the
+The panels and their numbers are part of the roof: they are seen where the roof is, and stay solid with it. On the
 [dashboard](dashboard.md), a tap on them opens their sensor in Home Assistant, and **Now** has a chip with the power while
 they make any.
 
@@ -379,15 +379,15 @@ terrace's walls take the facade's colour unless you give them a finish.
 - **Preview** opens inside in **Standard view**. **Sky island** opens on the island. A house with a roof shows it on the
   **Outside** tab, beside **Inside**, for a one-floor house, and in **All**, beside the floor names, for a house of
   several floors: its floors stacked as built, under the roof.
-- **The slider** beside the floors makes the roof see-through together with the walls, to show the rooms under it. The roof
-  stays on however close you zoom.
+- **The slider** beside the floors makes the walls on your side see-through; the roof stays solid, and stays on however
+  close you zoom.
 - Opening a room from the panel leaves the outside view and flies to the room.
 - **The dashboard card** does the same as Preview, and opens on the whole house (see [Dashboard](dashboard.md)).
 
 In 3D the roof has its covering's pattern in the chosen colour, a board under every edge, a gutter under each eave and
 caps on the ridges and hips. Gable walls and a flat roof's parapet are in the facade's colour.
 
-<!-- picture: Preview's Outside tab on a one-floor house, the roof on; then see-through with the slider -->
+<!-- picture: Preview's Outside tab on a one-floor house, the roof on; then the walls on your side see-through with the slider -->
 
 ## Good to know
 
@@ -425,8 +425,8 @@ garage gets its own piece at its own height, and you can change its ends on the 
 
 **My roof's ridge runs the wrong way.** Tap **Rotate 90°** under the forms, or click the wall where the gable should be.
 
-**How do I see the rooms upstairs from outside?** Move the slider beside the floors to the right: the roof and the walls turn
-see-through. Or tap a room, or a floor in the floor switch, to go inside.
+**How do I see the rooms upstairs from outside?** Move the slider beside the floors to the right: the walls on your side turn
+see-through. To look down into the rooms, tap a room, or a floor in the floor switch: the roof is not shown then.
 
 **My panels show no numbers.** Add your solar panels to Home Assistant's Energy dashboard, or pick their sensors under
 **Solar panels**, at the end of **Roof** in **Environment**.
