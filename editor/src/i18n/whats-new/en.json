@@ -1,4 +1,7 @@
 {
+ "1.6.0": [
+  "Save as 3D model… in the menu behind the house button writes the whole home as a .glb file for Blender and other 3D programs."
+ ],
  "1.5.2": [
   "The slider now works on the walls on your side only: they turn see-through as you turn the home, as far as the slider says. All the way left, no wall changes. The roof stays solid."
  ],

@@ -2968,5 +2968,8 @@
  "Show the floor in 3D": "Mostrar o piso em 3D",
  "Show the floor as a plan": "Mostrar o piso em planta",
  "Facade color": "Cor da fachada",
- "Usual light finish": "Acabamento claro habitual"
+ "Usual light finish": "Acabamento claro habitual",
+ "Save as 3D model…": "Guardar como modelo 3D…",
+ "A .glb file for Blender and other 3D programs": "Um ficheiro .glb para o Blender e outros programas 3D",
+ "Could not save the 3D model.": "Não foi possível guardar o modelo 3D."
 }

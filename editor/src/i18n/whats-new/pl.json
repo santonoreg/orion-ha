@@ -1,4 +1,7 @@
 {
+ "1.6.0": [
+  "Zapisz jako model 3D… w menu pod przyciskiem domu zapisuje cały dom w pliku .glb do Blendera i innych programów 3D."
+ ],
  "1.5.2": [
   "Suwak działa teraz tylko na ściany po twojej stronie: przy obracaniu domu stają się tak przezroczyste, jak wskazuje. Na lewym końcu żadna się nie zmienia. Dach pozostaje pełny."
  ],

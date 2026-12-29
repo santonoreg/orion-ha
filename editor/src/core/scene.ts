@@ -6,6 +6,7 @@ import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 import {STOREY_SLAB, WALL, openingOut, pointIn, underStairs} from './geometry.ts';
 import {sideToward} from './overhang.ts';
 import {disposeEarth, earthPlane} from './earth.ts';
+import {homeGlb} from './export-glb.ts';
 import {GABLE_WALLS} from './roof3d.ts';
 import {facesApart, hasFacadeWalls, OUTSIDE_FACES} from './wall-faces.ts';
 import {closed, cutWells, openedTo, prism, toShapes} from './plan-shapes.ts';
@@ -445,6 +446,10 @@ export interface SceneView {
    * filmed), drawn once and handed over at once: every wall and tall thing shown, as inside a room.
    */
   eyeShot(eye: EyeView): HTMLCanvasElement;
+  /** The home as shown now as a .glb file, a node for each floor by its name; `shownFloor`: the id of the one shown. */
+  exportHome(floorNames: ReadonlyMap<string, string>, shownFloor: string): Promise<ArrayBuffer>;
+  /** Whether the home's roof is built (setRoof): its shape is worked out aside. */
+  hasRoof(): boolean;
   /** The home from inside it, at eye level: coming down into a room and walking through the home (inside-view.ts). */
   inside: InsideControl;
   /** A point of the plan at height z on the page; null: behind the eye, or outside what the camera reaches. */
@@ -2186,6 +2191,7 @@ export function createView(host: HTMLElement, options: ViewOptions = {}): SceneV
   /** An item on a floor under the one shown, placed as the floor shown places its furniture (placeItem), never picked. */
   function placedBelow(item: Item3d): THREE.Object3D {
     const object = lowerModel(item);
+    object.userData.exportName = item.name || item.model;
     // a built-in run comes in plan coordinates
     if (!item.geo) {
       object.position.set(item.x, 0, -item.y);
@@ -6617,6 +6623,35 @@ export function createView(host: HTMLElement, options: ViewOptions = {}): SceneV
     undress();
     return renderer.domElement;
   }
+  // The home as it stands now, with every wall and thing at its full detail; the next frame puts the view's own back.
+  async function exportHome(
+    floorNames: ReadonlyMap<string, string>,
+    shownFloor: string,
+  ): Promise<ArrayBuffer> {
+    settleFades();
+    for (const side of [...sides, ...belowSides]) {
+      showForView(side.grp, true);
+      side.ghost.show(0);
+    }
+    for (const group of [furn.children, lowerModels])
+      for (const item of group) if (item.userData.shared) setDetail(item, Infinity);
+    for (const item of itemsNow) {
+      const object = objs.get(item.id);
+      if (object) object.userData.exportName = item.name || item.model;
+    }
+    const floors = [...wholeFloors].map(([id, {group}]) => ({
+      name: floorNames.get(id) ?? id,
+      objects: [group],
+    }));
+    const shown = {
+      name: floorNames.get(shownFloor) ?? 'Home',
+      objects: [...(model ? [model] : []), furn, fixtures],
+    };
+    const roof = {name: 'Roof', objects: homeRoof && outsideView ? [homeRoof] : []};
+    const file = homeGlb([shown, ...floors, roof]);
+    dirty = Math.max(dirty, 2);
+    return file;
+  }
   // The home from an eye inside it (EyeView), drawn once and handed over at once as snapshot is: every facade and tall thing
   // shown (the loop hides those that face its own camera), a perspective camera of the canvas's shape. The next frame puts
   // the view's own visibility back.
@@ -6855,6 +6890,8 @@ export function createView(host: HTMLElement, options: ViewOptions = {}): SceneV
     isItemClearAt,
     snapshot,
     eyeShot,
+    exportHome,
+    hasRoof: () => !!homeRoof,
     inside: inside as InsideControl,
   };
   // a change through the view — a frame; reading it is not one
@@ -6888,6 +6925,7 @@ export function createView(host: HTMLElement, options: ViewOptions = {}): SceneV
     'isItemClearAt',
     'snapshot',
     'eyeShot',
+    'hasRoof',
   ]);
   const calls = new CallWatch(() => sceneVersion);
   const methods: Record<string, unknown> = api;

@@ -1,4 +1,7 @@
 {
+ "1.6.0": [
+  "Salva come modello 3D…, nel menu del pulsante casa, salva tutta la casa in un file .glb per Blender e altri programmi 3D."
+ ],
  "1.5.2": [
   "Il cursore ora agisce solo sulle pareti dal tuo lato: diventano trasparenti girando la casa, quanto indica. Tutto a sinistra non cambia nessuna parete. Il tetto resta opaco."
  ],

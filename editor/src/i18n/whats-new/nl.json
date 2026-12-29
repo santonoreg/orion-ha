@@ -1,4 +1,7 @@
 {
+ "1.6.0": [
+  "Opslaan als 3D-model… in het menu achter de huisknop schrijft het hele huis als .glb-bestand voor Blender en andere 3D-programma’s."
+ ],
  "1.5.2": [
   "De schuif werkt nu alleen op de muren aan jouw kant: bij het draaien worden ze zo doorzichtig als de schuif aangeeft. Helemaal links verandert geen muur. Het dak blijft dicht."
  ],

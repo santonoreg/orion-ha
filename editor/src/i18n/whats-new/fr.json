@@ -1,4 +1,7 @@
 {
+ "1.6.0": [
+  "Enregistrer en modèle 3D…, dans le menu du bouton maison, écrit toute la maison dans un fichier .glb pour Blender et d’autres logiciels 3D."
+ ],
  "1.5.2": [
   "Le curseur n’agit plus que sur les murs de votre côté : ils deviennent transparents quand vous tournez la maison, autant qu’il l’indique. Tout à gauche, aucun mur ne change. Le toit reste opaque."
  ],

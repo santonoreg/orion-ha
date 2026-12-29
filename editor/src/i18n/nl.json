@@ -2968,5 +2968,8 @@
  "Show the floor in 3D": "Verdieping in 3D tonen",
  "Show the floor as a plan": "Verdieping als plattegrond tonen",
  "Facade color": "Gevelkleur",
- "Usual light finish": "Gewone lichte afwerking"
+ "Usual light finish": "Gewone lichte afwerking",
+ "Save as 3D model…": "Opslaan als 3D-model…",
+ "A .glb file for Blender and other 3D programs": "Een .glb-bestand voor Blender en andere 3D-programma’s",
+ "Could not save the 3D model.": "Het 3D-model kon niet worden opgeslagen."
 }

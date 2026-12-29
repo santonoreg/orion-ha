@@ -119,6 +119,9 @@
           <button data-a="new"><i data-ic="file"></i>New plan…</button>
           <button data-a="open"><i data-ic="upload"></i>Open from file…</button>
           <button data-a="download"><i data-ic="download"></i>Save to file</button>
+          <button data-a="model" title="A .glb file for Blender and other 3D programs">
+            <i data-ic="download"></i>Save as 3D model…
+          </button>
           <button data-a="versions"><i data-ic="history"></i>Version history</button>
           <button data-a="board" hidden><i data-ic="house"></i>Add to dashboard</button>
           <button data-a="prev" hidden><i data-ic="undo"></i>Restore previous plan</button>
@@ -154,9 +157,7 @@
         <button data-mode="sensors" title="Home Assistant sensor readings on walls">
           <i data-ic="thermo"></i>Sensors
         </button>
-        <button data-mode="outside" title="Environment">
-          <i data-ic="trees"></i>Environment
-        </button>
+        <button data-mode="outside" title="Environment"><i data-ic="trees"></i>Environment</button>
         <span class="sep"></span
         ><button id="look-btn" title="How your home will look on the Home Assistant dashboard">
           <i data-ic="eye"></i>Preview
@@ -385,7 +386,8 @@
         </p>
         <div class="choices hand glass">
           <span class="hand-ic"><i data-ic="pen" data-s="18"></i></span
-          ><span class="hand-text"><b>Draw it yourself</b><small>Free, no sign-in. Every wall is yours.</small></span
+          ><span class="hand-text"
+            ><b>Draw it yourself</b><small>Free, no sign-in. Every wall is yours.</small></span
           ><span class="hand-acts"
             ><button class="soft" data-a="upload"><i data-ic="image" data-s="15"></i>Over a plan photo</button
             ><button class="soft" data-a="scratch">

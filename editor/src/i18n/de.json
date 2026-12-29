@@ -2968,5 +2968,8 @@
  "Show the floor in 3D": "Etage in 3D zeigen",
  "Show the floor as a plan": "Etage als Grundriss zeigen",
  "Facade color": "Fassadenfarbe",
- "Usual light finish": "Übliche helle Ausführung"
+ "Usual light finish": "Übliche helle Ausführung",
+ "Save as 3D model…": "Als 3D-Modell speichern…",
+ "A .glb file for Blender and other 3D programs": "Eine .glb-Datei für Blender und andere 3D-Programme",
+ "Could not save the 3D model.": "Das 3D-Modell konnte nicht gespeichert werden."
 }

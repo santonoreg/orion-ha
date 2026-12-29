@@ -2968,5 +2968,8 @@
  "Show the floor in 3D": "Показать этаж в 3D",
  "Show the floor as a plan": "Показать этаж как план",
  "Facade color": "Цвет фасада",
- "Usual light finish": "Обычная светлая отделка"
+ "Usual light finish": "Обычная светлая отделка",
+ "Save as 3D model…": "Сохранить как 3D-модель…",
+ "A .glb file for Blender and other 3D programs": "Файл .glb для Blender и других 3D-программ",
+ "Could not save the 3D model.": "Не удалось сохранить 3D-модель."
 }

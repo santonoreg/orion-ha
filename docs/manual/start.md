@@ -168,6 +168,10 @@ All of these are in the menu behind the house button:
 - **New plan…** opens the start screen. Pick **Over a plan photo** or **From scratch** there.
 - **Open from file…** opens a plan file (`.json`). One that is not a plan gives **This isn't a plan file.**
 - **Save to file** downloads the plan as `plan.json`. The plan photo is not in it.
+- **Save as 3D model…** shows the whole home in **Preview** and downloads it as `home.glb`, for Blender and other 3D
+  programs: every floor in its place with its walls, furniture and lamps, and the roof. Sizes are in metres; each floor and
+  each thing has its name. The lamps' light, the plot and a sky island are not in it. It cannot be opened here again: keep
+  the plan with **Save to file**.
 - **Restore previous plan** swaps the plan open now with the one kept before.
 
 Starting a new home, opening an example or a gallery home, opening another plan's file or taking a home built with AI
@@ -180,7 +184,7 @@ previous plan is kept in Home Assistant, and the dashboard shows it while a new 
 
 |                      | In Home Assistant                                     | On twin.sync.md                                         |
 | -------------------- | ----------------------------------------------------- | ------------------------------------------------------- |
-| Who opens it         | administrators: Orion Home 3D in the sidebar              | anyone, with no account                                 |
+| Who opens it         | administrators: Orion Home 3D in the sidebar          | anyone, with no account                                 |
 | Home Assistant       | yours: its areas, floors, lights, sensors and devices | the demo data of an example                             |
 | The plan             | saved in Home Assistant                               | saved in this browser, and on your account if signed in |
 | Examples and gallery | open on twin.sync.md, in a new tab                    | in the editor                                           |

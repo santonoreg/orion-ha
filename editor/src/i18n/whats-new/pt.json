@@ -1,4 +1,7 @@
 {
+ "1.6.0": [
+  "Guardar como modelo 3D…, no menu do botão da casa, guarda a casa inteira num ficheiro .glb para o Blender e outros programas 3D."
+ ],
  "1.5.2": [
   "O cursor atua agora só nas paredes do seu lado: ficam transparentes ao rodar a casa, tanto quanto ele indica. Todo à esquerda, nenhuma muda. O telhado fica opaco."
  ],

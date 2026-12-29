@@ -135,6 +135,9 @@ const PUBLISHED_OPENED = 'orion-home-3d-editor:gallery-opened';
 const PUBLISHED_OPENED_MAX = 40;
 // How long a published home's plan is waited for.
 const PUBLISHED_PLAN_TIMEOUT_MS = 20000;
+/** The home's floors stand by then, the first time it is looked whether the roof does too (saveModel). */
+const HOME_BUILD_WAIT_MS = 1500;
+const LONGEST_ROOF_WAIT_MS = 15000;
 // a small outline of the rooms for an example's card (north up)
 function planThumb(plan: Pick<Plan, 'rooms'>): string {
   const P = plan.rooms.map(r => r.polygon);
@@ -2215,16 +2218,40 @@ export function createFlows(
   addEventListener('keydown', e => {
     if (e.key === 'Escape') closeMenus();
   });
+  const saveFile = (name: string, content: Blob): void => {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(content);
+    a.download = name;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  };
+  // The home as Preview shows it whole, for Blender (core/export-glb.ts): every floor in its place under the roof.
+  const saveModel = async (): Promise<void> => {
+    if (!ed.plan.rooms.length && !hasStoreys(ed.plan)) return;
+    hideStart();
+    ed.setLook(true);
+    ed.setWholeLayout?.('stacked');
+    ed.setWholeHome?.(true);
+    if (ed.plan.roof) ed.setOutsideLook?.(true);
+    // the floors are built on the next frames, the roof's shape aside, in a worker
+    const latest = performance.now() + LONGEST_ROOF_WAIT_MS;
+    do await new Promise(done => setTimeout(done, HOME_BUILD_WAIT_MS));
+    while (ed.plan.roof && !ed.view.hasRoof() && performance.now() < latest);
+    try {
+      const names = new Map(storeysOf(ed.plan).map(floor => [floor.id, floor.name]));
+      const file = await ed.view.exportHome(names, shownStorey(ed.plan).id);
+      saveFile('home.glb', new Blob([file], {type: 'model/gltf-binary'}));
+    } catch (error) {
+      console.error(error);
+      ed.banner(t('Could not save the 3D model.'), [[t('Got it'), () => ed.banner()]], null, {look: true});
+    }
+  };
   const act: Record<string, () => void> = {
     new: () => f.showStart({canContinue: true}),
     keys: () => ed.showKeys(),
-    download: () => {
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(new Blob([JSON.stringify(ed.plan, null, 1)], {type: 'application/json'}));
-      a.download = 'plan.json';
-      a.click();
-      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-    },
+    download: () =>
+      saveFile('plan.json', new Blob([JSON.stringify(ed.plan, null, 1)], {type: 'application/json'})),
+    model: () => void saveModel(),
     open: () => $('file-json').click(),
     wizard: () => {
       hideStart();
