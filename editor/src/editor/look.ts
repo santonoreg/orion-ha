@@ -426,7 +426,7 @@ const OWN = `:host{position:absolute;inset:0;z-index:5;display:block;pointer-eve
 .layout-tab svg{width:17px;height:17px}.layout-tab:hover{color:var(--ink)}
 .layout-tab.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.25)}
 .layout-tab:focus-visible{outline:2px solid var(--accent,#7c5cd6);outline-offset:1px}
-.floor-tab{all:unset;flex:1 0 auto;text-align:center;padding:6px 9px;border-radius:8px;font-size:13px;font-weight:500;color:var(--muted);cursor:pointer;white-space:nowrap;transition:background .15s,color .15s}
+.floor-tab{all:unset;position:relative;flex:1 0 auto;text-align:center;padding:6px 9px;border-radius:8px;font-size:13px;font-weight:500;color:var(--muted);cursor:pointer;white-space:nowrap;transition:background .15s,color .15s}
 .floor-tab:hover{color:var(--ink)}.floor-tab.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.25);cursor:default}
 .floor-tab:focus-visible{outline:2px solid var(--accent,#7c5cd6);outline-offset:1px}
 .layout-open{width:30px;height:30px;margin:-4px 0;display:grid;place-items:center;flex-shrink:0;border-radius:9px;background:transparent;color:var(--muted);transition:background .15s,color .15s}

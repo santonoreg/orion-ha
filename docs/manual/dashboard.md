@@ -159,7 +159,7 @@ sky island has no plan view.
 **The bar at the bottom of the 3D.** On a card at least 600 px high and wider than it is high, the view's buttons, the floors and the
 rooms are in one bar along the bottom of the 3D. In a home of several floors the bar has two levels: the view's buttons, the
 floors and the slider above, and under them the rooms of the floor you picked. With **All**, or the floors side by side, every
-room of the home is there, on a second line where one does not hold them. In a home of one floor everything is on one level; it
+room of the home is there, on more lines where one does not hold them. In a home of one floor everything is on one level; it
 has the rooms from 1000 px wide, and those that do not fit scroll sideways.
 On a phone or a lower card, the view's buttons are at the bottom left of the 3D, and the floors and rooms in the panel.
 

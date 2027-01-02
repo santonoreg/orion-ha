@@ -7246,7 +7246,6 @@ button.mini-tile:hover:not(:disabled) {
     white-space: nowrap;
   }
   .view-bar .floor-tab {
-    position: relative; /* its dot for a light on stands in its corner */
     display: flex;
     align-items: center;
     height: 38px;
@@ -7333,7 +7332,7 @@ button.mini-tile:hover:not(:disabled) {
   }
 }
 /* Several floors: two levels. The view's buttons, the floors and the slider above; under them the rooms of the floor picked,
-   or with the whole home every room. The rooms have the bar's whole width, and a second line where one does not hold them. */
+   or with the whole home every room. The rooms have the bar's whole width, and up to three lines where one does not hold them. */
 @container twin (aspect-ratio>1/1) and (width>=540px) and (height>=600px) {
   :host(:not(.compact)) .view-bar.levels {
     flex-wrap: wrap;
@@ -7349,7 +7348,7 @@ button.mini-tile:hover:not(:disabled) {
     flex: 1 0 100%;
     flex-wrap: wrap;
     box-sizing: border-box;
-    max-height: 77px;
+    max-height: 113px;
     margin: 4px 0 0;
     padding: 4px 0 0;
     border-top: 1px solid var(--line);
@@ -7404,6 +7403,13 @@ button.mini-tile:hover:not(:disabled) {
   }
   :host(:not(.compact)) .view-bar :is(.icon-btn, .layout-tab) {
     width: 34px;
+  }
+  /* the names alone: every room of the home within the three lines */
+  .view-bar.levels .room-chip > svg {
+    display: none;
+  }
+  :host(:not(.compact)) .view-bar.levels .room-chip {
+    padding: 0 9px;
   }
 }
 
