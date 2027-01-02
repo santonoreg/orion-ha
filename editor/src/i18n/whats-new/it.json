@@ -1,4 +1,8 @@
 {
+ "1.8.0": [
+  "La barra sotto la casa ha due livelli: sopra i piani e sotto le stanze del piano scelto. Con tutta la casa ci sono tutte le stanze.",
+  "La barra mostra le stanze anche su un tablet accanto alla barra laterale di Home Assistant."
+ ],
  "1.7.0": [
   "Ogni videocamera ha la propria immagine in Sicurezza, una sola volta; Videocamere accanto al titolo le mostra tutte più grandi.",
   "Novità nella panoramica: Prese smart, le prese di ogni stanza, da accendere e spegnere con un tocco."

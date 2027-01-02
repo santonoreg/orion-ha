@@ -7246,6 +7246,7 @@ button.mini-tile:hover:not(:disabled) {
     white-space: nowrap;
   }
   .view-bar .floor-tab {
+    position: relative; /* its dot for a light on stands in its corner */
     display: flex;
     align-items: center;
     height: 38px;
@@ -7323,12 +7324,55 @@ button.mini-tile:hover:not(:disabled) {
   }
 }
 @container twin (aspect-ratio>1/1) and (540px<=width<1000px) and (height>=600px) {
-  :host(:not(.compact)) .view-bar .room-strip {
+  :host(:not(.compact)) .view-bar:not(.levels) .room-strip {
     display: none;
   }
-  :host(:not(.compact)) .view-bar {
+  :host(:not(.compact)) .view-bar:not(.levels) {
     right: auto;
     max-width: calc(100% - var(--panel-w) - 28px);
+  }
+}
+/* Several floors: two levels. The view's buttons, the floors and the slider above; under them the rooms of the floor picked,
+   or with the whole home every room. The rooms have the bar's whole width, and a second line where one does not hold them. */
+@container twin (aspect-ratio>1/1) and (width>=540px) and (height>=600px) {
+  :host(:not(.compact)) .view-bar.levels {
+    flex-wrap: wrap;
+    align-content: flex-start;
+    height: auto;
+    min-height: var(--bar-h);
+    padding: 4px 5px;
+  }
+  .view-bar.levels .floor-row:not([hidden]) {
+    flex: 1 1 0;
+  }
+  :host(:not(.compact)) .view-bar.levels .room-strip:not(:empty) {
+    flex: 1 0 100%;
+    flex-wrap: wrap;
+    box-sizing: border-box;
+    max-height: 77px;
+    margin: 4px 0 0;
+    padding: 4px 0 0;
+    border-top: 1px solid var(--line);
+    border-left: 0;
+    overflow: hidden auto;
+    scrollbar-width: none;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  :host(:not(.compact)) .view-bar.levels .room-chip {
+    gap: 6px;
+    height: 34px;
+    padding: 0 10px 0 8px;
+  }
+  :host(:not(.compact)) .bar-levels .sidebar > .rooms-overview {
+    display: none !important;
+  }
+  .bar-levels :is(.home-map, .round-bar, .inside-bar) {
+    bottom: calc(var(--bar-top, 92px) + 14px);
+  }
+  .bar-levels .pic-settings {
+    bottom: calc(var(--bar-top, 92px) + 8px);
+    max-height: calc(100% - var(--bar-top, 92px) - 22px);
   }
 }
 

@@ -1,8 +1,17 @@
 // The rooms' drag (room-reorder.ts): where a room lands, how the others make way, where it settles, and the order it leaves.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {clampOffset, dropIndex, makeWay, moved, settleOffset} from './room-reorder.ts';
-import type {Extent} from './room-reorder.ts';
+import {
+  clampOffset,
+  dropIndex,
+  makeWay,
+  makeWayOnLines,
+  moved,
+  nearestPlace,
+  onSeveralLines,
+  settleOffset,
+} from './room-reorder.ts';
+import type {Extent, Place} from './room-reorder.ts';
 
 // five chips of the strip, 94 px wide with 6 px between them
 const CHIPS: Extent[] = [0, 100, 200, 300, 400].map(start => ({start, end: start + 94}));
@@ -56,4 +65,31 @@ test('the new order takes the room out and puts it back at its new place', () =>
   assert.deepEqual(moved(['a', 'b', 'c', 'd'], 0, 2), ['b', 'c', 'a', 'd']);
   assert.deepEqual(moved(['a', 'b', 'c', 'd'], 3, 0), ['d', 'a', 'b', 'c']);
   assert.deepEqual(moved(['a', 'b'], 1, 1), ['a', 'b']);
+});
+
+// the bar of a home of several floors: three rooms on its first line, two on the second
+const LINES: Place[] = [
+  {x: 0, y: 0, w: 94, h: 34},
+  {x: 96, y: 0, w: 94, h: 34},
+  {x: 192, y: 0, w: 94, h: 34},
+  {x: 0, y: 36, w: 120, h: 34},
+  {x: 122, y: 36, w: 94, h: 34},
+];
+
+test('rooms on two lines are told from rooms on one', () => {
+  assert.equal(onSeveralLines(LINES), true);
+  assert.equal(onSeveralLines(LINES.slice(0, 3)), false);
+});
+
+test('on two lines a room lands at the place it is dragged over, on its own line or the other', () => {
+  assert.equal(nearestPlace(LINES, 0, 0, 0), 0);
+  assert.equal(nearestPlace(LINES, 0, 100, 0), 1);
+  assert.equal(nearestPlace(LINES, 0, 100, 36), 4);
+  assert.equal(nearestPlace(LINES, 4, 40, -36), 2);
+});
+
+test('on two lines the rooms between move into the place next to theirs, over the end of a line too', () => {
+  assert.deepEqual(makeWayOnLines(LINES, 3, 1, 4), [192, -36]);
+  assert.deepEqual(makeWayOnLines(LINES, 2, 4, 2), [-192, 36]);
+  assert.deepEqual(makeWayOnLines(LINES, 0, 1, 4), [0, 0]);
 });

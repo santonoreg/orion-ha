@@ -3410,10 +3410,15 @@ export function createLook(ed: LookEditor, host0: HTMLElement): LookPanel {
       row.classList.toggle('whole-on', whole);
       row.innerHTML = switchShown ? floorRow() : '';
     }
+    // a home of several floors: the bar has two levels, the floors above and under them the rooms of the one picked
+    $('.view-bar').classList.toggle('levels', several && !!ed.setWholeHome);
+    $('.shell').classList.toggle('bar-levels', several && !!ed.setWholeHome);
     showSeeThrough();
     const height = barHeight();
     if (height !== lastBarHeight) {
       lastBarHeight = height;
+      // what stands over the bar keeps clear of it, as high as its rooms make it (card.css)
+      $('.shell').style.setProperty('--bar-top', `${Math.round(height)}px`);
       ed.insets3d?.();
     }
     $('.panel-path').textContent = lay

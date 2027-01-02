@@ -1,4 +1,8 @@
 {
+ "1.8.0": [
+  "The bar under the home has two levels: the floors above, and under them the rooms of the floor you pick. With All, every room of the home is there.",
+  "The bar also lists the rooms on a tablet beside Home Assistant's sidebar."
+ ],
  "1.7.0": [
   "Every camera has its own picture in Security, each camera once; Cameras beside the heading shows them all larger.",
   "New on the overview: Smart plugs, the plugs of every room with a tap to switch them."

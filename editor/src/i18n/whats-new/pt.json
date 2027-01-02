@@ -1,4 +1,8 @@
 {
+ "1.8.0": [
+  "A barra sob a casa tem dois níveis: em cima os pisos e por baixo as divisões do piso escolhido. Com a casa toda, estão lá todas as divisões.",
+  "A barra também mostra as divisões num tablet ao lado da barra lateral do Home Assistant."
+ ],
  "1.7.0": [
   "Cada câmera tem a sua própria imagem em Segurança, uma só vez; Câmeras, junto ao título, mostra todas maiores.",
   "Novo na vista geral: Tomadas inteligentes, as de todas as divisões, que se ligam e desligam com um toque."

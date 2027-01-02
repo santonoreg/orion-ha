@@ -1,4 +1,8 @@
 {
+ "1.8.0": [
+  "Die Leiste unter dem Zuhause hat zwei Ebenen: oben die Etagen, darunter die Räume der gewählten Etage. Bei „Alle“ steht dort jeder Raum des Zuhauses.",
+  "Die Leiste zeigt die Räume auch auf einem Tablet neben der Seitenleiste von Home Assistant."
+ ],
  "1.7.0": [
   "Jede Kamera hat unter Sicherheit ihr eigenes Bild, jede nur einmal; Kameras neben der Überschrift zeigt alle größer.",
   "Neu in der Übersicht: Smarte Steckdosen, die Steckdosen aller Räume, per Tipp geschaltet."

@@ -95,6 +95,44 @@ function hostOf(element: Element): Element | null {
 }
 
 /** A list of rooms that can be reordered: the strip, or the “Rooms” card. */
+/** Where an item lies in a strip of several lines: its top left corner and its size. */
+export interface Place {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+}
+
+/** Whether the strip's items stand on more lines than one (the bar of a home of several floors wraps them). */
+export function onSeveralLines(places: Place[]): boolean {
+  return places.some(place => Math.abs(place.y - places[0].y) > place.h / 2);
+}
+
+/** On several lines: the place the dragged item's centre is nearest to. */
+export function nearestPlace(places: Place[], from: number, dx: number, dy: number): number {
+  const held = places[from];
+  const x = held.x + held.w / 2 + dx;
+  const y = held.y + held.h / 2 + dy;
+  const away = (place: Place): number => {
+    // along its line an item is as near as its edge; across, another line is another place
+    const along = Math.max(place.x - x, x - place.x - place.w, 0);
+    return Math.hypot(along, place.y + place.h / 2 - y);
+  };
+  let nearest = from;
+  places.forEach((place, index) => {
+    if (away(place) < away(places[nearest])) nearest = index;
+  });
+  return nearest;
+}
+
+/** On several lines: how far an item moves aside while item `from` is held over place `to`, into the place next to it. */
+export function makeWayOnLines(places: Place[], index: number, from: number, to: number): [number, number] {
+  let next = index;
+  if (from < to && index > from && index <= to) next = index - 1;
+  if (to < from && index >= to && index < from) next = index + 1;
+  return [places[next].x - places[index].x, places[next].y - places[index].y];
+}
+
 export interface RoomLane {
   /** The list, when it is shown. */
   list(): HTMLElement | null;
@@ -133,6 +171,8 @@ interface RoomDrag {
   items: HTMLElement[];
   ids: string[];
   extents: Extent[];
+  /** On a strip of several lines: where each item stands. */
+  places: Place[] | null;
   from: number;
   to: number;
   pointerId: number;
@@ -200,6 +240,19 @@ export function roomReorder(root: ShadowRoot | HTMLElement, host: RoomReorderHos
   function follow(): void {
     // it runs only while a room is dragged
     const held = drag!;
+    if (held.places) {
+      const dx = held.x - held.startX;
+      const dy = held.y - held.startY;
+      const places = held.places;
+      held.to = nearestPlace(places, held.from, dx, dy);
+      held.item.style.translate = `${dx}px ${dy}px`;
+      held.items.forEach((item, index) => {
+        if (index === held.from) return;
+        const [x, y] = makeWayOnLines(places, index, held.from, held.to);
+        item.style.translate = x || y ? `${x}px ${y}px` : '';
+      });
+      return;
+    }
     const travelled = along(held.lane, held.list, held.x, held.y) - held.startAlong;
     const offset = clampOffset(held.extents, held.from, travelled);
     held.to = dropIndex(held.extents, held.from, offset);
@@ -215,7 +268,7 @@ export function roomReorder(root: ShadowRoot | HTMLElement, host: RoomReorderHos
     const held = drag;
     if (!held?.started || held.settling) return;
     const scroller = held.scroller;
-    if (scroller) {
+    if (scroller && !held.places) {
       // the page's own scrolling element is as tall as the page: its edges are the window's
       const page = scroller === document.scrollingElement;
       const box = page ? new DOMRect(0, 0, innerWidth, innerHeight) : scroller.getBoundingClientRect();
@@ -262,7 +315,12 @@ export function roomReorder(root: ShadowRoot | HTMLElement, host: RoomReorderHos
     }
     // the room glides into its place; then the lists are drawn anew in the new order
     held.list.classList.add('settling');
-    held.item.style.translate = shift(held.lane, settleOffset(held.extents, held.from, held.to));
+    const at = held.places?.[held.from];
+    const goal = held.places?.[held.to];
+    held.item.style.translate =
+      at && goal
+        ? `${goal.x - at.x}px ${goal.y - at.y}px`
+        : shift(held.lane, settleOffset(held.extents, held.from, held.to));
     window.setTimeout(() => {
       if (drag !== held) return;
       const ids = moved(held.ids, held.from, held.to);
@@ -287,6 +345,10 @@ export function roomReorder(root: ShadowRoot | HTMLElement, host: RoomReorderHos
     const items = itemsOf(lane, list);
     if (items.length < 2) return;
     const touch = e.pointerType !== 'mouse';
+    const places = items.map((each): Place => {
+      const box = each.getBoundingClientRect();
+      return {x: box.left, y: box.top, w: box.width, h: box.height};
+    });
     drag = {
       lane,
       list,
@@ -295,6 +357,7 @@ export function roomReorder(root: ShadowRoot | HTMLElement, host: RoomReorderHos
       items,
       ids: items.map(idOf),
       extents: items.map(each => extentOf(lane, list, each)),
+      places: horizontal(lane) && onSeveralLines(places) ? places : null,
       from: items.indexOf(item),
       to: items.indexOf(item),
       pointerId: e.pointerId,

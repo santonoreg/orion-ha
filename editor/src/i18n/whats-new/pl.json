@@ -1,4 +1,8 @@
 {
+ "1.8.0": [
+  "Pasek pod domem ma dwa poziomy: u góry piętra, a pod nimi pokoje wybranego piętra. Przy całym domu są tam wszystkie pokoje.",
+  "Pasek pokazuje pokoje także na tablecie obok paska bocznego Home Assistant."
+ ],
  "1.7.0": [
   "Każda kamera ma własny obraz w sekcji Bezpieczeństwo, każda raz; Kamery obok nagłówka pokazują wszystkie większe.",
   "Nowość w przeglądzie: Inteligentne gniazdka ze wszystkich pokoi, przełączane dotknięciem."

@@ -1,4 +1,8 @@
 {
+ "1.8.0": [
+  "Bjælken under hjemmet har to niveauer: etagerne øverst og under dem rummene på den valgte etage. Med hele hjemmet er alle rum der.",
+  "Bjælken viser også rummene på en tablet ved siden af Home Assistants sidepanel."
+ ],
  "1.7.0": [
   "Hvert kamera har sit eget billede i Sikkerhed, hvert kamera én gang; Kameraer ved overskriften viser dem alle større.",
   "Nyt i oversigten: Smarte stik, alle rums stik, der tændes og slukkes med et tryk."

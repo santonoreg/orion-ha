@@ -1,4 +1,8 @@
 {
+ "1.8.0": [
+  "La barra bajo la casa tiene dos niveles: arriba las plantas y debajo las habitaciones de la planta elegida. Con la casa completa, están todas las habitaciones.",
+  "La barra también muestra las habitaciones en una tableta junto a la barra lateral de Home Assistant."
+ ],
  "1.7.0": [
   "Cada cámara tiene su propia imagen en Seguridad, una sola vez; Cámaras, junto al título, las muestra todas más grandes.",
   "Nuevo en el resumen: Enchufes inteligentes, los de todas las habitaciones, que se encienden y apagan con un toque."

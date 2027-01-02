@@ -131,8 +131,8 @@ something:
   **Turn lights off** turns off every light that is on, and **Walk round**
   [leads you to them](#walk-round-the-home-before-the-night). Nothing on: **Everything is off**.
 - **Scenes**: **Home**, **Away** and **Night** (see below).
-- **Rooms** (on a phone and on a card under 1000 px wide or 600 px high; on a wider one the rooms are in the bar under
-  the home): a row per room with its temperature and a small line of its last hours, humidity and CO₂ (or **Lights on**
+- **Rooms** (on a phone and on a card under 600 px high, and for a home of one floor on a card under 1000 px wide;
+  elsewhere the rooms are in the bar under the home): a row per room with its temperature and a small line of its last hours, humidity and CO₂ (or **Lights on**
   / **Lights off**), and badges for someone in the room, lights on and running climate. A tap opens the room. A room is
   listed when it is linked to a Home Assistant area or has a light, a reading or a device.
 - **Lights & climate**: a tile per room with a round button for each light, curtain and air conditioner. When they do
@@ -157,7 +157,10 @@ open the room. Drag to move the plan, pinch or use the wheel to zoom. **3D** bri
 sky island has no plan view.
 
 **The bar at the bottom of the 3D.** On a card at least 600 px high and wider than it is high, the view's buttons, the floors and the
-rooms are in one bar along the bottom of the 3D. From 1000 px wide it has the rooms; those that do not fit scroll sideways.
+rooms are in one bar along the bottom of the 3D. In a home of several floors the bar has two levels: the view's buttons, the
+floors and the slider above, and under them the rooms of the floor you picked. With **All**, or the floors side by side, every
+room of the home is there, on a second line where one does not hold them. In a home of one floor everything is on one level; it
+has the rooms from 1000 px wide, and those that do not fit scroll sideways.
 On a phone or a lower card, the view's buttons are at the bottom left of the 3D, and the floors and rooms in the panel.
 
 **Notifications.** When the dashboard is at least 600 px wide and 500 px high, the home's events stack at the top right

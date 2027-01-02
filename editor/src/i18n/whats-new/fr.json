@@ -1,4 +1,8 @@
 {
+ "1.8.0": [
+  "La barre sous la maison a deux niveaux : les étages en haut et, dessous, les pièces de l’étage choisi. Avec « Tout », toutes les pièces de la maison y sont.",
+  "La barre montre aussi les pièces sur une tablette, à côté de la barre latérale de Home Assistant."
+ ],
  "1.7.0": [
   "Chaque caméra a sa propre image dans Sécurité, une seule fois ; Caméras, près du titre, les montre toutes en plus grand.",
   "Nouveau dans la vue d’ensemble : Prises connectées, celles de toutes les pièces, commandées d’un toucher."
