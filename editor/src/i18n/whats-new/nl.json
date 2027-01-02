@@ -1,4 +1,8 @@
 {
+ "1.7.0": [
+  "Elke camera heeft een eigen beeld in Beveiliging, elk één keer; Camera’s naast de kop toont ze allemaal groter.",
+  "Nieuw in het overzicht: Slimme stekkers, de stekkers van elke kamer, met een tik te schakelen."
+ ],
  "1.6.0": [
   "Opslaan als 3D-model… in het menu achter de huisknop schrijft het hele huis als .glb-bestand voor Blender en andere 3D-programma’s.",
   "Het perceel heeft hoogtes: een stuk grond of een tuinobject kan boven of onder het maaiveld rond het huis liggen, voor een terras, buitentreden, de straat ervoor of een afdaling naar de kelder.",

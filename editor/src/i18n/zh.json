@@ -2971,5 +2971,7 @@
  "Usual light finish": "默认浅色饰面",
  "Save as 3D model…": "另存为 3D 模型…",
  "A .glb file for Blender and other 3D programs": "用于 Blender 等 3D 软件的 .glb 文件",
- "Could not save the 3D model.": "无法保存 3D 模型。"
+ "Could not save the 3D model.": "无法保存 3D 模型。",
+ "Smart plugs": "智能插座",
+ "Plugs and sockets of every room": "所有房间的插座"
 }

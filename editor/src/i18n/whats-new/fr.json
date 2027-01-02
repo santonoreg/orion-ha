@@ -1,4 +1,8 @@
 {
+ "1.7.0": [
+  "Chaque caméra a sa propre image dans Sécurité, une seule fois ; Caméras, près du titre, les montre toutes en plus grand.",
+  "Nouveau dans la vue d’ensemble : Prises connectées, celles de toutes les pièces, commandées d’un toucher."
+ ],
  "1.6.0": [
   "Enregistrer en modèle 3D…, dans le menu du bouton maison, écrit toute la maison dans un fichier .glb pour Blender et d’autres logiciels 3D.",
   "Le terrain a des hauteurs : une zone de sol ou un objet du jardin peut être au-dessus ou au-dessous du sol autour de la maison, pour une terrasse, des marches extérieures, la rue devant ou un accès au sous-sol.",

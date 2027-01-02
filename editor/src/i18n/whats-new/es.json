@@ -1,4 +1,8 @@
 {
+ "1.7.0": [
+  "Cada cámara tiene su propia imagen en Seguridad, una sola vez; Cámaras, junto al título, las muestra todas más grandes.",
+  "Nuevo en el resumen: Enchufes inteligentes, los de todas las habitaciones, que se encienden y apagan con un toque."
+ ],
  "1.6.0": [
   "Guardar como modelo 3D…, en el menú del botón de la casa, guarda toda la casa en un archivo .glb para Blender y otros programas 3D.",
   "La parcela tiene alturas: una zona del suelo o un objeto del jardín puede estar por encima o por debajo del terreno de la casa, para una terraza, escalones exteriores, la calle de delante o una bajada al sótano.",

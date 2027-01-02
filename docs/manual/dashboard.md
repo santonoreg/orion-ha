@@ -138,7 +138,9 @@ something:
 - **Lights & climate**: a tile per room with a round button for each light, curtain and air conditioner. When they do
   not fit, the lights become one button (off turns off what is on, on turns on the main lights), then the curtains one,
   and **+N** opens the room. A running air conditioner adds its target temperature, with − and +.
-- **Security**: a camera's picture (renewed every 10 seconds), the water valve and **Leaks**. The valve asks first:
+- **Smart plugs**: every plug and socket with a room of its own in Home Assistant, and every switch put on the plan: on
+  or off, and the watts it draws when it measures them. A tap switches it; one that asks first turns off on a second tap.
+- **Security**: a picture of every camera (renewed every 10 seconds), the water valve and **Leaks**. The valve asks first:
   **Tap again to shut off** or **Tap again to open**; a second tap within 4 seconds sends it.
 - **Cleaning**: robot vacuums, with a start button and **Return to dock** (see [Devices](devices.md)).
 - **Statistics**: what Home Assistant records, by **Climate**, **Energy** and **Connectivity**, over a **Week**,
@@ -358,8 +360,8 @@ floor, whichever one the panel shows.
 7. Tap **Done**, or **Cancel**. **Restore default** puts back the usual cards in their usual order, and the usual look of
    the climate devices.
 
-The overview's cards are **Now**, **Scenes**, **Rooms**, **Lights & climate**, **Security**, **Cleaning** and
-**Statistics**; a room's are **Lighting**, **Climate**, **Heating & air**, **Curtains**, **Devices** and **More in
+The overview's cards are **Now**, **Scenes**, **Rooms**, **Lights & climate**, **Smart plugs**, **Security**,
+**Cleaning** and **Statistics**; a room's are **Lighting**, **Climate**, **Heating & air**, **Curtains**, **Devices** and **More in
 the room**. A custom card's tile switches a light, switch, siren or toggle helper, runs a scene or script,
 presses a button, and opens or closes a cover. An air conditioner, thermostat, fan or humidity control takes the card's
 whole width there, with the same line as in **Heating & air**; a device on a room's custom card leaves the room's
@@ -385,10 +387,11 @@ there only while the rooms have an order of their own.
 
 ## Cameras and the doorbell
 
-**All cameras.** The camera in **Security** is the one at the entrance (in a hallway, or named for a door, an entrance
-or a porch), else the first. With more than one, its tile says how many, and a tap opens **Cameras**: every camera of
-Home Assistant on one screen, each a still picture renewed every 2 seconds. Tap a camera to open Home Assistant's window
-for it, with its live stream; × or a tap outside closes the screen. With one camera, a tap opens its window at once.
+**All cameras.** **Security** has a tile for every camera of Home Assistant: first the one at the entrance (in a hallway,
+or named for a door, an entrance or a porch), and last, as one line, a camera that does not answer. A camera offered as
+several pictures (Clear, Balanced, Fluent…) is shown once. Tap a tile to open Home Assistant's window for it, with its
+live stream. With more than one, **Cameras** beside the heading opens them all on one screen, each a still picture renewed
+every 2 seconds; × or a tap outside closes it.
 
 **The doorbell.** When a doorbell rings while the dashboard is open, a window **Someone is at the door** opens over it
 with the doorbell's name, the time and a camera's picture renewed every second: the doorbell's own camera (of the same

@@ -4885,15 +4885,29 @@ button.ctile-head:hover strong {
   color: #ffffffd9;
   font-variant-numeric: tabular-nums;
 }
-/* the home's cameras, when it has several: a tap on the tile shows them all (look/cameras.ts) */
-.cam-count {
-  position: absolute;
-  left: 9px;
-  bottom: 7px;
-  z-index: 1;
-  font-size: 10px;
-  font-weight: 600;
-  color: #ffffffd9;
+/* the home's cameras, when it has several: one under the other, each the panel's width; one with no picture now is a line */
+.watch-grid.cameras .cam-tile {
+  grid-column: 1 / -1;
+  grid-row: auto;
+  aspect-ratio: 16 / 9;
+}
+.watch-grid.cameras .cam-tile.off {
+  aspect-ratio: auto;
+  min-height: 38px;
+}
+.cam-tile.off .cam-badge {
+  max-width: calc(100% - 96px);
+}
+.cam-tile.off .cam-empty {
+  place-items: center end;
+  padding-right: 12px;
+}
+.plugs-panel .plug-tiles {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+}
+.plug-tiles .tile {
+  padding-block: 9px;
 }
 .cam-empty {
   position: absolute;

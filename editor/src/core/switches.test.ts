@@ -368,3 +368,27 @@ test('the plan file: switches are an optional list; a broken entry is mended awa
   } as never);
   assert.deepEqual(mended.switches, [{entity: 'switch.a'}]);
 });
+
+test('a plug, a measuring switch and a switch on the plan are listed for the whole home; any other is not', () => {
+  const sw = (entity: string, more: Partial<HaSwitch> = {}): HaSwitch => ({
+    entity,
+    name: entity,
+    area: 'hall',
+    ...more,
+  });
+  const tiles = roomSwitches(
+    {lights: [], switches: [{entity: 'switch.c', kind: 'media', at: [1, 1]}]},
+    ['hall'],
+    [
+      sw('switch.a', {outlet: true}),
+      sw('switch.b', {power: 'sensor.b_power'}),
+      sw('switch.c'),
+      sw('switch.d'),
+    ],
+    () => null,
+  );
+  assert.deepEqual(
+    tiles.filter(tile => tile.plug).map(tile => tile.entity),
+    ['switch.a', 'switch.b', 'switch.c'],
+  );
+});

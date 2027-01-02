@@ -1471,6 +1471,8 @@ export interface RoomSwitch {
   /** What its device draws now, W; null: no power sensor, or no reading. */
   watts: number | null;
   ask: boolean;
+  /** A thing of its own to list for the whole home: a plug, or a switch put on the plan; not any other switch. */
+  plug?: boolean;
 }
 
 /** A lamp of a room in the overview. */

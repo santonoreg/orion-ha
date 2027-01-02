@@ -738,6 +738,7 @@ export function roomSwitches(
       icon: kindInfo(kind)?.tile ?? fallbackIcon,
       ...state,
       ask: asksFirst(sw, note),
+      ...(sw.outlet || sw.power || note?.furn || note?.at ? {plug: true} : {}),
     };
   });
   return tiles.sort((a, b) => a.name.localeCompare(b.name, undefined, {numeric: true}));

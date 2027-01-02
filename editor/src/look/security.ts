@@ -100,9 +100,35 @@ const lost = (x: HassEntityState | null): boolean => !x || ['unavailable', 'unkn
 const ENTRY =
   /вход|прихож|коридор|двер|front|door|entr|porch|hall|eingang|flur|haustür|entrée|porte|entrada|puerta|ingresso|porta|voordeur|hal\b|wejści|drzwi|dør|indgang|门/i;
 
+// The pictures one camera is offered in, as integrations name their entities: “Yard Clear”, “Yard Fluent”, “Door Substream”.
+const PICTURE_WORD =
+  /^(clear|balanced|fluent|main|sub|ext|mainstream|substream|stream|profile|snapshots?|resolution|high|medium|low|standard|hd|sd|uhd|[24]k|\d+)$/i;
+/** A camera's name without the words for which of its pictures it is; a name of such words alone stays. */
+export function cameraName(name: string): string {
+  const words = name.trim().split(/\s+/);
+  while (words.length > 1 && PICTURE_WORD.test(words[words.length - 1])) words.pop();
+  return words.join(' ');
+}
+/**
+ * One of each camera: several pictures of one camera (its device's entities with one name but for the picture's word) are
+ * that camera once, by the first that answers. A recorder's cameras, one device with names of their own, stay apart.
+ */
+function oneOfEach(cameras: SecurityCamera[]): SecurityCamera[] {
+  const groups = new Map<string, SecurityCamera[]>();
+  for (const camera of cameras) {
+    const key = camera.device ? JSON.stringify([camera.device, cameraName(camera.name)]) : camera.entity;
+    groups.set(key, [...(groups.get(key) ?? []), camera]);
+  }
+  return [...groups.values()].map(same =>
+    same.length === 1
+      ? same[0]
+      : {...(same.find(camera => camera.ok) ?? same[0]), name: cameraName(same[0].name)},
+  );
+}
+
 /**
  * Every camera of Home Assistant, the one at the entrance first (a hallway's, or one named so), the others in Home
- * Assistant's order: the overview's tile shows the first, "Cameras" all of them (look/cameras.ts).
+ * Assistant's order: the overview has a tile for each, "Cameras" all of them larger (look/cameras.ts).
  */
 export function allCameras(
   ha: SecurityHa | null | undefined,
@@ -127,13 +153,16 @@ export function allCameras(
     });
   const entrance = cameras.find(found => found.atEntrance) ?? cameras[0];
   if (!entrance) return [];
-  return [entrance.camera, ...cameras.filter(found => found !== entrance).map(found => found.camera)];
+  return oneOfEach([
+    entrance.camera,
+    ...cameras.filter(found => found !== entrance).map(found => found.camera),
+  ]);
 }
 
 // “Security” devices from the HA layer: devices() → [{entity, name, area, domain, cls, battery?, low?}] (battery — charge
 // percentage, low — the “battery low” flag of the same device), entity(e) → {state, attributes, last_changed}.
 // room(area) → {id, short, kind} — the plan room with that area, or null.
-// Several cameras — the overview shows one: at the entrance (a hallway, or “entrance”, “door” in the name), otherwise the first.
+// Several cameras — the first is the one at the entrance (a hallway, or “entrance”, “door” in the name).
 // A leak sensor's caption is its room; two sensors in one room or no room — the sensor name.
 // Valve — {domain: valve | cover, …}: their commands differ (valveCommand), the states are the same — open, closed, opening, closing.
 // → {camera: {entity, name, room, ok, picture} | null, water: [{entity, domain, name, room, status, value}],

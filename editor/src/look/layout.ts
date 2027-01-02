@@ -84,6 +84,13 @@ export const BUILTIN: OverviewCard[] = [
     about: N('Room lights, covers and ACs'),
   },
   {
+    id: 'plugs',
+    sel: '.plugs-panel',
+    name: N('Smart plugs'),
+    icon: 'plug',
+    about: N('Plugs and sockets of every room'),
+  },
+  {
     id: 'watch',
     sel: '.watch-panel',
     name: N('Security'),

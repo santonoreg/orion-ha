@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
+  allCameras,
+  cameraName,
   securityDevices,
   leakView,
   waterView,
@@ -312,4 +314,39 @@ test('live HA: a valve as a cover, identical leak sensors captioned by rooms', (
     ],
   );
   assert.equal(leakView(s.leaks)!.text, 'Dry, 1 offline');
+});
+
+test('a camera offered as several pictures is one camera, by the first that answers; a recorder’s cameras stay apart', () => {
+  const cam = (entity: string, name: string, device: string): HaDevice => ({
+    entity,
+    name,
+    area: null,
+    domain: 'camera',
+    device,
+  });
+  const ha = {
+    devices: () => [
+      cam('camera.yard_balanced', 'Back Yard Balanced', 'yard'),
+      cam('camera.yard_clear', 'Back Yard Clear', 'yard'),
+      cam('camera.balcony', 'Balcony', 'balcony'),
+      cam('camera.balcony_fluent', 'Balcony Fluent', 'balcony'),
+      cam('camera.nvr_1', 'Gate', 'nvr'),
+      cam('camera.nvr_2', 'Garden', 'nvr'),
+    ],
+    entity: (entity: string) => ({
+      entity_id: entity,
+      state: entity === 'camera.yard_balanced' ? 'unavailable' : 'idle',
+      attributes: {entity_picture: '/' + entity},
+    }),
+  };
+  assert.deepEqual(
+    allCameras(ha as unknown as SecurityHa).map(c => [c.entity, c.name]),
+    [
+      ['camera.yard_clear', 'Back Yard'],
+      ['camera.balcony', 'Balcony'],
+      ['camera.nvr_1', 'Gate'],
+      ['camera.nvr_2', 'Garden'],
+    ],
+  );
+  assert.equal(cameraName('Main Stream'), 'Main');
 });

@@ -1,4 +1,8 @@
 {
+ "1.7.0": [
+  "Każda kamera ma własny obraz w sekcji Bezpieczeństwo, każda raz; Kamery obok nagłówka pokazują wszystkie większe.",
+  "Nowość w przeglądzie: Inteligentne gniazdka ze wszystkich pokoi, przełączane dotknięciem."
+ ],
  "1.6.0": [
   "Zapisz jako model 3D… w menu pod przyciskiem domu zapisuje cały dom w pliku .glb do Blendera i innych programów 3D.",
   "Działka ma wysokości: fragment podłoża lub obiekt ogrodowy może leżeć nad lub pod terenem wokół domu, na taras, schody zewnętrzne, ulicę przed domem lub zejście do piwnicy.",

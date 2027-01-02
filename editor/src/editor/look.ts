@@ -490,6 +490,7 @@ const OVERVIEW = [
   '.scenes-panel',
   '.rooms-overview',
   '.home-controls',
+  '.plugs-panel',
   '.watch-panel',
   '.stats-panel',
 ];
@@ -577,7 +578,9 @@ export function createLook(ed: LookEditor, host0: HTMLElement): LookPanel {
           <p class="scene-result" role="status" aria-live="polite"></p></section>
         <section class="rooms-overview" aria-label="${escape(t('Rooms'))}"><div class="section-head"><span>${escape(t('Rooms'))}</span></div><div class="room-list"></div></section>
         <section class="home-controls" aria-label="${escape(t('Lights & climate'))}"><div class="section-head"><span>${escape(t('Lights & climate'))}</span></div><div class="room-tiles"></div></section>
-        <section class="watch-panel is-empty" aria-label="${escape(t('Security'))}"><div class="section-head"><span>${escape(t('Security'))}</span></div><div class="watch-grid"></div></section>
+        <section class="plugs-panel is-empty" aria-label="${escape(t('Smart plugs'))}"><div class="section-head"><span>${escape(t('Smart plugs'))}</span></div><div class="tiles switch-tiles plug-tiles"></div></section>
+        <section class="watch-panel is-empty" aria-label="${escape(t('Security'))}"><div class="section-head"><span>${escape(t('Security'))}</span>
+          <button class="section-action" data-action="cam-wall" hidden>${icon('camera')}${escape(t('Cameras'))}</button></div><div class="watch-grid"></div></section>
         <section class="vacuum-panel live compact is-empty" aria-label="${escape(t('Cleaning|section'))}"><div class="section-head"><span>${escape(t('Cleaning|section'))}</span></div><div class="vacuum-cards"></div></section>
         <section class="stats-panel is-empty" aria-label="${escape(t('Statistics'))}"><div class="section-head"><span>${escape(t('Statistics'))}</span></div><div class="stats-tile-host"></div></section>
         <section class="room-panel" aria-live="polite" hidden></section><section class="stats-view" aria-label="${escape(t('Statistics'))}" hidden></section><section class="scene-editor" hidden></section>
@@ -1347,6 +1350,19 @@ export function createLook(ed: LookEditor, host0: HTMLElement): LookPanel {
     $('.room-tiles').innerHTML = L.map(tileMarkup).join('');
   }
 
+  // The plugs of every room shown: a tap switches one, as on its room's page.
+  function plugs(M: LookModel): void {
+    const shown = M.rooms.flatMap(room =>
+      room.dev.switches.filter(sw => sw.plug).map(sw => switchTile(sw, room)),
+    );
+    $('.plugs-panel').classList.toggle('is-empty', !shown.length);
+    const html = shown.join('');
+    const box = $('.plug-tiles');
+    if (box.dataset.html === html) return;
+    box.dataset.html = html;
+    box.innerHTML = html;
+  }
+
   // ---------- “Security” — as in 3d_floor/card.js (watchMarkup, updateLeaks, updateWatch, waterPress, refreshCamera) ----------
   // devices come from the HA layer by kind; a sensor's room comes from its area
   function secOf(M: LookModel): SecurityDevices {
@@ -1395,6 +1411,11 @@ export function createLook(ed: LookEditor, host0: HTMLElement): LookPanel {
     const opened = openDoorbellWindow(root, {name: doorbell.name, at: now}, camera, cameraWindows);
     doorbellShown = {entity: doorbell.entity, opened};
   }
+  /** The cameras with a tile of their own: all of them, the ones with no picture now last; in the demo its one. */
+  function camerasShown(): SecurityCamera[] {
+    if (ed.ha?.demo || cams.length < 2) return sec.camera ? [sec.camera] : [];
+    return [...cams.filter(c => c.ok), ...cams.filter(c => !c.ok)];
+  }
   // tiles are rebuilt only when the set changes: otherwise the camera frame would flicker with every home event
   function watch(): void {
     const grid = $('.watch-grid');
@@ -1403,21 +1424,19 @@ export function createLook(ed: LookEditor, host0: HTMLElement): LookPanel {
     const off = vac.filter(v => v.status !== 'available'); // an unavailable robot shows here as a small tile; it has no row in “Cleaning”
     const several = !ed.ha?.demo && cams.length > 1;
     const key = JSON.stringify([
-      sec.camera && [sec.camera.entity, sec.camera.name, sec.camera.room],
-      several && cams.length,
+      camerasShown().map(c => [c.entity, c.name, c.room, c.ok]),
       sec.water.map(w => [w.entity, w.name, w.room]),
       sec.leaks.length > 0,
       off.map(v => [v.entity, v.name]),
     ]);
     if (grid.dataset.key !== key) {
       grid.dataset.key = key;
-      const c = sec.camera;
-      grid.innerHTML =
-        (c
-          ? `<button class="cam-tile loading" data-action="cam-open" data-id="${escape(c.entity)}"${hl(c.room)} aria-label="${escape(several ? t('Cameras') : `${c.name}: ${t('open camera')}`)}">
+      const cameraTile = (c: SecurityCamera): string =>
+        `<button class="cam-tile loading${several && !c.ok ? ' off' : ''}" data-action="cam-open" data-id="${escape(c.entity)}"${hl(c.room)} aria-label="${escape(c.name)}: ${escape(t('open camera'))}">
           ${ed.ha?.demo ? '<canvas width="960" height="540" aria-hidden="true"></canvas>' : '<img alt="" decoding="async">'}
-          <span class="cam-badge"><i></i>${escape(c.name)}</span>${several ? `<span class="cam-count">${escape(t('{0, plural, one {# camera} other {# cameras}}', cams.length))}</span>` : ''}<time class="cam-time"></time><span class="cam-empty">${escape(t('No image'))}</span></button>`
-          : '') +
+          <span class="cam-badge"><i></i>${escape(c.name)}</span><time class="cam-time"></time><span class="cam-empty">${escape(several && !c.ok ? t('Unavailable') : t('No image'))}</span></button>`;
+      grid.innerHTML =
+        camerasShown().map(cameraTile).join('') +
         sec.water
           .map(
             w => `<button class="mini-tile water-tile" data-action="water" data-id="${escape(w.entity)}"${hl(w.room)}><span class="mini-chip">${icon('droplet')}</span>
@@ -1471,13 +1490,17 @@ export function createLook(ed: LookEditor, host0: HTMLElement): LookPanel {
     const small = grid.querySelectorAll<HTMLElement>('.mini-tile').length;
     grid.querySelector<HTMLElement>('.cam-tile')?.style.setProperty('--rows', String(Math.max(1, small)));
     grid.classList.toggle('stacked', small > 1);
+    grid.classList.toggle('cameras', several);
+    $('.watch-panel [data-action=cam-wall]').hidden = !several;
     $('.watch-panel').classList.toggle('is-empty', !sec.camera && !small);
   }
   // the frame in the tile: in the demo — a synthetic hallway every 2 s, in HA — entity_picture every 10 s; only while the tile is visible
   function camera(): void {
-    const tile = root.querySelector<HTMLElement>('.cam-tile');
-    const c = sec.camera;
-    if (!tile || !c || document.hidden || !tile.getClientRects().length) return;
+    for (const c of camerasShown()) cameraFrame(c);
+  }
+  function cameraFrame(c: SecurityCamera): void {
+    const tile = root.querySelector<HTMLElement>(`.watch-grid .cam-tile[data-id="${CSS.escape(c.entity)}"]`);
+    if (!tile || document.hidden || !tile.getClientRects().length) return;
     const time = find(tile, '.cam-time');
     const stamp = (): string => clock(new Date(), {second: '2-digit'});
     if (ed.ha?.demo) {
@@ -1991,7 +2014,7 @@ export function createLook(ed: LookEditor, host0: HTMLElement): LookPanel {
       if (!M.rooms.length) empty.add('rooms');
       for (const b of BUILTIN)
         if (
-          ['controls', 'watch', 'vacuum', 'stats'].includes(b.id) &&
+          ['controls', 'plugs', 'watch', 'vacuum', 'stats'].includes(b.id) &&
           $(b.sel).classList.contains('is-empty')
         )
           empty.add(b.id);
@@ -3479,6 +3502,7 @@ export function createLook(ed: LookEditor, host0: HTMLElement): LookPanel {
       scenes(M);
       rows(navigationModel);
       tiles(navigationModel);
+      plugs(navigationModel);
       watch();
       vacuums();
       if (on.has('stats')) statsPanel(M);
@@ -4634,8 +4658,9 @@ export function createLook(ed: LookEditor, host0: HTMLElement): LookPanel {
       else if (b.dataset.highlight) flash([b.dataset.highlight]);
     } else if (a === 'cam-open') {
       if (ed.ha?.demo) openCameraPreview(root, sec.camera?.name);
-      else if (cams.length > 1) openCameraWall(root, cams, cameraWindows);
       else ed.ha?.moreInfo?.(id);
+    } else if (a === 'cam-wall') {
+      openCameraWall(root, cams, cameraWindows);
     } else if (a === 'now-chip') {
       const c = chips.find(x => x.key === b.dataset.key);
       if (!c) return;

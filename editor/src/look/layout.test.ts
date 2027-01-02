@@ -68,7 +68,7 @@ test('order, removed cards and “Favorites” are saved and read back', () => {
 test('a new built-in card for those who already customized the panel takes its place; unknown ones are dropped', () => {
   const saved = {
     cards: [{id: 'stats'}, {id: 'now'}, {id: 'rooms'}, {id: 'tv'}, {id: 'now'}],
-    removed: ['controls', 'watch'],
+    removed: ['controls', 'plugs', 'watch'],
   };
   // vacuum and scenes are not mentioned (as if they did not exist in the version that saved it): each goes after its nearest default
   // neighbour that is in the layout: scenes — after now, vacuum — after rooms (controls and watch are removed)

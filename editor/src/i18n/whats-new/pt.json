@@ -1,4 +1,8 @@
 {
+ "1.7.0": [
+  "Cada câmera tem a sua própria imagem em Segurança, uma só vez; Câmeras, junto ao título, mostra todas maiores.",
+  "Novo na vista geral: Tomadas inteligentes, as de todas as divisões, que se ligam e desligam com um toque."
+ ],
  "1.6.0": [
   "Guardar como modelo 3D…, no menu do botão da casa, guarda a casa inteira num ficheiro .glb para o Blender e outros programas 3D.",
   "O terreno tem alturas: uma área de solo ou um objeto do jardim pode ficar acima ou abaixo do chão à volta da casa, para um terraço, degraus exteriores, a rua em frente ou uma descida para a cave.",
