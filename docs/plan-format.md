@@ -229,7 +229,7 @@ Additions within version 1, no step needed (an older plan reads as it did):
 - **Plot (2026-12-24).** Optional `plan.yard` belongs to the whole home. Its absence means no plot.
   Existing plans need no conversion and older readers ignore it. The boundary is a simple polygon of 3–128
   points in plan metres without a repeated closing point. Its perimeter is at most 1200 m. `surface` names
-  the ground finish (grass, paving, gravel, bark, sand, concrete or deck). `fences` gives one style per side
+  the ground finish (grass, paving, gravel, bark, sand, concrete, deck, tile or stone). `fences` gives one style per side
   starting at the matching vertex (none, slats, picket, wood, brick or mesh). `height` is in metres (0.4–3).
   `stonePosts` selects masonry posts. The following three lists may be empty.
   - `gates` (up to 64) holds `edge` (zero-based), `at` (metres along it to the centre), `width` in metres
@@ -237,10 +237,13 @@ Additions within version 1, no step needed (an older plan reads as it did):
     other. Optional `reverse` defaults to false; a sliding gate with no room for its leaf that way opens the other way.
     Optional `open` defaults to 0 percent. An optional `entity`
     (cover or binary sensor) takes precedence over this preview value.
-  - `beds` (up to 64) each have a `polygon` inside the plot and a `surface`, in drawing order.
+  - `beds` (up to 64) each have a `polygon` inside the plot and a `surface`, in drawing order. Optional `level`
+    (2027-01-02) is the patch's height over the ground round the house in metres (−6 to 12, default 0), with walls where
+    the ground beside it is at another height. The surface `opening` is a hole in the ground.
   - `plants` (up to 300) includes vegetation, outdoor furniture, pools and structures placed on the plot.
     Entries have a unique `id`, catalog `model`, centre `point` in plan metres, `scale` as
-    a factor (0.3–3), `rotation` in degrees and an optional `entity` (switch for a fountain). Unknown models
+    a factor (0.3–3), `rotation` in degrees, an optional `level` (metres over the
+    ground round the house, −6 to 12, default 0) and an optional `entity` (switch for a fountain). Unknown models
     are retained and skipped when drawing. The user's own model has `model: "parts"`, with the thing itself in
     `parts` (the same as a furniture item's) and optionally its `name`; its `entity` is any entity its live places show.
     Furniture placed through the catalog stays in its floor's furniture.

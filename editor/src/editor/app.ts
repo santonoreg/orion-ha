@@ -1,4 +1,4 @@
-import {yardLevel, gatePosition, yardItems} from '../core/yard.ts';
+import {yardLevel, depthUnderground, gatePosition, yardItems} from '../core/yard.ts';
 import type {Item3d} from '../core/furniture3d.ts';
 // Editor: state, history, the 2D–3D link, screen layout, mouse and keyboard.
 import {facadeGeometry, facadeItems} from '../core/facade.ts';
@@ -1014,6 +1014,7 @@ export function createApp({haLights, ha, photos, picture}: AppOptions): Editor {
         if (!gate.entity && ed.yardPreview?.gateDemo === index) return (gate.open ?? 0) >= 50 ? 0 : 100;
         return gatePosition(gate, id => ha.entity(id));
       }) ?? [],
+      depthUnderground(plan),
     );
     const plants = yard ? yardItems({...plan, yard}, id => ha.entity(id)) : [];
     ed.view.setFurniture(plants.length ? [...houseItems, ...plants] : houseItems);

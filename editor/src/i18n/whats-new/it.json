@@ -1,6 +1,8 @@
 {
  "1.6.0": [
-  "Salva come modello 3D…, nel menu del pulsante casa, salva tutta la casa in un file .glb per Blender e altri programmi 3D."
+  "Salva come modello 3D…, nel menu del pulsante casa, salva tutta la casa in un file .glb per Blender e altri programmi 3D.",
+  "Il terreno ha altezze: un’area di suolo o un oggetto del giardino può stare sopra o sotto il terreno intorno alla casa, per una terrazza, gradini esterni, la strada davanti o una discesa al seminterrato.",
+  "Nuove superfici: piastrelle, pietra e apertura, un foro nel terreno per un lucernario sopra il seminterrato."
  ],
  "1.5.2": [
   "Il cursore ora agisce solo sulle pareti dal tuo lato: diventano trasparenti girando la casa, quanto indica. Tutto a sinistra non cambia nessuna parete. Il tetto resta opaco."

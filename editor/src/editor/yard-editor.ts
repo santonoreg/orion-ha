@@ -53,6 +53,7 @@ import {
   sideLength,
   splitSide,
   surfaces,
+  LEVEL_METRES,
   validYard,
   yardLevel,
   thingFits,
@@ -65,7 +66,7 @@ import {
   THING_TURN_DEGREES,
 } from '../core/yard.ts';
 import type {Limits} from '../core/yard.ts';
-import type {Yard, YardPlant, Point, Plan, Vector} from '../core/types.ts';
+import type {Yard, YardBed, YardPlant, Point, Plan, Vector} from '../core/types.ts';
 import type {Editor} from './editor-types.ts';
 
 const colours: Record<string, string> = {
@@ -678,6 +679,11 @@ function editYard(ed: Editor): void {
       }),
     );
   }
+  /** At the ground's own height nothing is kept. */
+  function setLevel(piece: YardBed | YardPlant, level: number): void {
+    if (level) piece.level = level;
+    else delete piece.level;
+  }
   function bedsPanel(): void {
     const bed = yard.beds[selected];
     if (bed) section(t('Ground cover') + ' · ' + num(Math.abs(area(bed.polygon))) + t(' m²'));
@@ -720,6 +726,7 @@ function editYard(ed: Editor): void {
     // while a patch is drawn a press on the plan is its next corner, so nothing is dragged there
     const dragging = drawing ? {} : {drag: tileDrag};
     controls.append(yardChoices(ed, 'surface', bed?.surface ?? material, choose, dragging));
+    if (bed) number(t('Height'), bed.level ?? 0, v => setLevel(bed, v), {limits: LEVEL_METRES});
   }
   function plantsPanel(): void {
     const plant = yard.plants[selected];
@@ -742,6 +749,7 @@ function editYard(ed: Editor): void {
         factor: 100,
         limits: THING_SCALE,
       });
+      number(t('Height'), plant.level ?? 0, v => setLevel(plant, v), {limits: LEVEL_METRES});
       number(t('Rotation'), plant.rotation, v => fitted(() => (plant.rotation = v)), {
         unit: '°',
         limits: THING_TURN_DEGREES,

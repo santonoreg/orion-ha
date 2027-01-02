@@ -1,6 +1,8 @@
 {
  "1.6.0": [
-  "Guardar como modelo 3D…, en el menú del botón de la casa, guarda toda la casa en un archivo .glb para Blender y otros programas 3D."
+  "Guardar como modelo 3D…, en el menú del botón de la casa, guarda toda la casa en un archivo .glb para Blender y otros programas 3D.",
+  "La parcela tiene alturas: una zona del suelo o un objeto del jardín puede estar por encima o por debajo del terreno de la casa, para una terraza, escalones exteriores, la calle de delante o una bajada al sótano.",
+  "Nuevos suelos: baldosas, piedra y abertura, un hueco en el suelo para un lucernario sobre el sótano."
  ],
  "1.5.2": [
   "El control actúa ahora solo sobre las paredes de tu lado: se vuelven transparentes al girar la casa, tanto como indique. Del todo a la izquierda no cambia ninguna. El tejado sigue opaco."

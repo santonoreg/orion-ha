@@ -1,6 +1,8 @@
 {
  "1.6.0": [
-  "Als 3D-Modell speichern… im Menü hinter dem Haus-Knopf schreibt das ganze Haus als .glb-Datei für Blender und andere 3D-Programme."
+  "Als 3D-Modell speichern… im Menü hinter dem Haus-Knopf schreibt das ganze Haus als .glb-Datei für Blender und andere 3D-Programme.",
+  "Das Grundstück hat Höhen: Eine Bodenfläche oder ein Gartenobjekt kann über oder unter dem Gelände am Haus liegen, für eine Terrasse, Außenstufen, die Straße davor oder einen Abgang zum Keller.",
+  "Neue Bodenbeläge: Fliesen, Stein und Öffnung, ein Loch im Boden für ein Oberlicht über dem Keller."
  ],
  "1.5.2": [
   "Der Regler wirkt jetzt nur auf die Wände auf deiner Seite: Beim Drehen werden sie so durchsichtig, wie er es vorgibt. Ganz links ändert sich keine Wand. Das Dach bleibt massiv."

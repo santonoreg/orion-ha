@@ -1,6 +1,8 @@
 {
  "1.6.0": [
-  "Guardar como modelo 3D…, no menu do botão da casa, guarda a casa inteira num ficheiro .glb para o Blender e outros programas 3D."
+  "Guardar como modelo 3D…, no menu do botão da casa, guarda a casa inteira num ficheiro .glb para o Blender e outros programas 3D.",
+  "O terreno tem alturas: uma área de solo ou um objeto do jardim pode ficar acima ou abaixo do chão à volta da casa, para um terraço, degraus exteriores, a rua em frente ou uma descida para a cave.",
+  "Novos pavimentos: ladrilhos, pedra e abertura, um buraco no chão para uma claraboia sobre a cave."
  ],
  "1.5.2": [
   "O cursor atua agora só nas paredes do seu lado: ficam transparentes ao rodar a casa, tanto quanto ele indica. Todo à esquerda, nenhuma muda. O telhado fica opaco."

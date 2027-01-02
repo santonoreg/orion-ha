@@ -17,7 +17,15 @@ export const surfaces: Record<string, string> = {
   sand: N('Sand'),
   concrete: N('Concrete'),
   deck: N('Decking'),
+  tile: N('Tile'),
+  stone: N('Stone'),
+  opening: N('Opening'),
 };
+/** The patch that is a hole in the ground: a light well or a roof window over a basement. */
+export const OPENING = 'opening';
+/** The plot's openings, as outlines on the plan. */
+export const yardOpenings = (yard: Yard | undefined): Point[][] =>
+  (yard?.beds ?? []).filter(bed => bed.surface === OPENING).map(bed => bed.polygon);
 export const fences: Record<string, string> = {
   none: N('None'),
   slats: N('Horizontal slats'),
@@ -53,6 +61,13 @@ export function yardLevel(plan: Plan): number {
   return storeysOf(plan)
     .filter(f => f.level < top && f.level >= 0)
     .reduce((base, f) => base - ceilingOf(storeyAsPlan(plan, f.id)) - STOREY_SLAB, 0);
+}
+
+/** How deep the home goes under the ground round it, metres: its basements with their floors; 0 without one. */
+export function depthUnderground(plan: Plan): number {
+  return storeysOf(plan)
+    .filter(f => f.level < 0)
+    .reduce((depth, f) => depth + ceilingOf(storeyAsPlan(plan, f.id)) + STOREY_SLAB, 0);
 }
 
 // The plot and the furniture catalogue use the same dimensions and generators.
@@ -130,7 +145,7 @@ export function yardItems(plan: Plan, read: YardReader): Item3d[] {
         x: plant.point[0],
         y: plant.point[1],
         rot: plant.rotation,
-        z,
+        z: z + (plant.level ?? 0),
         w: model.w * plant.scale,
         d: model.d * plant.scale,
         h: model.h * plant.scale,
@@ -157,6 +172,8 @@ export function alongSide(yard: Yard, edge: number, at: number): Point {
 
 /** From the least to the most a plot can have. */
 export type Limits = [least: number, most: number];
+/** How far over or under the ground round the house a patch or a thing can be. */
+export const LEVEL_METRES: Limits = [-6, 12];
 export const FENCE_HEIGHT_METRES: Limits = [0.4, 3];
 export const GATE_WIDTH_METRES: Limits = [0.6, 10];
 export const GATE_OPEN_PERCENT: Limits = [0, 100];
@@ -406,7 +423,11 @@ export function validYard(value: unknown): value is Yard {
   if (
     !beds.every(
       (bed: unknown) =>
-        record(bed) && name(bed.surface) && simple(bed.polygon) && insideOutline(bed.polygon, boundary),
+        record(bed) &&
+        name(bed.surface) &&
+        (bed.level === undefined || numberIn(bed.level, ...LEVEL_METRES)) &&
+        simple(bed.polygon) &&
+        insideOutline(bed.polygon, boundary),
     )
   )
     return false;
@@ -421,6 +442,7 @@ export function validYard(value: unknown): value is Yard {
       !insideLot(plant.point, boundary) ||
       !numberIn(plant.scale, ...THING_SCALE) ||
       !numberIn(plant.rotation, ...THING_TURN_DEGREES) ||
+      (plant.level !== undefined && !numberIn(plant.level, ...LEVEL_METRES)) ||
       (plant.model === OWN_MODEL && checkItem(plant.parts).length > 0) ||
       (plant.name !== undefined && typeof plant.name !== 'string') ||
       (plant.entity !== undefined &&

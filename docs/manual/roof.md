@@ -63,13 +63,18 @@ The moon button toggles **Night preview** without changing the dashboard setting
    and **Draw patch**. Tap out a path, a patio or a planting bed and press **Done**. Drag a patch to move it, in 3D
    too. Select it to see its area, change its finish, drag a corner or delete it.
    Later patches cover earlier ones.
+   **Height** is how far a patch lies above the ground round the house, in metres, or below it with a minus: a terrace,
+   the street in front, each tread of outdoor steps, a passage down to a basement. Walls fill the difference to the
+   ground beside it, and the whole plot is then drawn as a block of earth, deep enough to hold the basement.
+   **Opening** is a hole in the ground over a basement, for a light well or a skylight: what is under it shows.
 6. In **Garden**, choose a category and drag a model onto the plot, on the plan or in 3D. Or tap the model,
    then its place. With a finger, drag the model sideways, or hold it a moment and then drag it any way.
    **Leisure** includes pools, benches, swings and loungers. **Planting** includes trees, hedges and
    garden ornaments. **Kitchen** includes the grill and picnic table. **Structures** includes shelters,
    a garage and a path. In **Planting**, tap once for each copy and press **Done**.
    Drag a model to move it, on the plan or in 3D. There, hold a finger on it for a moment first: a
-   finger that moves at once turns the view. Select it to set **Scale** (30–300 percent) or **Rotation** in degrees,
+   finger that moves at once turns the view. Select it to set **Scale** (30–300 percent), **Height** above or below the
+   ground round the house in metres, or **Rotation** in degrees,
    add another with **Add** or delete it. Use **Back** to return to the models.
    A plant keeps its individual shape when moved or reopened.
    You can link the **Garden fountain** to a Home Assistant switch to show the jets while the pump runs.

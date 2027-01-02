@@ -1,4 +1,4 @@
-import {yardLevel, gatePosition, yardItems} from './core/yard.ts';
+import {yardLevel, depthUnderground, gatePosition, yardItems} from './core/yard.ts';
 // The dashboard card (D-059): the plan from HA in 3D with the home panel — the editor's “Preview” (editor/look.ts, D-047) without
 // the editor. The plan comes from orion_home_3d/plan/subscribe and follows every write; states, commands, history and statistics — the
 // HA layer (editor/ha-live.ts). What goes into the 3D is what the editor sends there too (core/plan-scene.ts). Out of sight —
@@ -657,6 +657,7 @@ export async function createCard(card: CardHost, hass0: Hass, config0: CardConfi
       yard,
       yard ? yardLevel(plan) : 0,
       yard?.gates.map(g => gatePosition(g, id => ha.entity(id))) ?? [],
+      depthUnderground(plan),
     );
     const spots = planSpots(plan, ed.sensorCtx(), {cam: view.homeCam?.(), roomView});
     // A meter elsewhere can report several times per second. Skip all seven

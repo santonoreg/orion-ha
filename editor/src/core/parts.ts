@@ -1,6 +1,6 @@
 // An item described by simple parts (furniture model 'parts'): what the AI build could not match to the catalog comes as a few
 // blocks, cylinders, spheres, profiles and turned shapes. The item: {w, d, h, materials: {name: {color '#rrggbb', rough 0–1, metal 0–1,
-// tex: a real material's key (materials.ts), optional}},
+// tex: a real material's key (materials.ts), optional, opacity 0.05–1, optional (glass)}},
 // parts: [...]}, at most 6 materials and 60 parts after expanding repeat. Item coordinates: origin on the floor at the center of the
 // footprint, x along the width, y up, z along the depth, the front faces +z, meters; the item fits in x ±w/2, y 0…h, z ±d/2.
 // Parts: box {size: [w,h,d], round}, cyl {r, h, r2 (top radius), seg}, sphere {r, scale: [x,y,z]}, profile {points: [[x,y],…] in the x–y
@@ -141,6 +141,8 @@ export function checkItem(value: unknown): string[] {
       if (amount != null && !(num(amount) && amount >= 0 && amount <= 1))
         errors.push(`materials.${n}: ${k} must be 0–1`);
     }
+    if (m?.opacity != null && !(num(m.opacity) && m.opacity >= 0.05 && m.opacity <= 1))
+      errors.push(`materials.${n}: opacity must be 0.05–1`);
     // a real material by its key: one this editor does not know draws plain, so a newer file still draws
     if (m?.tex != null && typeof m.tex !== 'string')
       errors.push(`materials.${n}: tex must be a material key`);
@@ -211,8 +213,15 @@ function partObject(p: ShapePart, material: THREE.Material): THREE.Group {
 
 // A group at the item's own size (item.w × item.h × item.d). material(m, name) makes a material from {color, rough, metal, tex}
 // and its name in the item: the editor passes its shared cache (furniture3d.ts), so equal materials of different items are one.
-const ownMaterial = (m: PartMaterial): THREE.MeshStandardMaterial =>
-  new THREE.MeshStandardMaterial({color: m.color, roughness: m.rough ?? 0.6, metalness: m.metal ?? 0});
+export const ownMaterial = (m: PartMaterial): THREE.MeshStandardMaterial =>
+  new THREE.MeshStandardMaterial({
+    color: m.color,
+    roughness: m.rough ?? 0.6,
+    metalness: m.metal ?? 0,
+    ...(m.opacity !== undefined && m.opacity < 1
+      ? {transparent: true, opacity: m.opacity, depthWrite: false}
+      : {}),
+  });
 export function buildItem(
   item: PartsItem,
   material: (m: PartMaterial, name: string) => THREE.Material = ownMaterial,

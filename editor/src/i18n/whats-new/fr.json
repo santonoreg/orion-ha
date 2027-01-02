@@ -1,6 +1,8 @@
 {
  "1.6.0": [
-  "Enregistrer en modèle 3D…, dans le menu du bouton maison, écrit toute la maison dans un fichier .glb pour Blender et d’autres logiciels 3D."
+  "Enregistrer en modèle 3D…, dans le menu du bouton maison, écrit toute la maison dans un fichier .glb pour Blender et d’autres logiciels 3D.",
+  "Le terrain a des hauteurs : une zone de sol ou un objet du jardin peut être au-dessus ou au-dessous du sol autour de la maison, pour une terrasse, des marches extérieures, la rue devant ou un accès au sous-sol.",
+  "Nouveaux sols : carrelage, pierre et ouverture, un trou dans le sol pour une verrière au-dessus du sous-sol."
  ],
  "1.5.2": [
   "Le curseur n’agit plus que sur les murs de votre côté : ils deviennent transparents quand vous tournez la maison, autant qu’il l’indique. Tout à gauche, aucun mur ne change. Le toit reste opaque."

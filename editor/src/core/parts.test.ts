@@ -310,3 +310,20 @@ test('parts: a plan file keeps parts unchanged; an invalid item rejects the file
     /furniture "f1"/,
   );
 });
+
+test('parts: a see-through material is drawn so, and a share out of range is refused', () => {
+  const pane = (opacity: number): PartsItem => ({
+    w: 1,
+    d: 0.1,
+    h: 1,
+    materials: {glass: {color: '#a9c4c8', opacity}},
+    parts: [{kind: 'box', mat: 'glass', size: [1, 1, 0.1], at: [0, 0, 0]}],
+  });
+  assert.deepEqual(checkItem(pane(0.3)), []);
+  assert.match(checkItem(pane(0)).join(), /opacity/);
+  let clear = false;
+  buildItem(pane(0.3)).traverse(o => {
+    if (o instanceof THREE.Mesh) clear = (o.material as THREE.Material).transparent;
+  });
+  assert.ok(clear);
+});

@@ -245,6 +245,8 @@ export interface PartMaterial {
   metal?: number;
   /** A real material (materials.ts SURFACES: 'walnut', 'boucle', 'marbleWhite'…) in this colour; one this editor does not know draws plain. */
   tex?: string;
+  /** Glass and the like: from 0.05 (nearly clear) to 1. */
+  opacity?: number;
 }
 
 /** What every simple part has: its material, its anchor and its tilt in degrees around the anchor. */
@@ -842,6 +844,8 @@ export interface YardGate {
 export interface YardBed {
   polygon: Point[];
   surface: string;
+  /** Its height over the ground round the house, metres; below 0: sunk, with walls down to it. */
+  level?: number;
 }
 
 export interface YardPlant {
@@ -850,6 +854,8 @@ export interface YardPlant {
   point: Point;
   scale: number;
   rotation: number;
+  /** How high it stands over the ground round the house, metres (below 0: lower). */
+  level?: number;
   entity?: string;
   /** The user's own model (model 'parts', custom-models.ts): the thing itself, so the plan is drawn without its catalog. */
   parts?: PartsItem;

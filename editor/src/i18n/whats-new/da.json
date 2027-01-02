@@ -1,6 +1,8 @@
 {
  "1.6.0": [
-  "Gem som 3D-model… i menuen bag husknappen gemmer hele huset som en .glb-fil til Blender og andre 3D-programmer."
+  "Gem som 3D-model… i menuen bag husknappen gemmer hele huset som en .glb-fil til Blender og andre 3D-programmer.",
+  "Grunden har højder: en flade eller en haveting kan ligge over eller under terrænet om huset, til en terrasse, udendørs trin, gaden foran eller en nedgang til kælderen.",
+  "Nye belægninger: fliser, sten og åbning, et hul i jorden til et ovenlys over kælderen."
  ],
  "1.5.2": [
   "Skyderen virker nu kun på væggene på din side: de bliver gennemsigtige, når du drejer huset, så meget som den angiver. Helt til venstre ændres ingen væg. Taget forbliver massivt."

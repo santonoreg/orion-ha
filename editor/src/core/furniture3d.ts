@@ -38,7 +38,7 @@ import {rugPatternTexture, rugSpecOf} from './rug-pattern.ts';
 import type {RugOutline} from './rug-pattern.ts';
 import type {RugSpec} from './rug-pattern-spec.ts';
 import {car as car3d} from './car3d.ts';
-import {checkItem, buildItem} from './parts.ts';
+import {checkItem, buildItem, ownMaterial} from './parts.ts';
 import {
   SURFACES,
   isSurface,
@@ -16982,8 +16982,19 @@ const PART_NAMES: {pattern: RegExp; surface: (light: number) => string}[] = [
   },
 ];
 
+/** See-through part materials, one for each colour and share, shared by every item as the plain ones are. */
+const clearMaterials = new Map<string, THREE.Material>();
+function clearMaterial(m: PartMaterial): THREE.Material {
+  const key = JSON.stringify([m.color, m.rough, m.metal, m.opacity]);
+  const known = clearMaterials.get(key);
+  if (known) return known;
+  const made = ownMaterial(m);
+  clearMaterials.set(key, made);
+  return made;
+}
 /** A part's material: its real one (tex, or the one its name means) in real materials, else the shared plain one. */
 function partMaterial(m: PartMaterial, name: string): THREE.Material {
+  if (m.opacity !== undefined && m.opacity < 1) return clearMaterial(m);
   const plain = mat(m.color, m.rough ?? 0.6, m.metal ?? 0);
   if (!realMaterials()) return plain;
   // a key given: its surface, or plain when it is none this editor knows (a newer file's, or "none" to keep it plain)

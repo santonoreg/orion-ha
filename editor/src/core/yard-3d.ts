@@ -2,7 +2,8 @@ import * as T from 'three';
 import {area} from './geometry.ts';
 import {gardenFinish} from './garden-finishes.ts';
 import {gardenRandom} from './garden-sprays.ts';
-import {gateTravel, sideLength} from './yard.ts';
+import {OPENING, gateTravel, sideLength} from './yard.ts';
+import {yardGround} from './yard-levels.ts';
 import type {GateTravel} from './yard.ts';
 import type {Point, Yard, YardGate} from './types.ts';
 
@@ -15,7 +16,42 @@ const colours: Record<string, number> = {
   bark: 0x845233,
   sand: 0xe7ce98,
   concrete: 0xbdbbb4,
+  tile: 0xe3cdb0,
+  stone: 0xe2c79c,
+  [OPENING]: 0x5d6266,
 };
+const WHITE = [1, 1, 1];
+/** Floor tiles laid on the diagonal: a tile's diagonal and its joint, in the picture's pixels. */
+const TILE = {diagonal: 128, joint: 3};
+/** Irregular natural stone: so many stones along each side of the picture, each in one of these tints. */
+const STONE = {across: 7, joint: 7};
+const STONE_TINTS = [
+  [1, 0.95, 0.84],
+  [1, 0.86, 0.66],
+  [0.94, 0.94, 0.96],
+  [1, 0.91, 0.76],
+  [0.86, 0.8, 0.72],
+];
+/** The stone a pixel is in (one of STONE_TINTS), and how far it is from the joint to the next, in pixels. */
+function stoneAt(
+  x: number,
+  y: number,
+  size: number,
+  spots: readonly number[],
+): {tint: readonly number[]; edge: number} {
+  const cell = size / STONE.across;
+  const [cx, cy] = [Math.floor(x / cell), Math.floor(y / cell)];
+  let [nearest, next, stone] = [Infinity, Infinity, 0];
+  for (let j = cy - 1; j <= cy + 1; j++)
+    for (let i = cx - 1; i <= cx + 1; i++) {
+      // the picture goes on past its edges
+      const index = ((i + STONE.across) % STONE.across) + ((j + STONE.across) % STONE.across) * STONE.across;
+      const away = Math.hypot((i + spots[index * 2]) * cell - x, (j + spots[index * 2 + 1]) * cell - y);
+      if (away < nearest) [next, nearest, stone] = [nearest, away, index];
+      else if (away < next) next = away;
+    }
+  return {tint: STONE_TINTS[(stone * 7) % STONE_TINTS.length], edge: next - nearest};
+}
 function finish(kind: string): T.MeshStandardMaterial {
   if (!Object.hasOwn(colours, kind)) kind = 'grass';
   const known = finishes.get(kind);
@@ -24,8 +60,10 @@ function finish(kind: string): T.MeshStandardMaterial {
   const size = 512;
   const data = new Uint8ClampedArray(size * size * 4);
   const patches = Array.from({length: 256}, () => random());
+  const spots = Array.from({length: 2 * STONE.across ** 2}, () => 0.1 + random() * 0.8);
   for (let y = 0; y < size; y++)
     for (let x = 0; x < size; x++) {
+      let tint: readonly number[] = WHITE;
       const i = (x + y * size) * 4;
       const u = x / size;
       const v = y / size;
@@ -56,12 +94,25 @@ function finish(kind: string): T.MeshStandardMaterial {
             : 206 + Math.sin(y * 1.57 + Math.sin(12 * u)) * 17 + noise * 28 + tile(512, 24) * 28;
       if (kind === 'gravel' || kind === 'bark') c = 153 + tile(kind === 'bark' ? 15 : 5, 5) * 98 + noise * 65;
       if (kind === 'sand') c = 227 + noise * 50;
-      data[i] = data[i + 1] = data[i + 2] = c;
+      if (kind === 'tile') {
+        const [a, b] = [(x + y) % TILE.diagonal, (x - y + size) % TILE.diagonal];
+        const patch =
+          patches[Math.floor((x + y) / TILE.diagonal) * 8 + Math.floor((x - y + size) / TILE.diagonal)];
+        c = a < TILE.joint || b < TILE.joint ? 138 : 226 + patch * 22 + noise * 10;
+      }
+      if (kind === 'stone') {
+        const stone = stoneAt(x, y, size, spots);
+        tint = stone.edge < STONE.joint ? WHITE : stone.tint;
+        c = stone.edge < STONE.joint ? 128 : 222 + noise * 34;
+      }
+      data[i] = c * tint[0];
+      data[i + 1] = c * tint[1];
+      data[i + 2] = c * tint[2];
       data[i + 3] = 255;
     }
   const map = new T.DataTexture(new Uint8Array(data.buffer), size, size);
   map.wrapS = map.wrapT = T.RepeatWrapping;
-  map.repeat.setScalar(kind === 'grass' ? 0.15 : 0.4);
+  map.repeat.setScalar(kind === 'grass' ? 0.15 : kind === 'tile' ? 0.5 : 0.4);
   map.colorSpace = T.SRGBColorSpace;
   map.generateMipmaps = true;
   map.minFilter = T.LinearMipmapLinearFilter;
@@ -196,7 +247,8 @@ export interface YardModel {
   step(time: number, reduced: boolean): boolean;
   dispose(): void;
 }
-export function yardModel(yard: Yard): YardModel {
+/** `basement`: how deep the house goes under the ground (yard.ts depthUnderground). */
+export function yardModel(yard: Yard, basement = 0): YardModel {
   const group = new T.Group();
   const blocks = new Blocks();
   const drives: Drive[] = [];
@@ -209,8 +261,13 @@ export function yardModel(yard: Yard): YardModel {
     mesh.receiveShadow = true;
     group.add(mesh);
   }
-  patch(yard.boundary, yard.surface, -0.026);
-  yard.beds.forEach((bed, i) => patch(bed.polygon, bed.surface, -0.02 + i * 0.00025));
+  // a plot with patches at heights of their own is cut into pieces with walls between them; any other lies flat
+  const ground = yardGround(yard, finish, basement);
+  if (ground) group.add(...ground);
+  else {
+    patch(yard.boundary, yard.surface, -0.026);
+    yard.beds.forEach((bed, i) => patch(bed.polygon, bed.surface, -0.02 + i * 0.00025));
+  }
   const h = yard.height;
   const postSize = yard.stonePosts ? 0.28 : 0.092;
   yard.boundary.forEach(([x, y], edge) => {

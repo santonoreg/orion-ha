@@ -3,6 +3,8 @@ import {STOREY_SLAB, buildPlan2d, ceilingOf, openingCoords, pointIn, validate} f
 import {mowerPass} from './mower.ts';
 import {wallDefaults} from './plan.ts';
 import {shownStorey, storeyAsPlan, storeysOf} from './storeys.ts';
+import {cutWells} from './plan-shapes.ts';
+import {yardOpenings} from './yard.ts';
 import type {LowerStorey, StoreyOpenings} from './scene.ts';
 import {isRun, runGeo} from './runs.ts';
 import {layoutSensors} from './sensors.ts';
@@ -215,7 +217,10 @@ export function lowerStoreys(plan: Plan, whole: WholeHomeLayout | null = null): 
     const stairs = storey.furniture.filter(isStairs).map(item => withRoomUnder(storey, item));
     const filler = apart ? [] : overhang(over, walls.g.footprint);
     const wing = whole ? [] : notUnder(walls.g.footprint, over);
-    const cover = whole === 'stacked' ? notUnder(roofedFootprint(walls.g, rooms), over) : [];
+    const cover =
+      whole === 'stacked'
+        ? cutWells(notUnder(roofedFootprint(walls.g, rooms), over), yardOpenings(plan.yard))
+        : [];
     if (!apart) over = joined(roofedFootprint(walls.g, rooms), filler);
     const open = whole ? [] : rooms.filter(openToSky);
     list.push({

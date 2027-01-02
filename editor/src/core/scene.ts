@@ -4,7 +4,7 @@ import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 import {STOREY_SLAB, WALL, openingOut, pointIn, underStairs} from './geometry.ts';
-import {sideToward} from './overhang.ts';
+import {openToSky, sideToward} from './overhang.ts';
 import {disposeEarth, earthPlane} from './earth.ts';
 import {homeGlb} from './export-glb.ts';
 import {GABLE_WALLS} from './roof3d.ts';
@@ -427,7 +427,7 @@ export interface SceneView {
   onDrawn(listener: () => void): void;
   /** The home's own roof (core/roof.ts), shown when the home is seen from outside; null: none. */
   setRoof(roof: THREE.Object3D | null): void;
-  setYard(yard: Yard | undefined, level: number, positions: (number | null)[]): void;
+  setYard(yard: Yard | undefined, level: number, positions: (number | null)[], basement?: number): void;
   /**
    * How see-through an exterior wall gets while it is on the camera's side, 0 (it stays as built) to 1 (only a trace left); the
    * walls behind the rooms and the roof stay solid. null, as in the editor's steps: a trace, and none seen from outside.
@@ -1471,10 +1471,11 @@ export function createView(host: HTMLElement, options: ViewOptions = {}): SceneV
   let lot: YardModel | undefined;
   let lotKey = '';
   let lotShown: Yard | undefined;
-  function setYard(yard: Yard | undefined, level: number, positions: (number | null)[]): void {
+  function setYard(yard: Yard | undefined, level: number, positions: (number | null)[], basement = 0): void {
     const key = yard
       ? JSON.stringify([
           level,
+          basement,
           yard.boundary,
           yard.fences,
           yard.height,
@@ -1490,7 +1491,7 @@ export function createView(host: HTMLElement, options: ViewOptions = {}): SceneV
       if (way) moveWithPlot(way);
       lotShown = yard && structuredClone(yard);
       lot?.dispose();
-      lot = yard ? yardModel(yard) : undefined;
+      lot = yard ? yardModel(yard, basement) : undefined;
       lotKey = key;
       if (lot) {
         lot.group.position.y = level;
@@ -1582,6 +1583,28 @@ export function createView(host: HTMLElement, options: ViewOptions = {}): SceneV
     wallMat,
     ...OUTSIDE_FACES.map(side => facadeMats[side]),
   ];
+  /**
+   * The slab under a floor of the whole home. Its edge is part of the facade between the walls of the two floors, as on a
+   * plastered house; under a balcony it stays the concrete it is.
+   */
+  function slabUnder(
+    footprint: MultiPolygon,
+    rooms: Room[],
+    rails: readonly {mp: MultiPolygon}[],
+    add: (geometry: THREE.BufferGeometry | null, material: THREE.Material | THREE.Material[]) => void,
+  ): void {
+    const balconies = [
+      ...rooms.filter(openToSky).map(room => [closed(room.polygon)]),
+      ...rails.flatMap(band => band.mp),
+    ];
+    const indoors = openedTo(footprint, balconies);
+    add(facesApart(prism(indoors, -STOREY_SLAB, 0), [], []), [
+      slabMat,
+      slabMat,
+      ...wallMaterials(false).slice(2),
+    ]);
+    if (balconies.length) add(prism(openedTo(footprint, indoors), -STOREY_SLAB, 0), slabMat);
+  }
   let landscapeView: HomeView | null = null;
   let landscapeInterior = false;
   let flat = false;
@@ -2238,7 +2261,7 @@ export function createView(host: HTMLElement, options: ViewOptions = {}): SceneV
       mesh.userData.own = true;
       belowFloors.set(`${whole.id}|${r.id}`, m);
     }
-    add(prism(walls.footprint, -STOREY_SLAB, 0), slabMat);
+    slabUnder(walls.footprint, whole.rooms, walls.rails ?? [], (g, m) => add(g, m));
     for (const b of underStairs(walls.interior, walls.stairs ?? []))
       add(facesApart(prism(b.mp, b.bottom, b.top), whole.rooms, storey.openings), wallMaterials(!!b.last));
     for (const b of walls.rails || []) add(prism(b.mp, b.bottom, b.top), [capMat, trimMat]);
@@ -2423,7 +2446,9 @@ export function createView(host: HTMLElement, options: ViewOptions = {}): SceneV
       addFloorPieces(r, outline, mesh, r.id === selected);
     }
     glowFloors();
-    add(prism(cutWells(plan2d.footprint, wellsUp), -STOREY_SLAB, 0), [slabMat, slabMat], model);
+    const slab = cutWells(plan2d.footprint, wellsUp);
+    if (wholeBelow) slabUnder(slab, roomList, plan2d.rails ?? [], (g, m) => add(g, m, model!));
+    else add(prism(slab, -STOREY_SLAB, 0), [slabMat, slabMat], model);
     wellLids = [];
     for (const well of wellsUp) {
       const lid = add(prism([[closed(well)]], -STOREY_SLAB, WELL_LID_TOP), wellLidMat, model);
